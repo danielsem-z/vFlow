@@ -328,7 +328,7 @@ class OperitModule : BaseModule() {
                         "success" to VBoolean(true),
                         "ai_response" to VString(""),
                         "chat_id" to VString(""),
-                        "error" to VString("等待结果超时")
+                        "error" to VString("Timed out waiting for the result")
                     ))
                 }
             } else {

@@ -148,7 +148,7 @@ class DarkModeModule : BaseModule() {
             else -> context.applicationContext.getString(R.string.option_vflow_system_darkmode_auto)
         }
 
-        onProgress(ProgressUpdate("Now${modeDisplayName}..."))
+        onProgress(ProgressUpdate("Switching: ${modeDisplayName}..."))
 
         val result = ShellManager.execShellCommand(context.applicationContext, command)
 

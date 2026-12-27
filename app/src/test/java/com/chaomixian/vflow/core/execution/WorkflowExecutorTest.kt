@@ -144,7 +144,7 @@ class WorkflowExecutorTest {
         assertTrue("Expected Cancelled, received $terminal", terminal is ExecutionState.Cancelled)
         terminal as ExecutionState.Cancelled
         assertFalse(executor.isRunning(workflow.id))
-        assertEquals("执行异常", notificationText())
+        assertEquals("Execution exception", notificationText())
         assertTrue(LogManager.readLogTail(terminal.logFile).contains("trigger exploded"))
         advanceTimeBy(3_000)
         runCurrent()
@@ -232,7 +232,7 @@ class WorkflowExecutorTest {
         assertEquals("new execution is running", afterOldTerminal)
         assertEquals("new execution is running", afterOldCleanup)
         assertTrue(states.terminals(newId).single() is ExecutionState.Finished)
-        assertEquals("执行完毕", notificationText())
+        assertEquals("Finished", notificationText())
         advanceTimeBy(3_000)
         runCurrent()
         assertNull(notificationText())
@@ -276,7 +276,7 @@ class WorkflowExecutorTest {
         assertTrue(terminal is ExecutionState.Failure)
         terminal as ExecutionState.Failure
         assertEquals(1, terminal.stepIndex)
-        assertEquals("失败: step exploded", notificationText())
+        assertEquals("Failed: step exploded", notificationText())
         assertFalse(executor.isRunning(workflow.id))
     }
 
@@ -294,7 +294,7 @@ class WorkflowExecutorTest {
         val terminal = instance.awaitTerminal()
         assertTrue(terminal is ExecutionState.Finished)
         assertEquals(listOf(terminal), states.terminals(instance.instanceId))
-        assertEquals("执行完毕", notificationText())
+        assertEquals("Finished", notificationText())
     }
 
     private fun start(workflow: Workflow, scope: TestScope, triggerStepId: String? = null) =

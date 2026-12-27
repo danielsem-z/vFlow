@@ -60,8 +60,8 @@ data class VScreenElement(
 
     override fun asString(): String {
         return when {
-            !viewId.isNullOrEmpty() -> "$viewId (${text ?: "无文本"})"
-            !className.isNullOrEmpty() -> "$className (${text ?: "无文本"})"
+            !viewId.isNullOrEmpty() -> "$viewId (${text ?: "no text"})"
+            !className.isNullOrEmpty() -> "$className (${text ?: "no text"})"
             !text.isNullOrEmpty() -> text
             else -> "UI Element"
         }

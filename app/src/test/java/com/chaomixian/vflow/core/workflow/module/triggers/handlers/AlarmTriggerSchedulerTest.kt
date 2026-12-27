@@ -69,7 +69,7 @@ class AlarmTriggerSchedulerTest {
         )
 
         assertEquals(AlarmTriggerScheduler.ScheduleMode.INEXACT_FALLBACK, outcome.mode)
-        assertTrue(outcome.fallbackReason?.contains("没有精确闹钟权限") == true)
+        assertTrue(outcome.fallbackReason?.contains("lacks the exact alarm permission") == true)
         assertEquals(
             listOf("canScheduleExactAlarms", "setAndAllowWhileIdle"),
             backend.calls
@@ -107,7 +107,7 @@ class AlarmTriggerSchedulerTest {
         )
 
         assertEquals(AlarmTriggerScheduler.ScheduleMode.INEXACT_FALLBACK, outcome.mode)
-        assertTrue(outcome.fallbackReason?.contains("撤销") == true)
+        assertTrue(outcome.fallbackReason?.contains("revoked") == true)
         assertTrue(outcome.fallbackReason?.contains("SCHEDULE_EXACT_ALARM") == true)
         assertEquals(
             listOf("canScheduleExactAlarms", "setAlarmClock", "setAndAllowWhileIdle"),
@@ -122,7 +122,7 @@ class AlarmTriggerSchedulerTest {
         val outcome = scheduleWith(backend = backend, sdkInt = 34)
 
         assertEquals(AlarmTriggerScheduler.ScheduleMode.INEXACT_FALLBACK, outcome.mode)
-        assertTrue(outcome.fallbackReason?.contains("没有精确闹钟权限") == true)
+        assertTrue(outcome.fallbackReason?.contains("lacks the exact alarm permission") == true)
         assertEquals(
             listOf("canScheduleExactAlarms", "setAndAllowWhileIdle"),
             backend.calls
@@ -152,7 +152,7 @@ class AlarmTriggerSchedulerTest {
         val outcome = scheduleWith(backend = backend, sdkInt = 36)
 
         assertEquals(AlarmTriggerScheduler.ScheduleMode.INEXACT_FALLBACK, outcome.mode)
-        assertTrue(outcome.fallbackReason?.contains("撤销") == true)
+        assertTrue(outcome.fallbackReason?.contains("revoked") == true)
         assertTrue(outcome.fallbackReason?.contains("SCHEDULE_EXACT_ALARM") == true)
         assertEquals(
             listOf("canScheduleExactAlarms", "setExactAndAllowWhileIdle", "setAndAllowWhileIdle"),

@@ -48,7 +48,7 @@ class WeChatShortcutsModule : BaseAppShortcutModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "action",
-            "操作",
+            "Action",
             ParameterType.ENUM,
             ACTION_PAY,
             options = launchTypes.keys.toList(),

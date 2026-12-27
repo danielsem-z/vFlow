@@ -68,7 +68,7 @@ internal object DeviceMediaSupport {
 
     private fun resolveDirectoryTarget(dir: File, fileName: String, label: String): SaveTarget {
         if (!ensureDirectory(dir)) {
-            return SaveTarget.Invalid("Could not create${label}or the path is not a folder: ${dir.absolutePath}")
+            return SaveTarget.Invalid("Could not create the ${label}, or the path is not a folder: ${dir.absolutePath}")
         }
         return SaveTarget.FileTarget(File(dir, fileName))
     }
@@ -133,9 +133,9 @@ internal object DeviceCaptureMessages {
             DeviceAccessErrorKind.SECURITY ->
                 "Camera permission denied or camera access blocked by the system, check the camera permission.$BACKGROUND_HINT$suffix"
             DeviceAccessErrorKind.CAMERA_ACCESS ->
-                "No access${lensLabel}camera; check that the camera permission is granted, no other app is using it, and the app is in the foreground.$BACKGROUND_HINT$suffix"
+                "Could not open the ${lensLabel} camera; check that the camera permission is granted, no other app is using it, and the app is in the foreground.$BACKGROUND_HINT$suffix"
             DeviceAccessErrorKind.UNKNOWN ->
-                "${lensLabel}camera failed; check that the camera permission is granted and the app is in the foreground.$BACKGROUND_HINT$suffix"
+                "The ${lensLabel} camera failed; check that the camera permission is granted and the app is in the foreground.$BACKGROUND_HINT$suffix"
         }
     }
 

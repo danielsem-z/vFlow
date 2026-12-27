@@ -14,14 +14,14 @@ import com.chaomixian.vflow.core.workflow.module.data.CreateVariableModule
  * 变量类型枚举（用户可见的中文类型名）
  */
 enum class VariableType(val displayName: String, val typeId: String, val storedValue: String) {
-    STRING("文本", VTypeRegistry.STRING.id, "string"),
-    NUMBER("数字", VTypeRegistry.NUMBER.id, "number"),
-    BOOLEAN("布尔", VTypeRegistry.BOOLEAN.id, "boolean"),
-    DICTIONARY("字典", VTypeRegistry.DICTIONARY.id, "dictionary"),
-    LIST("列表", VTypeRegistry.LIST.id, "list"),
-    IMAGE("图像", VTypeRegistry.IMAGE.id, "image"),
-    FILE("文件", VTypeRegistry.FILE.id, "file"),
-    COORDINATE("坐标", VTypeRegistry.COORDINATE.id, "coordinate"),
+    STRING("Text", VTypeRegistry.STRING.id, "string"),
+    NUMBER("Number", VTypeRegistry.NUMBER.id, "number"),
+    BOOLEAN("Boolean", VTypeRegistry.BOOLEAN.id, "boolean"),
+    DICTIONARY("Dictionary", VTypeRegistry.DICTIONARY.id, "dictionary"),
+    LIST("List", VTypeRegistry.LIST.id, "list"),
+    IMAGE("Image", VTypeRegistry.IMAGE.id, "image"),
+    FILE("File", VTypeRegistry.FILE.id, "file"),
+    COORDINATE("Coordinate", VTypeRegistry.COORDINATE.id, "coordinate"),
     COORDINATE_REGION("Coordinate Region", VTypeRegistry.COORDINATE_REGION.id, VTypeRegistry.COORDINATE_REGION.id),
     NOTIFICATION("Notification", VTypeRegistry.NOTIFICATION.id, VTypeRegistry.NOTIFICATION.id),
     UI_COMPONENT("UI Component", VTypeRegistry.UI_COMPONENT.id, VTypeRegistry.UI_COMPONENT.id),

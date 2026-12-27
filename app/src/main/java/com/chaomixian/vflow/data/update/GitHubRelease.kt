@@ -40,7 +40,7 @@ data class GitHubRelease(
     fun getFormattedDate(): String {
         return try {
             val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
-            val outputFormat = SimpleDateFormat("yyyy年MM月dd日", Locale.CHINA)
+            val outputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.CHINA)
             val date = inputFormat.parse(publishedAt)
             date?.let { outputFormat.format(it) } ?: publishedAt
         } catch (e: Exception) {
@@ -60,11 +60,11 @@ data class GitHubRelease(
             val diffInDays = diffInMillis / (1000 * 60 * 60 * 24)
 
             when {
-                diffInDays == 0L -> "今天"
+                diffInDays == 0L -> "Today"
                 diffInDays == 1L -> "Yesterday"
-                diffInDays < 30L -> "${diffInDays}days ago"
-                diffInDays < 365L -> "${diffInDays / 30}months ago"
-                else -> "${diffInDays / 365}years ago"
+                diffInDays < 30L -> "${diffInDays} days ago"
+                diffInDays < 365L -> "${diffInDays / 30} months ago"
+                else -> "${diffInDays / 365} years ago"
             }
         } catch (e: Exception) {
             publishedAt

@@ -38,7 +38,7 @@ class AlipayShortcutsModule : BaseAppShortcutModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "action",
-            "操作",
+            "Action",
             ParameterType.ENUM,
             ACTION_SCAN,
             options = actions.keys.toList(),

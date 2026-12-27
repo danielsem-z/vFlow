@@ -413,21 +413,21 @@ class WorkflowHandler(
         val systemVariables = listOf(
             mapOf(
                 "key" to "{{trigger.data}}",
-                "label" to "触发器数据",
+                "label" to "Trigger data",
                 "type" to "any",
-                "description" to "触发器传入的原始数据"
+                "description" to "Raw data from the trigger"
             ),
             mapOf(
                 "key" to "{{current_time}}",
-                "label" to "当前时间",
+                "label" to "Current time",
                 "type" to "number",
-                "description" to "当前时间戳（毫秒）"
+                "description" to "Current timestamp (ms)"
             ),
             mapOf(
                 "key" to "{{device_info}}",
-                "label" to "设备信息",
+                "label" to "Device info",
                 "type" to "dictionary",
-                "description" to "设备相关信息"
+                "description" to "Information about the device"
             )
         )
 
@@ -445,7 +445,7 @@ class WorkflowHandler(
                 "stepId" to stepId,
                 "stepName" to stepName,
                 "outputId" to "result",
-                "outputName" to "结果",
+                "outputName" to "Result",
                 "category" to "Steps"
             ))
         }

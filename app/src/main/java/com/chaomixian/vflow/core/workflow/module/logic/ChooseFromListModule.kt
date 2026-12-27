@@ -36,7 +36,7 @@ class ChooseFromListModule : BaseModule() {
             nameStringRes = R.string.param_vflow_logic_list_choose_prompt_name,
             name = "Prompt",
             staticType = ParameterType.STRING,
-            defaultValue = "请选择",
+            defaultValue = "Choose an option",
             acceptsMagicVariable = false
         ),
         InputDefinition(
@@ -72,7 +72,7 @@ class ChooseFromListModule : BaseModule() {
         val uiService = context.services.get(ExecutionUIService::class)
             ?: return ExecutionResult.Failure("Service missing", "Could not show the list")
         val selectedIndex = uiService.requestMenuChoice(
-            context.getVariableAsString("prompt", "请选择"),
+            context.getVariableAsString("prompt", "Choose an option"),
             items.map { it.asString() }
         ) ?: return ExecutionResult.Failure("Deselected", "User cancelled the list")
         val selectedItem = items.getOrNull(selectedIndex)

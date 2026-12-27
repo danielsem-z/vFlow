@@ -39,7 +39,7 @@ class ColorOSShortcutsModule : BaseAppShortcutModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "action",
-            "操作",
+            "Action",
             ParameterType.ENUM,
             ACTION_MEMORY,
             options = actions.keys.toList(),

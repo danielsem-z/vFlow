@@ -98,9 +98,9 @@ class VariableResolverTest {
             VariableResolver.resolve("before {%missingCall()%} after", createContext())
         }
 
-        assertTrue(error.message.orEmpty().contains("Inline JavaScript 执行失败"))
+        assertTrue(error.message.orEmpty().contains("Inline JavaScript failed"))
         assertTrue(error.message.orEmpty().contains("missingCall"))
-        assertTrue(error.message.orEmpty().contains("脚本: missingCall()"))
+        assertTrue(error.message.orEmpty().contains("Script: missingCall()"))
     }
 
     private fun createContext(

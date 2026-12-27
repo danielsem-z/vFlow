@@ -281,7 +281,7 @@ class CoreVolumeModule : BaseModule() {
         val streamName = getStreamName(context, stream)
         val pill = PillUtil.createPillFromParam(rawValue, inputDef)
         return when (action) {
-            ACTION_SET -> PillUtil.buildSpannable(context, "${streamName}Set to", pill)
+            ACTION_SET -> PillUtil.buildSpannable(context, "${streamName} set to", pill)
             ACTION_MUTE -> context.getString(R.string.summary_vflow_core_volume_action_mute, streamName)
             ACTION_UNMUTE -> context.getString(R.string.summary_vflow_core_volume_action_unmute, streamName)
             else -> null

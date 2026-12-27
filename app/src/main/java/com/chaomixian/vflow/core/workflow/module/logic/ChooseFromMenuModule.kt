@@ -153,7 +153,7 @@ class ChooseFromMenuModule : BaseModule() {
     override val uiProvider: ModuleUIProvider = MenuEditorUiProvider()
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition("prompt", "Prompt", ParameterType.STRING, defaultValue = "请选择", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_logic_menu_start_prompt_name),
+        InputDefinition("prompt", "Prompt", ParameterType.STRING, defaultValue = "Choose an option", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_logic_menu_start_prompt_name),
         InputDefinition(
             "items",
             "Menu Items",
@@ -183,7 +183,7 @@ class ChooseFromMenuModule : BaseModule() {
     override fun createSteps(): List<ActionStep> {
         val items = MenuBlockSupport.createItems(listOf("Option 1"))
         return listOf(
-            ActionStep(MENU_START_ID, mapOf("prompt" to "请选择", "items" to MenuBlockSupport.toParameters(items))),
+            ActionStep(MENU_START_ID, mapOf("prompt" to "Choose an option", "items" to MenuBlockSupport.toParameters(items))),
             ActionStep(MENU_ITEM_ID, mapOf("itemId" to items.first().id, "itemTitle" to items.first().title)),
             ActionStep(MENU_END_ID, emptyMap())
         )
@@ -210,7 +210,7 @@ class ChooseFromMenuModule : BaseModule() {
         val uiService = context.services.get(ExecutionUIService::class)
             ?: return ExecutionResult.Failure("Service missing", "Could not show the menu")
         val resolvedTitles = items.map { VariableResolver.resolve(it.title, context) }
-        val selectedIndex = uiService.requestMenuChoice(context.getVariableAsString("prompt", "请选择"), resolvedTitles)
+        val selectedIndex = uiService.requestMenuChoice(context.getVariableAsString("prompt", "Choose an option"), resolvedTitles)
             ?: return skipMenu(context)
         val selectedItem = items.getOrNull(selectedIndex) ?: return skipMenu(context)
         val selectedTitle = resolvedTitles[selectedIndex]
@@ -309,7 +309,7 @@ private class MenuEditorUiProvider : ModuleUIProvider {
         val prompt = StandardControlFactory.createTextInputLayout(
             context = context,
             isNumber = false,
-            currentValue = currentParameters["prompt"] ?: "请选择",
+            currentValue = currentParameters["prompt"] ?: "Choose an option",
             hint = context.getString(R.string.param_vflow_logic_menu_start_prompt_name)
         ).apply {
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {

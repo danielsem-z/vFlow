@@ -70,7 +70,7 @@ class WorkflowJsonImportParserTest {
         val workflow = parsed.workflows.single()
 
         assertTrue(workflow.id.isNotBlank())
-        assertEquals("未命名工作流", workflow.name)
+        assertEquals("Untitled Workflow", workflow.name)
         assertEquals("1.0.0", workflow.version)
         assertEquals(1, workflow.vFlowLevel)
         assertNotNull(workflow.tags)

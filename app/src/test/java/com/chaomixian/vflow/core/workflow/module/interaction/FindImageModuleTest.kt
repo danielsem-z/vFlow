@@ -41,7 +41,7 @@ class FindImageModuleTest {
         backend.decodeTemplate = false
 
         assertEquals(
-            ExecutionResult.Failure("加载失败", "无法加载模板图片。"),
+            ExecutionResult.Failure("Failed to load", "Could not load the template image."),
             module.execute(context()) {}
         )
         assertTrue(backend.images.isEmpty())
@@ -55,7 +55,7 @@ class FindImageModuleTest {
         val captureContext = context()
         val captureFailure = runCatching {
             module.execute(captureContext) {
-                if (it.message == "正在截取屏幕...") throw failure
+                if (it.message == "Capturing the screen...") throw failure
             }
         }.exceptionOrNull()
         assertSame(failure, captureFailure)
@@ -65,7 +65,7 @@ class FindImageModuleTest {
         val externalContext = context("external-screenshot")
         val externalFailure = runCatching {
             module.execute(externalContext) {
-                if (it.message == "正在使用外部截图...") throw failure
+                if (it.message == "Using external screenshot...") throw failure
             }
         }.exceptionOrNull()
         assertSame(failure, externalFailure)
@@ -93,7 +93,7 @@ class FindImageModuleTest {
         backend.decodeScreenshot = false
 
         assertEquals(
-            ExecutionResult.Failure("加载失败", "无法加载外部截图。"),
+            ExecutionResult.Failure("Failed to load", "Could not load the external screenshot."),
             module.execute(context) {}
         )
         assertEquals(1, backend.images.single().recycles)
@@ -110,7 +110,7 @@ class FindImageModuleTest {
 
         backend.captureResult = false
         assertEquals(
-            ExecutionResult.Failure("截图失败", "无法截取屏幕，请检查 Shizuku 或 Root 权限。"),
+            ExecutionResult.Failure("Screenshot failed", "Could not capture the screen, check Shizuku or root."),
             module.execute(context) {}
         )
         assertFalse(backend.captures.single().exists())
@@ -118,7 +118,7 @@ class FindImageModuleTest {
         backend.captureResult = true
         backend.decodeScreenshot = false
         assertEquals(
-            ExecutionResult.Failure("加载失败", "无法加载截图。"),
+            ExecutionResult.Failure("Failed to load", "Could not load the screenshot."),
             module.execute(context) {}
         )
         assertFalse(backend.captures.last().exists())
@@ -157,7 +157,7 @@ class FindImageModuleTest {
             val matchingProgress = CompletableDeferred<Unit>()
             val execution = launch {
                 module.execute(context) {
-                    if (it.message.startsWith("正在进行图片匹配")) {
+                    if (it.message.startsWith("Matching image")) {
                         matchingProgress.complete(Unit)
                         awaitCancellation()
                     }
@@ -208,7 +208,7 @@ class FindImageModuleTest {
 
         val progressFailure = runCatching {
             module.execute(context) {
-                if (it.message.startsWith("正在进行图片匹配")) throw failure
+                if (it.message.startsWith("Matching image")) throw failure
             }
         }.exceptionOrNull()
         assertSame(failure, progressFailure)
@@ -230,8 +230,8 @@ class FindImageModuleTest {
 
         assertEquals(
             ExecutionResult.Failure(
-                "未找到图片",
-                "在屏幕上未找到与模板图片匹配的区域。相似度要求: 70%。请检查模板图片是否正确，或降低相似度要求。",
+                "Image not found",
+                "No region on screen matches the template image. Required similarity: 70%. Check that the template image is correct, or lower the similarity.",
                 mapOf("count" to VNumber(0.0), "all_results" to emptyList<Any>(), "first_result" to VNull)
             ),
             module.execute(context("external-screenshot")) {}
@@ -245,7 +245,7 @@ class FindImageModuleTest {
 
         val thrown = runCatching {
             module.execute(context("external-screenshot")) {
-                if (it.message.startsWith("找到 ")) throw failure
+                if (it.message.startsWith("Found ")) throw failure
             }
         }.exceptionOrNull()
 
@@ -269,10 +269,10 @@ class FindImageModuleTest {
         )
         assertEquals(
             listOf(
-                "正在加载模板图片...",
-                if (context.getVariableAsImage("screenshot_uri") != null) "正在使用外部截图..." else "正在截取屏幕...",
-                "正在进行图片匹配 (模板: 6x8)...",
-                "找到 2 个匹配，最相似坐标: (13, 24)，相似度: 87%"
+                "Loading template image...",
+                if (context.getVariableAsImage("screenshot_uri") != null) "Using external screenshot..." else "Capturing the screen...",
+                "Matching image (template: 6x8)...",
+                "Found 2 matches, closest coordinates: (13, 24), similarity: 87%"
             ),
             progress
         )

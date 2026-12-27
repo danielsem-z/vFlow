@@ -55,7 +55,7 @@ class RecordAudioModuleTest {
 
     @Test
     fun `fallback metadata name is localized label`() {
-        assertEquals("录音", module.metadata.name)
+        assertEquals("Record Audio", module.metadata.name)
         assertTrue(module.metadata.description.isNotEmpty())
     }
 

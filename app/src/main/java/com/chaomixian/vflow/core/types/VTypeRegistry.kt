@@ -17,22 +17,22 @@ import com.chaomixian.vflow.core.types.complex.VTime
 import com.chaomixian.vflow.core.types.complex.VUiComponent
 
 object VTypeRegistry {
-    val ANY = SimpleVType("vflow.type.any", "任意")
-    val NUMBER = SimpleVType("vflow.type.number", "数字", ANY) { VNumberCompanion.propertyDefs() }
-    val BOOLEAN = SimpleVType("vflow.type.boolean", "布尔", ANY) { VBooleanCompanion.propertyDefs() }
-    val STRING = SimpleVType("vflow.type.string", "文本", ANY) { VStringCompanion.propertyDefs() }
+    val ANY = SimpleVType("vflow.type.any", "Any")
+    val NUMBER = SimpleVType("vflow.type.number", "Number", ANY) { VNumberCompanion.propertyDefs() }
+    val BOOLEAN = SimpleVType("vflow.type.boolean", "Boolean", ANY) { VBooleanCompanion.propertyDefs() }
+    val STRING = SimpleVType("vflow.type.string", "Text", ANY) { VStringCompanion.propertyDefs() }
     val NULL = SimpleVType("vflow.type.null", "Null", ANY)
 
-    val LIST = SimpleVType("vflow.type.list", "列表", ANY) { VListCompanion.propertyDefs() }
-    val DICTIONARY = SimpleVType("vflow.type.dictionary", "字典", ANY) { VDictionaryCompanion.propertyDefs() }
+    val LIST = SimpleVType("vflow.type.list", "List", ANY) { VListCompanion.propertyDefs() }
+    val DICTIONARY = SimpleVType("vflow.type.dictionary", "Dictionary", ANY) { VDictionaryCompanion.propertyDefs() }
 
-    val IMAGE = SimpleVType("vflow.type.image", "图片", ANY) { VImage.propertyDefs() }
-    val FILE = SimpleVType("vflow.type.file", "文件", ANY) { VFile.propertyDefs() }
-    val DATE = SimpleVType("vflow.type.date", "日期", ANY) { VDate.propertyDefs() }
-    val TIME = SimpleVType("vflow.type.time", "时间", ANY) { VTime.propertyDefs() }
+    val IMAGE = SimpleVType("vflow.type.image", "Image", ANY) { VImage.propertyDefs() }
+    val FILE = SimpleVType("vflow.type.file", "File", ANY) { VFile.propertyDefs() }
+    val DATE = SimpleVType("vflow.type.date", "Date", ANY) { VDate.propertyDefs() }
+    val TIME = SimpleVType("vflow.type.time", "Time", ANY) { VTime.propertyDefs() }
     val SCREEN_ELEMENT = SimpleVType("vflow.type.screen_element", "Screen Element", ANY) { VScreenElement.propertyDefs() }
     val UI_COMPONENT = SimpleVType("vflow.type.uicomponent", "UI Component", ANY) { VUiComponent.propertyDefs() }
-    val COORDINATE = SimpleVType("vflow.type.coordinate", "坐标", ANY) { VCoordinate.propertyDefs() }
+    val COORDINATE = SimpleVType("vflow.type.coordinate", "Coordinate", ANY) { VCoordinate.propertyDefs() }
     val COORDINATE_REGION = SimpleVType("vflow.type.coordinate_region", "Coordinate Region", ANY) { VCoordinateRegion.propertyDefs() }
     val NOTIFICATION = SimpleVType("vflow.type.notification_object", "Notification", ANY) { VNotification.propertyDefs() }
     val EVENT = SimpleVType("vflow.type.event", "UI event", ANY) { VEvent.propertyDefs() }

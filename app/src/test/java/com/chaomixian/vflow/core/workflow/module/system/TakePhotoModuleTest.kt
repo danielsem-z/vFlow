@@ -55,7 +55,7 @@ class TakePhotoModuleTest {
 
     @Test
     fun `fallback metadata name is localized label`() {
-        assertEquals("拍照", module.metadata.name)
+        assertEquals("Take Photo", module.metadata.name)
         assertTrue(module.metadata.description.isNotEmpty())
     }
 

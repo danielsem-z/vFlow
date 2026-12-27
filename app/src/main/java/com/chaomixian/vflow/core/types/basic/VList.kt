@@ -63,11 +63,11 @@ data class VList(override val raw: @RawValue List<VObject>) : EnhancedBaseVObjec
     fun getAvailableIndicesWithTypes(): List<Pair<Int, String>> {
         return raw.mapIndexed { index, value ->
             val typeName = when (value) {
-                is VString -> "文本"
-                is VNumber -> "数字"
-                is VBoolean -> "布尔"
-                is VList -> "列表"
-                is VDictionary -> "字典"
+                is VString -> "Text"
+                is VNumber -> "Number"
+                is VBoolean -> "Boolean"
+                is VList -> "List"
+                is VDictionary -> "Dictionary"
                 else -> value.type.name
             }
             index to typeName

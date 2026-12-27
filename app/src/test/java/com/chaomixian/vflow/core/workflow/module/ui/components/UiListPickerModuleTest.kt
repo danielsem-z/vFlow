@@ -70,7 +70,7 @@ class UiListPickerModuleTest {
     @Test
     fun `metadata name fallback is the localized Chinese label`() {
         // 当 R.string 资源不可用时，模块应仍能 fallback 到写死的字符串
-        assertEquals("列表选择", module.metadata.name)
+        assertEquals("List Picker", module.metadata.name)
         assertTrue(module.metadata.description.isNotEmpty())
     }
 }

@@ -63,14 +63,14 @@ class FeishuMediaUploadModule : BaseModule() {
     )
 
     private val parentTypeOptions = listOf(
-        "doc_image" to "旧版文档图片",
-        "docx_image" to "新版文档图片",
-        "sheet_image" to "电子表格图片",
-        "doc_file" to "旧版文档文件",
-        "docx_file" to "新版文档文件",
-        "sheet_file" to "电子表格文件",
-        "bitable_image" to "多维表格图片",
-        "bitable_file" to "多维表格文件"
+        "doc_image" to "Old document image",
+        "docx_image" to "New document image",
+        "sheet_image" to "Spreadsheet image",
+        "doc_file" to "Old document file",
+        "docx_file" to "New document file",
+        "sheet_file" to "Spreadsheet file",
+        "bitable_image" to "Bitable image",
+        "bitable_file" to "Bitable file"
     )
 
     override fun getEditorActions(step: ActionStep?, allSteps: List<ActionStep>?): List<EditorAction> {

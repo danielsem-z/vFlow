@@ -70,11 +70,11 @@ data class VDictionary(override val raw: @RawValue Map<String, VObject>) : Enhan
     fun getAvailableKeysWithTypes(): List<Pair<String, String>> {
         return raw.entries.map { (key, value) ->
             val typeName = when (value) {
-                is VString -> "文本"
-                is VNumber -> "数字"
-                is VBoolean -> "布尔"
-                is VList -> "列表"
-                is VDictionary -> "字典"
+                is VString -> "Text"
+                is VNumber -> "Number"
+                is VBoolean -> "Boolean"
+                is VList -> "List"
+                is VDictionary -> "Dictionary"
                 else -> value.type.name
             }
             key to typeName

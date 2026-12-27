@@ -74,7 +74,7 @@ class DeviceMediaSupportTest {
         val target = DeviceMediaSupport.resolveSaveTarget("photo.jpg", temp.root, defaultName)
 
         assertTrue(target is DeviceMediaSupport.SaveTarget.Invalid)
-        assertTrue((target as DeviceMediaSupport.SaveTarget.Invalid).reason.contains("绝对路径"))
+        assertTrue((target as DeviceMediaSupport.SaveTarget.Invalid).reason.contains("must be absolute"))
     }
 
     @Test
@@ -92,7 +92,7 @@ class DeviceMediaSupportTest {
         val target = DeviceMediaSupport.resolveSaveTarget(File(blocker, "photo.jpg").absolutePath, temp.root, defaultName)
 
         assertTrue(target is DeviceMediaSupport.SaveTarget.Invalid)
-        assertTrue((target as DeviceMediaSupport.SaveTarget.Invalid).reason.contains("不是目录"))
+        assertTrue((target as DeviceMediaSupport.SaveTarget.Invalid).reason.contains("not a folder"))
     }
 
     @Test
@@ -100,7 +100,7 @@ class DeviceMediaSupportTest {
         val target = DeviceMediaSupport.resolveSaveTarget("/tmp/bad\u0000name.jpg", temp.root, defaultName)
 
         assertTrue(target is DeviceMediaSupport.SaveTarget.Invalid)
-        assertTrue((target as DeviceMediaSupport.SaveTarget.Invalid).reason.contains("非法字符"))
+        assertTrue((target as DeviceMediaSupport.SaveTarget.Invalid).reason.contains("illegal character"))
     }
 
     // ---- MediaScanner 收录策略 ----
@@ -189,13 +189,13 @@ class DeviceMediaSupportTest {
     fun `camera failure message mentions permission and background limits`() {
         val message = DeviceCaptureMessages.cameraFailure(
             DeviceAccessErrorKind.SECURITY,
-            "前置",
+            "front",
             "Permission Denial: camera"
         )
 
-        assertTrue(message.contains("相机权限"))
+        assertTrue(message.contains("camera permission"))
         assertTrue(message.contains("Android 9+"))
-        assertTrue(message.contains("前台服务"))
+        assertTrue(message.contains("foreground service"))
         assertTrue(message.contains("Permission Denial: camera"))
     }
 
@@ -203,12 +203,12 @@ class DeviceMediaSupportTest {
     fun `camera access failure message is actionable`() {
         val message = DeviceCaptureMessages.cameraFailure(
             DeviceAccessErrorKind.CAMERA_ACCESS,
-            "后置",
+            "rear",
             "CAMERA_DISABLED (2)"
         )
 
-        assertTrue(message.contains("后置"))
-        assertTrue(message.contains("前台"))
+        assertTrue(message.contains("rear"))
+        assertTrue(message.contains("foreground"))
         assertTrue(message.contains("CAMERA_DISABLED (2)"))
     }
 
@@ -219,9 +219,9 @@ class DeviceMediaSupportTest {
             "start failed"
         )
 
-        assertTrue(message.contains("麦克风权限"))
+        assertTrue(message.contains("Microphone permission"))
         assertTrue(message.contains("Android 9+"))
-        assertTrue(message.contains("前台"))
+        assertTrue(message.contains("foreground"))
         assertTrue(message.contains("start failed"))
     }
 

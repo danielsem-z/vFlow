@@ -128,7 +128,7 @@ class IThomeCheckInModule : BaseModule() {
         while (System.currentTimeMillis() < deadline) {
             val node = findNodeByViewId(service, viewId)
             if (node != null) {
-                onProgress(ProgressUpdate("Tapping ITHome$label"))
+                onProgress(ProgressUpdate("Tapping ITHome $label"))
                 val success = clickNode(service, node)
                 node.recycle()
                 if (success) return true

@@ -237,7 +237,7 @@ class TakePhotoModule : BaseModule() {
 
         onProgress(ProgressUpdate(appContext.getString(R.string.msg_vflow_device_take_photo_opening)))
 
-        val lensLabel = if (cameraFacing == CAMERA_FRONT) "前置" else "后置"
+        val lensLabel = if (cameraFacing == CAMERA_FRONT) "front" else "rear"
         val targetLensFacing = if (cameraFacing == CAMERA_FRONT) {
             CameraCharacteristics.LENS_FACING_FRONT
         } else {
@@ -266,7 +266,7 @@ class TakePhotoModule : BaseModule() {
         }
         val resolvedCameraId = cameraId ?: return@withContext ExecutionResult.Failure(
             "Requested camera not found",
-            "Not found on this device: ${lensLabel}camera; no other camera will be used instead."
+            "Not found on this device: ${lensLabel} camera; no other camera will be used instead."
         )
 
         val captureResult = withTimeoutOrNull(15000L) {

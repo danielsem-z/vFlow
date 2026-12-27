@@ -183,6 +183,6 @@ class PushModulesTest {
         )
 
         assertFalse(result.isValid)
-        assertEquals("自定义 JSON 格式错误", result.errorMessage)
+        assertEquals("Invalid custom JSON", result.errorMessage)
     }
 }

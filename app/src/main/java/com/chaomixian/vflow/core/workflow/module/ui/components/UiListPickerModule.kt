@@ -57,7 +57,7 @@ class UiListPickerModule : BaseUiComponentModule() {
         InputDefinition(
             "label", "Tags",
             ParameterType.STRING,
-            "请选择",
+            "Choose an option",
             acceptsMagicVariable = true,
             nameStringRes = R.string.param_vflow_ui_component_listpicker_label_name
         ),

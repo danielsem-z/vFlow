@@ -68,7 +68,7 @@ class UiSelectorModule : BaseModule() {
         ),
         InputDefinition(
             "result_selection",
-            "结果选择",
+            "Result selection",
             ParameterType.ENUM,
             RESULT_FIRST,
             options = resultSelectionOptions,

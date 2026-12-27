@@ -29,7 +29,7 @@ class FeishuGetMessageHistoryModuleTest {
             pageSize = 20
         )
 
-        assertEquals("thread 模式暂不支持按时间范围查询，请清空开始时间和结束时间", error)
+        assertEquals("thread mode does not support time ranges yet; clear the start and end times", error)
     }
 
     @Test
