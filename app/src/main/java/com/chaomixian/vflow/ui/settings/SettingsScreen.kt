@@ -91,7 +91,6 @@ data class SettingsScreenActions(
     val onOpenLanguageDialog: () -> Unit,
     val onOpenModuleConfig: () -> Unit,
     val onOpenGlobalVariables: () -> Unit,
-    val onOpenModelConfig: () -> Unit,
     val onSetAutoCheckUpdatesEnabled: (Boolean) -> Unit,
     val onSetAllowShowOnLockScreen: (Boolean) -> Unit,
     val onSetApiEnabled: (Boolean) -> Unit,
@@ -179,8 +178,6 @@ fun SettingsScreen(
     val moduleConfigSubtitle = stringResource(R.string.settings_module_config_desc)
     val globalVariablesTitle = stringResource(R.string.settings_global_variables)
     val globalVariablesSubtitle = stringResource(R.string.settings_global_variables_desc)
-    val modelConfigTitle = stringResource(R.string.settings_model_config)
-    val modelConfigSubtitle = stringResource(R.string.settings_model_config_desc)
     val autoCheckUpdatesTitle = stringResource(R.string.settings_switch_auto_check_updates)
     val autoCheckUpdatesSubtitle = stringResource(R.string.settings_switch_auto_check_updates_desc)
     val lockScreenTitle = stringResource(R.string.settings_switch_allow_show_on_lock_screen)
@@ -278,7 +275,6 @@ fun SettingsScreen(
     val showGeneralSection = listOf(
         generalSectionTitle,
         moduleConfigTitle, moduleConfigSubtitle,
-        modelConfigTitle, modelConfigSubtitle,
         autoCheckUpdatesTitle, autoCheckUpdatesSubtitle,
         lockScreenTitle, lockScreenSubtitle,
         apiEnabledTitle, apiEnabledSubtitle,
@@ -440,14 +436,6 @@ fun SettingsScreen(
                     tone = paletteTone(),
                     position = SettingsGroupPosition.Middle,
                     onClick = actions.onOpenGlobalVariables
-                )
-                NativeEntryRow(
-                    title = modelConfigTitle,
-                    subtitle = modelConfigSubtitle,
-                    icon = Icons.Default.AutoAwesome,
-                    tone = paletteTone(),
-                    position = SettingsGroupPosition.Middle,
-                    onClick = actions.onOpenModelConfig
                 )
                 NativeSwitchRow(
                     title = autoCheckUpdatesTitle,

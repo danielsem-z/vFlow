@@ -206,12 +206,6 @@
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.vFlow" />
 
-        <activity
-            android:name=".ui.chat.ChatBenchmarkHostActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.vFlow" />
-
         <service
             android:name=".services.TriggerService"
             android:exported="true" android:permission="android.permission.FOREGROUND_SERVICE"
@@ -396,12 +390,6 @@
             android:name=".ui.settings.ModuleConfigActivity"
             android:exported="false"
             android:label="模块配置"
-            android:theme="@style/Theme.vFlow" />
-
-        <activity
-            android:name=".ui.settings.ModelConfigActivity"
-            android:exported="false"
-            android:label="@string/settings_model_config"
             android:theme="@style/Theme.vFlow" />
 
         <activity

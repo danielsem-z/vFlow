@@ -144,9 +144,6 @@ fun SettingsRoute(
             onOpenGlobalVariables = {
                 context.startActivity(Intent(context, GlobalVariableConfigActivity::class.java))
             },
-            onOpenModelConfig = {
-                context.startActivity(ModelConfigActivity.createIntent(context))
-            },
             onSetAutoCheckUpdatesEnabled = { enabled ->
                 settingsViewModel.setAutoCheckUpdatesEnabled(context, enabled)
             },
