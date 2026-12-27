@@ -13,10 +13,13 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  GRADLE_FLAGS: -Pvflow.abi=arm64-v8a -Dorg.gradle.jvmargs=-Xmx10g
+
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +32,19 @@ jobs:
         with:
           gradle-version: wrapper
           cache-read-only: false
-      - run: ./gradlew --stacktrace :app:assembleRelease
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .gradle
+            build
+            app/build
+            core/build
+            app/src/main/assets/vFlowCore.dex
+            app/src/main/assets/vFlowCore.version
+          key: state-apk-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}-${{ github.sha }}
+          restore-keys: state-apk-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}-
+      - run: ./gradlew --stacktrace $GRADLE_FLAGS :app:assembleRelease -x lintVitalRelease
       - uses: actions/upload-artifact@v4
         with:
           name: vflow-arm64-unsigned
@@ -38,7 +53,7 @@ jobs:
 
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,9 +65,51 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: wrapper
-      - run: ./gradlew --stacktrace :app:testDebugUnitTest
+          cache-read-only: false
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .gradle
+            build
+            app/build
+            core/build
+            app/src/main/assets/vFlowCore.dex
+            app/src/main/assets/vFlowCore.version
+          key: state-tests-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}-${{ github.sha }}
+          restore-keys: state-tests-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}-
+      - run: ./gradlew --stacktrace $GRADLE_FLAGS :app:testDebugUnitTest
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: test-reports
           path: app/build/reports/tests
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+          cache-read-only: false
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .gradle
+            build
+            app/build
+            core/build
+            app/src/main/assets/vFlowCore.dex
+            app/src/main/assets/vFlowCore.version
+          key: state-lint-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}-${{ github.sha }}
+          restore-keys: state-lint-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/**') }}-
+      - run: ./gradlew --stacktrace $GRADLE_FLAGS :app:lintVitalRelease

@@ -113,8 +113,9 @@ android {
         abi {
             isEnable = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-            isUniversalApk = true
+            val onlyAbi = providers.gradleProperty("vflow.abi").orNull
+            if (onlyAbi != null) include(onlyAbi) else include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            isUniversalApk = onlyAbi == null
         }
     }
 
@@ -152,7 +153,7 @@ dependencies {
     implementation(libs.reorderable)
 
     // 扩展图标库
-    implementation("androidx.compose.material:material-icons-extended")
+    implementation("androidx.compose.material:material-icons-core")
 
     // 核心 UI 库
     implementation("androidx.core:core-ktx:1.18.0")
