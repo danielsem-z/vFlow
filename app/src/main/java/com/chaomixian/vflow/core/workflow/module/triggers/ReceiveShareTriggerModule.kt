@@ -25,9 +25,9 @@ class ReceiveShareTriggerModule : BaseModule() {
 
     override val id = "vflow.trigger.share"
     override val metadata = ActionMetadata(
-        name = "接收分享",  // Fallback
+        name = "Receive Share",  // Fallback
         nameStringRes = R.string.module_vflow_trigger_share_name,
-        description = "当有内容（如文本、图片、文件）分享到vFlow时启动工作流。",  // Fallback
+        description = "Start workflow when content (text, image, file) is shared to vFlow.",  // Fallback
         descriptionStringRes = R.string.module_vflow_trigger_share_desc,
         iconRes = R.drawable.rounded_inbox_text_share_24, // 使用新创建的图标
         category = "触发器",
@@ -44,7 +44,7 @@ class ReceiveShareTriggerModule : BaseModule() {
         InputDefinition(
             id = "acceptedType",
             nameStringRes = R.string.param_vflow_trigger_share_accepted_type_name,
-            name = "接收内容类型",
+            name = "Accepted Content Type",
             staticType = ParameterType.ENUM,
             defaultValue = TYPE_ANY,
             options = acceptedTypes,
@@ -79,9 +79,9 @@ class ReceiveShareTriggerModule : BaseModule() {
         val rawType = step?.parameters?.get("acceptedType") as? String
         val type = input.normalizeEnumValue(rawType) ?: TYPE_ANY
         return when (type) {
-            TYPE_TEXT, TYPE_LINK -> listOf(OutputDefinition("shared_content", "分享的文本", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_share_text_name))
-            TYPE_IMAGE -> listOf(OutputDefinition("shared_content", "分享的图片", VTypeRegistry.IMAGE.id, nameStringRes = R.string.output_vflow_trigger_share_image_name))
-            else -> listOf(OutputDefinition("shared_content", "分享的内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_share_content_name))
+            TYPE_TEXT, TYPE_LINK -> listOf(OutputDefinition("shared_content", "Shared Text", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_share_text_name))
+            TYPE_IMAGE -> listOf(OutputDefinition("shared_content", "Shared Image", VTypeRegistry.IMAGE.id, nameStringRes = R.string.output_vflow_trigger_share_image_name))
+            else -> listOf(OutputDefinition("shared_content", "Shared Content", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_share_content_name))
         }
     }
 
@@ -110,9 +110,9 @@ class ReceiveShareTriggerModule : BaseModule() {
     ): ExecutionResult {
         // 从执行上下文中获取由 ShareReceiverActivity 传入的数据
         val receivedData = context.triggerData
-            ?: return ExecutionResult.Failure("触发失败", "没有接收到分享数据。")
+            ?: return ExecutionResult.Failure("Trigger Failed", "No shared data received.")
 
-        onProgress(ProgressUpdate("已接收到分享内容"))
+        onProgress(ProgressUpdate("Shared content received"))
         // 将接收到的数据作为模块的输出
         return ExecutionResult.Success(outputs = mapOf("shared_content" to receivedData))
     }

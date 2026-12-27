@@ -52,8 +52,8 @@ class WebhookPushModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_network_webhook_push_name,
         descriptionStringRes = R.string.module_vflow_network_webhook_push_desc,
-        name = "Webhook 推送",
-        description = "向任意 Webhook 地址推送消息",
+        name = "Webhook Push",
+        description = "Push messages to any webhook endpoint",
         iconRes = R.drawable.rounded_ios_share_24,
         category = "网络",
         categoryId = "network"
@@ -75,14 +75,14 @@ class WebhookPushModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "url",
-            name = "Webhook 地址",
+            name = "Webhook URL",
             nameStringRes = R.string.param_vflow_network_webhook_push_url_name,
             staticType = ParameterType.STRING,
             supportsRichText = true
         ),
         InputDefinition(
             id = "method",
-            name = "请求方法",
+            name = "Request Method",
             nameStringRes = R.string.param_vflow_network_webhook_push_method_name,
             staticType = ParameterType.ENUM,
             defaultValue = METHOD_POST,
@@ -96,7 +96,7 @@ class WebhookPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "body_type",
-            name = "内容格式",
+            name = "Body Format",
             nameStringRes = R.string.param_vflow_network_webhook_push_body_type_name,
             staticType = ParameterType.ENUM,
             defaultValue = BODY_JSON,
@@ -117,7 +117,7 @@ class WebhookPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "title",
-            name = "标题",
+            name = "Title",
             nameStringRes = R.string.param_vflow_network_webhook_push_title_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -126,7 +126,7 @@ class WebhookPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "message",
-            name = "消息内容",
+            name = "Message",
             nameStringRes = R.string.param_vflow_network_webhook_push_message_name,
             staticType = ParameterType.STRING,
             supportsRichText = true,
@@ -134,7 +134,7 @@ class WebhookPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "custom_json_body",
-            name = "JSON 内容",
+            name = "JSON Body",
             nameStringRes = R.string.param_vflow_network_webhook_push_custom_json_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -144,7 +144,7 @@ class WebhookPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "raw_body",
-            name = "自定义文本",
+            name = "Custom Text",
             nameStringRes = R.string.param_vflow_network_webhook_push_raw_body_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -155,7 +155,7 @@ class WebhookPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "form_fields_json",
-            name = "表单字段 JSON",
+            name = "Form Fields JSON",
             nameStringRes = R.string.param_vflow_network_webhook_push_form_fields_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -166,7 +166,7 @@ class WebhookPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "headers_json",
-            name = "请求头 JSON",
+            name = "Headers JSON",
             nameStringRes = R.string.param_vflow_network_webhook_push_headers_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -177,7 +177,7 @@ class WebhookPushModule : BaseModule() {
     ) + moduleProxyInputDefinitions() + listOf(
         InputDefinition(
             id = "timeout",
-            name = "超时(秒)",
+            name = "Timeout (sec)",
             nameStringRes = R.string.param_vflow_network_webhook_push_timeout_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 15,
@@ -186,23 +186,23 @@ class WebhookPushModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_network_webhook_push_success_name),
-        OutputDefinition("status_code", "状态码", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_webhook_push_status_code_name),
-        OutputDefinition("response_body", "响应内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_webhook_push_response_body_name),
-        OutputDefinition("error", "错误信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_webhook_push_error_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_network_webhook_push_success_name),
+        OutputDefinition("status_code", "Status Code", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_webhook_push_status_code_name),
+        OutputDefinition("response_body", "Response Body", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_webhook_push_response_body_name),
+        OutputDefinition("error", "Error Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_webhook_push_error_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
         val inputs = getInputs()
         val methodPill = PillUtil.createPillFromParam(step.parameters["method"], inputs.find { it.id == "method" }, isModuleOption = true)
         val urlPill = PillUtil.createPillFromParam(step.parameters["url"], inputs.find { it.id == "url" })
-        return PillUtil.buildSpannable(context, "Webhook 推送", methodPill, urlPill)
+        return PillUtil.buildSpannable(context, "Webhook Push", methodPill, urlPill)
     }
 
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
         val url = step.parameters["url"]?.toString()?.trim().orEmpty()
         if (url.isEmpty()) {
-            return ValidationResult(false, "Webhook 地址不能为空")
+            return ValidationResult(false, "Webhook address cannot be empty")
         }
         val inputs = getInputs()
         val bodyType = inputs.find { it.id == "body_type" }?.normalizeEnumValue(step.parameters["body_type"]?.toString()) ?: BODY_JSON
@@ -211,27 +211,27 @@ class WebhookPushModule : BaseModule() {
 
         if (bodyType == BODY_CUSTOM_JSON) {
             if (customJsonBody.isEmpty()) {
-                return ValidationResult(false, "自定义 JSON 不能为空")
+                return ValidationResult(false, "Custom JSON cannot be empty")
             }
             try {
                 JsonParser.parseString(customJsonBody)
             } catch (_: Exception) {
-                return ValidationResult(false, "自定义 JSON 格式错误")
+                return ValidationResult(false, "Invalid custom JSON")
             }
         } else if (message.isEmpty()) {
-            return ValidationResult(false, "消息内容不能为空")
+            return ValidationResult(false, "Message cannot be empty")
         }
 
         if (!step.parameters["headers_json"]?.toString().isNullOrBlank() &&
             parseHeadersJson(step.parameters["headers_json"]?.toString().orEmpty()).error != null
         ) {
-            return ValidationResult(false, "请求头 JSON 格式错误")
+            return ValidationResult(false, "Invalid request header JSON")
         }
 
         if (bodyType == BODY_FORM) {
             val formFieldsJson = step.parameters["form_fields_json"]?.toString().orEmpty().trim()
             if (formFieldsJson.isNotEmpty() && parseJsonObjectStringMap(formFieldsJson) == null) {
-                return ValidationResult(false, "表单字段 JSON 必须是对象")
+                return ValidationResult(false, "Form fields JSON must be an object")
             }
         }
 

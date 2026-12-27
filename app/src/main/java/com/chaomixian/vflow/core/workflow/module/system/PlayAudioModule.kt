@@ -27,9 +27,9 @@ class PlayAudioModule : BaseModule() {
     override val id = "vflow.device.play_audio"
 
     override val metadata = ActionMetadata(
-        name = "播放音频",
+        name = "Play Audio",
         nameStringRes = R.string.module_vflow_device_play_audio_name,
-        description = "播放系统自带的音频或本地音频文件，支持设置音量。",
+        description = "Play built-in system sounds or local audio files, with volume control support.",
         descriptionStringRes = R.string.module_vflow_device_play_audio_desc,
         iconRes = R.drawable.rounded_volume_up_24,
         category = "应用与系统",
@@ -55,7 +55,7 @@ class PlayAudioModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "audioType",
-            name = "音频类型",
+            name = "Audio Type",
             staticType = ParameterType.ENUM,
             defaultValue = "system",
             options = listOf("system", "local"),
@@ -64,7 +64,7 @@ class PlayAudioModule : BaseModule() {
         ),
         InputDefinition(
             id = "systemSound",
-            name = "系统音频",
+            name = "System Sound",
             staticType = ParameterType.ENUM,
             defaultValue = "notification",
             options = listOf(
@@ -78,7 +78,7 @@ class PlayAudioModule : BaseModule() {
         ),
         InputDefinition(
             id = "localFile",
-            name = "本地文件路径",
+            name = "Local File Path",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -89,7 +89,7 @@ class PlayAudioModule : BaseModule() {
         ),
         InputDefinition(
             id = "volume",
-            name = "音量 (%)",
+            name = "Volume (%)",
             staticType = ParameterType.NUMBER,
             defaultValue = 100,
             acceptsMagicVariable = false,
@@ -98,7 +98,7 @@ class PlayAudioModule : BaseModule() {
         ),
         InputDefinition(
             id = "await",
-            name = "等待播放完成",
+            name = "Wait for playback to complete",
             staticType = ParameterType.BOOLEAN,
             defaultValue = true,
             acceptsMagicVariable = false,
@@ -122,7 +122,7 @@ class PlayAudioModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_play_audio_success_name
         )
@@ -148,7 +148,7 @@ class PlayAudioModule : BaseModule() {
             }
         }
 
-        val volumeText = if (volume.toInt() != 100) "音量：${volume}%" else ""
+        val volumeText = if (volume.toInt() != 100) "Volume: ${volume}%" else ""
 
         val result = StringBuilder()
         result.append(context.getString(R.string.module_vflow_device_play_audio_name))

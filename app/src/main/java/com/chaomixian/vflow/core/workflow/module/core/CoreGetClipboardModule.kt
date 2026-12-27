@@ -23,9 +23,9 @@ class CoreGetClipboardModule : BaseModule() {
 
     override val id = "vflow.core.get_clipboard"
     override val metadata = ActionMetadata(
-        name = "读取剪贴板",  // Fallback
+        name = "Get Clipboard",  // Fallback
         nameStringRes = R.string.module_vflow_core_get_clipboard_name,
-        description = "使用 vFlow Core 读取剪贴板内容。",  // Fallback
+        description = "Use vFlow Core to read clipboard content.",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_get_clipboard_desc,
         iconRes = R.drawable.rounded_content_paste_24,
         category = "Core (Beta)",
@@ -44,8 +44,8 @@ class CoreGetClipboardModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = emptyList()
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("text", "剪贴板内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_core_get_clipboard_text_name),
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_get_clipboard_success_name)
+        OutputDefinition("text", "Clipboard Content", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_core_get_clipboard_text_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_get_clipboard_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -62,16 +62,16 @@ class CoreGetClipboardModule : BaseModule() {
         }
         if (!connected) {
             return ExecutionResult.Failure(
-                "Core 未连接",
-                "vFlow Core 服务未运行。请确保已授予 Shizuku 或 Root 权限。"
+                "Core Not Connected",
+                "vFlow Core service not running. Please ensure Shizuku or Root permission is granted."
             )
         }
 
         // 2. 执行操作
-        onProgress(ProgressUpdate("正在使用 vFlow Core 读取剪贴板..."))
+        onProgress(ProgressUpdate("Reading clipboard via vFlow Core..."))
         val text = VFlowCoreBridge.getClipboard()
 
-        onProgress(ProgressUpdate("剪贴板内容: $text"))
+        onProgress(ProgressUpdate("Clipboard: $text"))
         return ExecutionResult.Success(mapOf(
             "success" to VBoolean(true),
             "text" to VString(text)

@@ -55,8 +55,8 @@ class AutoGLMModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_ai_autoglm_name,
         descriptionStringRes = R.string.module_vflow_ai_autoglm_desc,
-        name = "AutoGLM 智能体",
-        description = "复刻 AutoGLM 项目。基于思维链(CoT)和自定义指令协议，执行复杂的手机操作任务。",
+        name = "AutoGLM Agent",
+        description = "Replicate AutoGLM project. Execute complex mobile operation tasks based on Chain of Thought (CoT) and custom instruction protocols",
         iconRes = R.drawable.rounded_hexagon_nodes_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -79,7 +79,7 @@ class AutoGLMModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "provider",
-            "服务商",
+            "Provider",
             ParameterType.ENUM,
             PROVIDER_BIGMODEL,
             options = listOf(PROVIDER_BIGMODEL, PROVIDER_CUSTOM),
@@ -97,12 +97,12 @@ class AutoGLMModule : BaseModule() {
         ),
         InputDefinition("base_url", "Base URL", ParameterType.STRING, "https://open.bigmodel.cn/api/paas/v4", nameStringRes = R.string.param_vflow_ai_agent_base_url_name),
         InputDefinition("api_key", "API Key", ParameterType.STRING, "", nameStringRes = R.string.param_vflow_ai_agent_api_key_name),
-        InputDefinition("model", "模型", ParameterType.STRING, "autoglm-phone", nameStringRes = R.string.param_vflow_ai_agent_model_name),
-        InputDefinition("instruction", "指令", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.agent_instruction_label),
-        InputDefinition("max_steps", "最大步数", ParameterType.NUMBER, 30.0, nameStringRes = R.string.agent_max_steps_label),
+        InputDefinition("model", "Models", ParameterType.STRING, "autoglm-phone", nameStringRes = R.string.param_vflow_ai_agent_model_name),
+        InputDefinition("instruction", "Instruction", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.agent_instruction_label),
+        InputDefinition("max_steps", "Max Steps", ParameterType.NUMBER, 30.0, nameStringRes = R.string.agent_max_steps_label),
         InputDefinition(
             "display_mode",
-            "执行环境",
+            "Execution Environment",
             ParameterType.ENUM,
             DISPLAY_MODE_MAIN,
             options = listOf(DISPLAY_MODE_MAIN, DISPLAY_MODE_VIRTUAL),
@@ -122,8 +122,8 @@ class AutoGLMModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", "最终结果", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_ai_agent_result_name),
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_ai_agent_success_name)
+        OutputDefinition("result", "Final Result", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_ai_agent_result_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_ai_agent_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -158,18 +158,18 @@ class AutoGLMModule : BaseModule() {
         val rawDisplayMode = context.getVariableAsString("display_mode", DISPLAY_MODE_MAIN)
         val displayMode = inputsById["display_mode"]?.normalizeEnumValue(rawDisplayMode) ?: rawDisplayMode
 
-        if (apiKey.isBlank()) return ExecutionResult.Failure("配置错误", "API Key 不能为空")
+        if (apiKey.isBlank()) return ExecutionResult.Failure("Configuration Error", "API Key cannot be empty")
 
         // 虚拟屏幕逻辑
         var targetDisplayId = 0
         if (displayMode == DISPLAY_MODE_VIRTUAL) {
             if (!ShellManager.isShizukuActive(context.applicationContext)) {
-                return ExecutionResult.Failure("权限不足", "使用虚拟屏幕需要 Shizuku 权限。")
+                return ExecutionResult.Failure("Insufficient Privileges", "Virtual screens need the Shizuku permission.")
             }
-            onProgress(ProgressUpdate("正在创建虚拟屏幕..."))
+            onProgress(ProgressUpdate("Creating virtual screen..."))
             targetDisplayId = VirtualDisplayManager.startHeadlessSession()
             if (targetDisplayId < 0) {
-                return ExecutionResult.Failure("环境错误", "虚拟屏幕创建失败。")
+                return ExecutionResult.Failure("Environment Error", "Failed to create the virtual screen.")
             }
             context.setVariable("_target_display_id", VObjectFactory.from(targetDisplayId))
             VirtualDisplayManager.getCurrentSessionSize()?.let { (width, height) ->
@@ -288,10 +288,10 @@ class AutoGLMModule : BaseModule() {
             }
 
             while (currentStep < maxSteps) {
-                try { overlayManager.awaitState() } catch (e: CancellationException) { return ExecutionResult.Failure("任务取消", "用户手动停止了任务。") }
+                try { overlayManager.awaitState() } catch (e: CancellationException) { return ExecutionResult.Failure("Task cancelled", "The user stopped the task.") }
 
-                overlayManager.updateStatus("分析屏幕...", "准备截屏")
-                onProgress(ProgressUpdate("步骤 ${currentStep + 1}/$maxSteps: 观察中..."))
+                overlayManager.updateStatus("Analyzing screen...", "Preparing screenshot")
+                onProgress(ProgressUpdate("Step ${currentStep + 1}/$maxSteps: looking..."))
 
                 // 主屏幕才需要隐藏悬浮窗
                 if (targetDisplayId == 0) {
@@ -328,7 +328,7 @@ class AutoGLMModule : BaseModule() {
                     put("content", contentParts)
                 })
 
-                overlayManager.updateStatus("AutoGLM 思考中...", "生成计划")
+                overlayManager.updateStatus("AutoGLM is thinking...", "Plan")
 
                 val requestBody = JSONObject().apply {
                     put("model", model)
@@ -337,7 +337,7 @@ class AutoGLMModule : BaseModule() {
                 }
 
                 val responseJson = callLLM(client, baseUrl, apiKey, requestBody)
-                    ?: return ExecutionResult.Failure("API Error", "网络请求失败")
+                    ?: return ExecutionResult.Failure("API Error", "Network request failed")
 
                 val choice = responseJson.getJSONArray("choices").getJSONObject(0)
                 val message = choice.getJSONObject("message")
@@ -383,17 +383,17 @@ class AutoGLMModule : BaseModule() {
                     }
                 }
 
-                if (think.isNotEmpty()) overlayManager.updateStatus(think, "决策中...")
+                if (think.isNotEmpty()) overlayManager.updateStatus(think, "Deciding...")
 
                 if (answer.isNotEmpty()) {
                     errorCount = 0
-                    onProgress(ProgressUpdate("指令: $answer"))
+                    onProgress(ProgressUpdate("Instruction: $answer"))
                     DebugLogger.d("AutoGLM", "Answer: $answer")
 
                     val command = parseCommand(answer)
                     val actionName = command["action"] ?: "unknown"
 
-                    overlayManager.updateStatus(null, "执行: $actionName")
+                    overlayManager.updateStatus(null, "Running: $actionName")
 
                     var actionFeedback = "Action '$actionName' executed."
 
@@ -479,13 +479,13 @@ class AutoGLMModule : BaseModule() {
                         "Interact" -> {
                             // 通知用户并短暂等待
                             val msg = "Interact triggered. Waiting for user choice..."
-                            overlayManager.updateStatus("请协助选择", "等待用户...")
+                            overlayManager.updateStatus("Help choose", "Waiting for the user...")
                             agentTools.wait(5)
                             actionFeedback = "Waited 5 seconds for user interaction."
                         }
                         "Take_over" -> {
                             val msg = command["message"] as? String ?: "Manual help needed"
-                            overlayManager.updateStatus("需要人工接管", msg)
+                            overlayManager.updateStatus("Manual help needed", msg)
                             // 等待较长时间让用户操作
                             agentTools.wait(10)
                             actionFeedback = "Paused 10s for manual takeover."
@@ -523,12 +523,12 @@ class AutoGLMModule : BaseModule() {
                 } else {
                     errorCount++
                     DebugLogger.w("AutoGLM", "未找到指令，AI 回复: $content")
-                    if (errorCount >= 3) return ExecutionResult.Failure("AI 响应异常", "连续 3 次未输出有效指令。AI 最后回复: $content")
+                    if (errorCount >= 3) return ExecutionResult.Failure("Invalid AI response", "No valid instruction 3 times in a row. Last AI reply: $content")
                     messages.put(JSONObject().apply {
                         put("role", "user")
                         put("content", "SYSTEM ERROR: No valid action found. Output <answer>do(...)</answer>.")
                     })
-                    onProgress(ProgressUpdate("格式错误，重试 ($errorCount/3)..."))
+                    onProgress(ProgressUpdate("Invalid format, retrying ($errorCount/3)..."))
                     continue
                 }
 

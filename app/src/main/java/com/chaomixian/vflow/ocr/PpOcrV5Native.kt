@@ -94,7 +94,7 @@ class PpOcrV5Native(private val appContext: Context) {
             if (initializedModelDir == modelDirPath) return
             val loaded = nativeLoadModel(modelDirPath)
             if (!loaded) {
-                throw IllegalStateException("PP-OCRv5 模型加载失败")
+                throw IllegalStateException("PP-OCRv5 model failed to load")
             }
             initializedModelDir = modelDirPath
         }

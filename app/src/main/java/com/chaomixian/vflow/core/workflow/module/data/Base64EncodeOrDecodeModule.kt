@@ -34,8 +34,8 @@ class Base64EncodeOrDecodeModule : BaseModule() {
     override val metadata: ActionMetadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_base64_name,
         descriptionStringRes = R.string.module_vflow_data_base64_desc,
-        name = "Base64 编解码",
-        description = "对文本进行 Base64 编码或解码操作。",
+        name = "Base64 Encode/Decode",
+        description = "Encode or decode text using Base64",
         iconRes = R.drawable.rounded_chef_hat_24,
         category = "数据",
         categoryId = "data"
@@ -72,7 +72,7 @@ class Base64EncodeOrDecodeModule : BaseModule() {
         InputDefinition(
             id = "source_text",
             nameStringRes = R.string.param_vflow_data_base64_source_text_name,
-            name = "源文本",
+            name = "Source Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -81,7 +81,7 @@ class Base64EncodeOrDecodeModule : BaseModule() {
         InputDefinition(
             id = "text_encoding",
             nameStringRes = R.string.param_vflow_data_base64_text_encoding_name,
-            name = "文本编码",
+            name = "Text Encoding",
             staticType = ParameterType.ENUM,
             defaultValue = CryptoModuleSupport.ENCODING_UTF8,
             options = listOf(
@@ -107,20 +107,20 @@ class Base64EncodeOrDecodeModule : BaseModule() {
         return buildList {
             add(OutputDefinition(
             id = "result_text",
-            name = "结果文本",
+            name = "Result Text",
             nameStringRes = R.string.output_vflow_data_base64_result_text_name,
             typeName = VTypeRegistry.STRING.id
             ))
             if (operation == OP_DECODE) {
                 add(OutputDefinition(
                     id = "result_file",
-                    name = "结果文件",
+                    name = "Result File",
                     nameStringRes = R.string.output_vflow_data_base64_result_file_name,
                     typeName = VTypeRegistry.FILE.id
                 ))
                 add(OutputDefinition(
                     id = "result_image",
-                    name = "结果图片",
+                    name = "Result Image",
                     nameStringRes = R.string.output_vflow_data_base64_result_image_name,
                     typeName = VTypeRegistry.IMAGE.id
                 ))
@@ -189,9 +189,9 @@ class Base64EncodeOrDecodeModule : BaseModule() {
                 )
             }
         } catch (e: IllegalArgumentException) {
-            ExecutionResult.Failure("解码失败", "输入的文本不是有效的 Base64 编码格式。")
+            ExecutionResult.Failure("Decode Failed", "The text is not valid Base64.")
         } catch (e: Exception) {
-            ExecutionResult.Failure("执行出错", e.localizedMessage ?: "未知错误")
+            ExecutionResult.Failure("Execution Error", e.localizedMessage ?: "Unknown error")
         }
     }
 }

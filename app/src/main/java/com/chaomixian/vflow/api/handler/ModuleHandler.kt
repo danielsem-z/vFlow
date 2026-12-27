@@ -278,20 +278,20 @@ class ModuleHandler(
     }
 
     private fun resolveCategoryDescription(categoryId: String, english: Boolean): String = when (categoryId) {
-        ModuleCategories.TRIGGER -> if (english) "Workflow trigger conditions" else "工作流触发条件"
-        ModuleCategories.INTERACTION -> if (english) "UI automation operations" else "界面自动化操作"
-        ModuleCategories.LOGIC -> if (english) "Conditions and loops" else "条件判断与循环"
-        ModuleCategories.DATA -> if (english) "Variables and data processing" else "变量与数据处理"
-        ModuleCategories.FILE -> if (english) "File operations" else "文件操作"
-        ModuleCategories.NETWORK -> if (english) "Network requests and integrations" else "网络请求与集成"
-        ModuleCategories.DEVICE -> if (english) "System control and app management" else "系统控制与应用管理"
-        ModuleCategories.CORE -> if (english) "Low-level core capabilities" else "底层核心能力"
-        ModuleCategories.SHIZUKU -> if (english) "Advanced system operations" else "高级系统操作"
-        ModuleCategories.TEMPLATE -> if (english) "Reusable workflow templates" else "可复用工作流模板"
-        ModuleCategories.UI -> if (english) "UI construction and control" else "界面构建与控制"
-        ModuleCategories.FEISHU -> if (english) "Feishu integrations" else "飞书集成"
-        ModuleCategories.APP_INTEGRATION -> if (english) "Third-party app integrations" else "第三方应用集成"
-        ModuleCategories.USER_MODULE -> if (english) "User-installed modules" else "用户安装的模块"
+        ModuleCategories.TRIGGER -> if (english) "Workflow trigger conditions" else "Workflow trigger conditions"
+        ModuleCategories.INTERACTION -> if (english) "UI automation operations" else "Interface automation"
+        ModuleCategories.LOGIC -> if (english) "Conditions and loops" else "Conditions and loops"
+        ModuleCategories.DATA -> if (english) "Variables and data processing" else "Variables and data"
+        ModuleCategories.FILE -> if (english) "File operations" else "File Operation"
+        ModuleCategories.NETWORK -> if (english) "Network requests and integrations" else "Network requests and integration"
+        ModuleCategories.DEVICE -> if (english) "System control and app management" else "System control and app management"
+        ModuleCategories.CORE -> if (english) "Low-level core capabilities" else "Low-level core features"
+        ModuleCategories.SHIZUKU -> if (english) "Advanced system operations" else "Advanced system actions"
+        ModuleCategories.TEMPLATE -> if (english) "Reusable workflow templates" else "Reusable workflow template"
+        ModuleCategories.UI -> if (english) "UI construction and control" else "Interface building and control"
+        ModuleCategories.FEISHU -> if (english) "Feishu integrations" else "Feishu integration"
+        ModuleCategories.APP_INTEGRATION -> if (english) "Third-party app integrations" else "Third-party app integration"
+        ModuleCategories.USER_MODULE -> if (english) "User-installed modules" else "Modules installed by the user"
         else -> categoryId
     }
 }

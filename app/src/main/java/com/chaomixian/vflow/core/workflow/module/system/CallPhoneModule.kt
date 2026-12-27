@@ -27,8 +27,8 @@ class CallPhoneModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_device_call_phone_name,
         descriptionStringRes = R.string.module_vflow_device_call_phone_desc,
-        name = "拨打电话",
-        description = "直接拨打指定的电话号码",
+        name = "Make Phone Call",
+        description = "Directly dial the specified phone number.",
         iconRes = R.drawable.rounded_call_to_action_24,
         category = "应用与系统",
         categoryId = "device"
@@ -47,8 +47,8 @@ class CallPhoneModule : BaseModule() {
     // 定义通话权限
     private val CALL_PHONE_PERMISSION = Permission(
         id = Manifest.permission.CALL_PHONE,
-        name = "拨打电话",
-        description = "允许应用直接拨打电话号码。",
+        name = "Make Phone Call",
+        description = "Allows the app to directly dial phone numbers.",
         type = PermissionType.RUNTIME,
         runtimePermissions = listOf(Manifest.permission.CALL_PHONE),
         nameStringRes = R.string.permission_name_call_phone,
@@ -62,7 +62,7 @@ class CallPhoneModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "phone_number",
-            name = "电话号码",
+            name = "Phone Number",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -75,13 +75,13 @@ class CallPhoneModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_call_phone_success_name
         ),
         OutputDefinition(
             id = "phone_number",
-            name = "拨打的电话号码",
+            name = "Dialed Phone Number",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_device_call_phone_number_name
         )

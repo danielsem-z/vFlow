@@ -232,7 +232,7 @@ class WorkflowManager(val context: Context) {
         val original = getWorkflow(id) ?: return
         val newWorkflow = original.copy(
             id = UUID.randomUUID().toString(),
-            name = "${original.name} (副本)",
+            name = "${original.name} (copy)",
             isEnabled = false
         )
         saveWorkflow(newWorkflow)
@@ -282,7 +282,7 @@ class WorkflowManager(val context: Context) {
 
         return Workflow(
             id = record.getString("id")?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString(),
-            name = record.getString("name")?.takeIf { it.isNotBlank() } ?: "未命名工作流",
+            name = record.getString("name")?.takeIf { it.isNotBlank() } ?: "Untitled Workflow",
             triggers = normalizedContent.triggers,
             steps = normalizedContent.steps,
             isEnabled = record.getBoolean("isEnabled") ?: true,

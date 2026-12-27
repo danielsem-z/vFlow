@@ -28,8 +28,8 @@ class ElementTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_element_name,
         descriptionStringRes = R.string.module_vflow_trigger_element_desc,
-        name = "元素触发",  // Fallback
-        description = "当页面上出现匹配选择器的控件时触发工作流",  // Fallback
+        name = "Element Trigger",  // Fallback
+        description = "Trigger workflow when UI element matching the selector appears",  // Fallback
         iconRes = R.drawable.rounded_ads_click_24,
         category = "触发器",
         categoryId = "trigger"
@@ -38,16 +38,16 @@ class ElementTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "selector",
-            "选择器表达式",
+            "Selector Expression",
             ParameterType.STRING,
             "",
             acceptsMagicVariable = true,
             supportsRichText = false,
-            hint = "如: @Button[text='确定']"
+            hint = "e.g. @Button[text='OK']"
         ),
         InputDefinition(
             "actionCd",
-            "冷却时间(ms)",
+            "Cooldown (ms)",
             ParameterType.NUMBER,
             1000,
             acceptsMagicVariable = true,
@@ -55,7 +55,7 @@ class ElementTriggerModule : BaseModule() {
         ),
         InputDefinition(
             "actionDelay",
-            "触发延迟(ms)",
+            "Trigger delay (ms)",
             ParameterType.NUMBER,
             0,
             acceptsMagicVariable = true,
@@ -63,7 +63,7 @@ class ElementTriggerModule : BaseModule() {
         ),
         InputDefinition(
             "matchTime",
-            "匹配窗口(ms)",
+            "Match window (ms)",
             ParameterType.NUMBER,
             0,
             acceptsMagicVariable = true,
@@ -71,7 +71,7 @@ class ElementTriggerModule : BaseModule() {
         ),
         InputDefinition(
             "matchDelay",
-            "匹配延迟(ms)",
+            "Match delay (ms)",
             ParameterType.NUMBER,
             0,
             acceptsMagicVariable = true,
@@ -79,7 +79,7 @@ class ElementTriggerModule : BaseModule() {
         ),
         InputDefinition(
             "actionMaximum",
-            "最大触发次数",
+            "Maximum triggers",
             ParameterType.NUMBER,
             null,
             acceptsMagicVariable = true,
@@ -88,12 +88,12 @@ class ElementTriggerModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("element", "匹配的控件", VTypeRegistry.SCREEN_ELEMENT.id),
-        OutputDefinition("all_elements", "所有匹配", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.SCREEN_ELEMENT.id)
+        OutputDefinition("element", "Matched widgets", VTypeRegistry.SCREEN_ELEMENT.id),
+        OutputDefinition("all_elements", "All matches", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.SCREEN_ELEMENT.id)
     )
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
-        onProgress(ProgressUpdate("元素触发器已触发"))
+        onProgress(ProgressUpdate("Element trigger fired"))
 
         // 从 triggerData 中提取 VScreenElement
         val triggerData = context.triggerData as? ElementTriggerData

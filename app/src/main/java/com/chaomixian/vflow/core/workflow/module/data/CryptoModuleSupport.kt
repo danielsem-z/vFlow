@@ -109,7 +109,7 @@ internal object CryptoModuleSupport {
             InputDefinition(
                 id = "source_text",
                 nameStringRes = R.string.param_vflow_data_crypto_source_text_name,
-                name = "内容",
+                name = "Content",
                 staticType = ParameterType.STRING,
                 defaultValue = "",
                 acceptsMagicVariable = true,
@@ -118,7 +118,7 @@ internal object CryptoModuleSupport {
             InputDefinition(
                 id = "text_encoding",
                 nameStringRes = R.string.param_vflow_data_crypto_text_encoding_name,
-                name = "文本编码",
+                name = "Text Encoding",
                 staticType = ParameterType.ENUM,
                 defaultValue = ENCODING_UTF8,
                 options = listOf(ENCODING_UTF8, ENCODING_HEX, ENCODING_BASE64, ENCODING_LATIN1),
@@ -135,7 +135,7 @@ internal object CryptoModuleSupport {
             InputDefinition(
                 id = "key",
                 nameStringRes = R.string.param_vflow_data_crypto_key_name,
-                name = "密钥",
+                name = "Key",
                 staticType = ParameterType.STRING,
                 defaultValue = "",
                 acceptsMagicVariable = true,
@@ -144,7 +144,7 @@ internal object CryptoModuleSupport {
             InputDefinition(
                 id = "key_encoding",
                 nameStringRes = R.string.param_vflow_data_crypto_key_encoding_name,
-                name = "密钥编码",
+                name = "Key Encoding",
                 staticType = ParameterType.ENUM,
                 defaultValue = ENCODING_HEX,
                 options = listOf(ENCODING_UTF8, ENCODING_HEX, ENCODING_BASE64, ENCODING_LATIN1),
@@ -163,7 +163,7 @@ internal object CryptoModuleSupport {
             inputs += InputDefinition(
                 id = "cipher_mode",
                 nameStringRes = R.string.param_vflow_data_crypto_cipher_mode_name,
-                name = "模式",
+                name = "Mode",
                 staticType = ParameterType.ENUM,
                 defaultValue = MODE_ECB,
                 options = listOf(MODE_ECB, MODE_CBC),
@@ -180,7 +180,7 @@ internal object CryptoModuleSupport {
             inputs += InputDefinition(
                 id = "padding",
                 nameStringRes = R.string.param_vflow_data_crypto_padding_name,
-                name = "填充",
+                name = "Padding",
                 staticType = ParameterType.ENUM,
                 defaultValue = PADDING_PKCS5,
                 options = listOf(PADDING_PKCS5, PADDING_NO),
@@ -207,7 +207,7 @@ internal object CryptoModuleSupport {
             inputs += InputDefinition(
                 id = "iv_encoding",
                 nameStringRes = R.string.param_vflow_data_crypto_iv_encoding_name,
-                name = "IV 编码",
+                name = "IV Encoding",
                 staticType = ParameterType.ENUM,
                 defaultValue = ENCODING_HEX,
                 options = listOf(ENCODING_UTF8, ENCODING_HEX, ENCODING_BASE64, ENCODING_LATIN1),
@@ -226,7 +226,7 @@ internal object CryptoModuleSupport {
         inputs += InputDefinition(
             id = "ciphertext_encoding",
             nameStringRes = R.string.param_vflow_data_crypto_ciphertext_encoding_name,
-            name = "密文编码",
+            name = "Ciphertext Encoding",
             staticType = ParameterType.ENUM,
             defaultValue = ENCODING_BASE64,
             options = listOf(ENCODING_BASE64, ENCODING_HEX),
@@ -240,7 +240,7 @@ internal object CryptoModuleSupport {
         return inputs
     }
 
-    fun resultOutput(name: String = "结果文本", nameStringRes: Int = R.string.output_vflow_data_crypto_result_text_name): List<OutputDefinition> = listOf(
+    fun resultOutput(name: String = "Result Text", nameStringRes: Int = R.string.output_vflow_data_crypto_result_text_name): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "result_text",
             name = name,
@@ -476,7 +476,7 @@ internal object CryptoModuleSupport {
 
     private fun decodeHex(text: String): ByteArray {
         val normalized = text.trim().removePrefix("0x").replace(" ", "")
-        require(normalized.length % 2 == 0) { "HEX 文本长度必须为偶数" }
+        require(normalized.length % 2 == 0) { "HEX text length must be even" }
         return ByteArray(normalized.length / 2) { index ->
             normalized.substring(index * 2, index * 2 + 2).toInt(16).toByte()
         }

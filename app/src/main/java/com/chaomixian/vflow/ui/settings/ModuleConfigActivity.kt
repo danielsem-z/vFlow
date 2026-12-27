@@ -151,16 +151,16 @@ class ModuleConfigActivity : BaseActivity() {
 
         fun getSensitivityDisplayValue(value: Float): String {
             return when {
-                value <= 0.01f -> "非常灵敏"
-                value <= 0.02f -> "很灵敏"
-                value <= 0.03f -> "灵敏"
-                value <= 0.04f -> "一般"
-                value <= 0.05f -> "较慢"
-                value <= 0.1f -> "慢"
-                value <= 0.25f -> "较难"
-                value <= 0.4f -> "很难"
-                value <= 0.53f -> "非常难"
-                else -> "极难"
+                value <= 0.01f -> "Highly sensitive"
+                value <= 0.02f -> "Very sensitive"
+                value <= 0.03f -> "Sensitive"
+                value <= 0.04f -> "Normal"
+                value <= 0.05f -> "Slower"
+                value <= 0.1f -> "Slow"
+                value <= 0.25f -> "Harder"
+                value <= 0.4f -> "Very hard"
+                value <= 0.53f -> "Extremely difficult"
+                else -> "Extremely hard"
             }
         }
 
@@ -377,7 +377,7 @@ fun ModuleConfigScreen(initialSection: String? = null, onBack: () -> Unit) {
 
     fun onFeishuCredentialChanged() {
         if (isAuthInProgress) {
-            FeishuOAuthManager.cancelAuthorization("飞书配置已变更，请重新开始认证。")
+            FeishuOAuthManager.cancelAuthorization("Feishu settings changed, sign in again.")
         } else {
             FeishuOAuthManager.resetUiState()
         }
@@ -454,12 +454,12 @@ fun ModuleConfigScreen(initialSection: String? = null, onBack: () -> Unit) {
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "灵敏",
+                                text = "Sensitive",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "难触发",
+                                text = "Hard to trigger",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -1583,7 +1583,7 @@ fun ModuleConfigScreen(initialSection: String? = null, onBack: () -> Unit) {
                                             try {
                                                 context.startActivity(Intent(Intent.ACTION_VIEW, result.url.toUri()))
                                             } catch (_: Exception) {
-                                                val message = "无法打开浏览器，请检查系统是否安装了可用浏览器。"
+                                                val message = "Could not open a browser, check that one is installed."
                                                 FeishuOAuthManager.cancelAuthorization(message)
                                                 Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                                             }
@@ -1937,15 +1937,15 @@ private fun buildFeishuUserAuthStatusLine(
     authUiState: FeishuOAuthManager.AuthUiState
 ): String {
     return when (authUiState.phase) {
-        FeishuOAuthManager.Phase.WaitingForAuthorization -> "授权状态：等待飞书授权"
-        FeishuOAuthManager.Phase.ExchangingToken -> "授权状态：正在换取用户令牌"
-        FeishuOAuthManager.Phase.Success -> "授权状态：已完成用户认证"
-        FeishuOAuthManager.Phase.Failure -> "授权状态：认证未完成"
+        FeishuOAuthManager.Phase.WaitingForAuthorization -> "Authorization: waiting for Feishu"
+        FeishuOAuthManager.Phase.ExchangingToken -> "Authorization: getting the user token"
+        FeishuOAuthManager.Phase.Success -> "Authorization: user signed in"
+        FeishuOAuthManager.Phase.Failure -> "Authorization: sign-in not completed"
         FeishuOAuthManager.Phase.Idle -> when {
-            status.hasValidAccessToken && status.hasValidRefreshToken -> "授权状态：已认证，可自动续期"
-            status.hasValidAccessToken -> "授权状态：已认证"
-            status.hasValidRefreshToken -> "授权状态：已认证，等待自动刷新"
-            else -> "授权状态：未认证"
+            status.hasValidAccessToken && status.hasValidRefreshToken -> "Authorization: signed in, renews automatically"
+            status.hasValidAccessToken -> "Authorization: signed in"
+            status.hasValidRefreshToken -> "Authorization: signed in, waiting for refresh"
+            else -> "Authorization: not signed in"
         }
     }
 }
@@ -1956,19 +1956,19 @@ private fun buildFeishuUserAuthDetailLine(
 ): String {
     val persistentDetail = when {
         status.hasValidAccessToken && status.hasValidRefreshToken -> {
-            "user_access_token 有效至 ${formatFeishuTime(status.accessTokenExpiresAtMillis)}；refresh_token 有效至 ${formatFeishuTime(status.refreshTokenExpiresAtMillis)}。"
+            "user_access_token valid until ${formatFeishuTime(status.accessTokenExpiresAtMillis)}; refresh_token valid until ${formatFeishuTime(status.refreshTokenExpiresAtMillis)}。"
         }
 
         status.hasValidAccessToken -> {
-            "user_access_token 有效至 ${formatFeishuTime(status.accessTokenExpiresAtMillis)}。当前没有可用 refresh_token，到期后需要重新认证。"
+            "user_access_token valid until ${formatFeishuTime(status.accessTokenExpiresAtMillis)}. No refresh_token available; sign in again after it expires."
         }
 
         status.hasValidRefreshToken -> {
-            "当前 access_token 已过期，但 refresh_token 有效至 ${formatFeishuTime(status.refreshTokenExpiresAtMillis)}，模块执行时会自动刷新。"
+            "access_token expired, but refresh_token is valid until ${formatFeishuTime(status.refreshTokenExpiresAtMillis)}, refreshed automatically when the module runs."
         }
 
         else -> {
-            "点击下方按钮后会跳转到飞书授权页，完成后会自动缓存 user_access_token。"
+            "The button below opens the Feishu authorization page; user_access_token is then cached automatically."
         }
     }
 
@@ -1980,7 +1980,7 @@ private fun buildFeishuUserAuthDetailLine(
         FeishuOAuthManager.Phase.Success -> {
             val authMessage = authUiState.message.ifBlank { persistentDetail }
             if (status.isAuthorized) {
-                "$authMessage 当前状态：$persistentDetail"
+                "$authMessage current state: $persistentDetail"
             } else {
                 authMessage
             }
@@ -1992,7 +1992,7 @@ private fun buildFeishuUserAuthDetailLine(
 
 private fun formatFeishuTime(timestampMillis: Long): String {
     if (timestampMillis <= 0L) {
-        return "未知"
+        return "Unknown"
     }
     return DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(timestampMillis))
 }

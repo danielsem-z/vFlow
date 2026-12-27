@@ -35,8 +35,8 @@ class DelayModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_device_delay_name,
         descriptionStringRes = R.string.module_vflow_device_delay_desc,
-        name = "延迟",                      // Fallback
-        description = "暂停工作流一段时间", // Fallback
+        name = "Delay",                      // Fallback
+        description = "Pause workflow for a period of time", // Fallback
         iconRes = R.drawable.rounded_avg_time_24,
         category = "应用与系统",
         categoryId = "device"
@@ -59,7 +59,7 @@ class DelayModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = INPUT_DURATION,
-            name = "延迟时间",  // Fallback
+            name = "Duration",  // Fallback
             staticType = ParameterType.NUMBER,
             defaultValue = 1000L,
             acceptsMagicVariable = true,
@@ -68,7 +68,7 @@ class DelayModule : BaseModule() {
         ),
         InputDefinition(
             id = INPUT_RANDOM_ENABLED,
-            name = "随机延迟",  // Fallback
+            name = "Random delay",  // Fallback
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
             acceptsMagicVariable = false,
@@ -77,7 +77,7 @@ class DelayModule : BaseModule() {
         ),
         InputDefinition(
             id = INPUT_MAX_OFFSET,
-            name = "最大偏移量",  // Fallback
+            name = "Max offset",  // Fallback
             staticType = ParameterType.NUMBER,
             defaultValue = 0L,
             acceptsMagicVariable = true,
@@ -93,7 +93,7 @@ class DelayModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_delay_success_name
         )
@@ -170,13 +170,13 @@ class DelayModule : BaseModule() {
             val rawValue = context.getVariable(INPUT_DURATION)
             val rawValueStr = when (rawValue) {
                 is VString -> rawValue.raw
-                is VNull -> "空值"
+                is VNull -> "Empty value"
                 is VNumber -> rawValue.raw.toString()
                 else -> rawValue.toString()
             }
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_device_delay_parameter_error),
-                "无法将 '$rawValueStr' 解析为有效的延迟时间。"
+                "Could not parse '$rawValueStr' as a valid delay."
             )
         }
 
@@ -241,12 +241,12 @@ class DelayModule : BaseModule() {
 
     private fun delayNegativeValidationText(): String = getStringOrFallback(
         R.string.error_vflow_device_delay_negative_validation,
-        "延迟时间不能为负数"
+        "Delay cannot be negative"
     )
 
     private fun delayInvalidFormatText(): String = getStringOrFallback(
         R.string.error_vflow_device_delay_invalid_format,
-        "无效的数字格式"
+        "Invalid number format"
     )
 
     private fun getStringOrFallback(resId: Int, fallback: String): String {

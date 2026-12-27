@@ -29,9 +29,9 @@ class AdjustImageModule : BaseModule() {
 
     override val id = "vflow.file.adjust_image"
     override val metadata = ActionMetadata(
-        name = "调整图像",  // Fallback
+        name = "Adjust Image",  // Fallback
         nameStringRes = R.string.module_vflow_file_adjust_image_name,
-        description = "调整图像的曝光、对比度、饱和度等参数。",  // Fallback
+        description = "Adjust image parameters like exposure, contrast, saturation, etc.",  // Fallback
         descriptionStringRes = R.string.module_vflow_file_adjust_image_desc,
         iconRes = R.drawable.rounded_photo_prints_24,
         category = "文件",
@@ -60,25 +60,25 @@ class AdjustImageModule : BaseModule() {
     }
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition(id = INPUT_IMAGE, name = "源图像", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.IMAGE.id), nameStringRes = R.string.param_vflow_file_adjust_image_image_name),
-        InputDefinition(id = P_EXPOSURE, name = "曝光", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_exposure_name),
-        InputDefinition(id = P_CONTRAST, name = "对比度", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_contrast_name),
-        InputDefinition(id = P_BRIGHTNESS, name = "亮度", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_brightness_name),
-        InputDefinition(id = P_SATURATION, name = "饱和度", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_saturation_name),
-        InputDefinition(id = P_VIBRANCE, name = "鲜明度", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_vibrance_name),
-        InputDefinition(id = P_HIGHLIGHTS, name = "高光", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_highlights_name),
-        InputDefinition(id = P_SHADOWS, name = "阴影", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_shadows_name),
-        InputDefinition(id = P_BLACK_POINT, name = "黑点", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_blackPoint_name),
-        InputDefinition(id = P_WARMTH, name = "色温", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_warmth_name),
-        InputDefinition(id = P_TINT, name = "色调", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_tint_name),
-        InputDefinition(id = P_VIGNETTE, name = "暗角", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_vignette_name),
-        InputDefinition(id = P_SHARPNESS, name = "锐化", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_sharpness_name),
-        InputDefinition(id = P_CLARITY, name = "清晰度", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_clarity_name),
-        InputDefinition(id = P_DENOISE, name = "噪点消除", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_denoise_name)
+        InputDefinition(id = INPUT_IMAGE, name = "Source Image", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.IMAGE.id), nameStringRes = R.string.param_vflow_file_adjust_image_image_name),
+        InputDefinition(id = P_EXPOSURE, name = "Exposure", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_exposure_name),
+        InputDefinition(id = P_CONTRAST, name = "Contrast", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_contrast_name),
+        InputDefinition(id = P_BRIGHTNESS, name = "Brightness", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_brightness_name),
+        InputDefinition(id = P_SATURATION, name = "Saturation", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_saturation_name),
+        InputDefinition(id = P_VIBRANCE, name = "Saturation", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_vibrance_name),
+        InputDefinition(id = P_HIGHLIGHTS, name = "Highlights", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_highlights_name),
+        InputDefinition(id = P_SHADOWS, name = "Shadows", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_shadows_name),
+        InputDefinition(id = P_BLACK_POINT, name = "Blacks", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_blackPoint_name),
+        InputDefinition(id = P_WARMTH, name = "Temperature", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_warmth_name),
+        InputDefinition(id = P_TINT, name = "Tint", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_tint_name),
+        InputDefinition(id = P_VIGNETTE, name = "Vignette", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_vignette_name),
+        InputDefinition(id = P_SHARPNESS, name = "Sharpen", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_sharpness_name),
+        InputDefinition(id = P_CLARITY, name = "Clarity", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_clarity_name),
+        InputDefinition(id = P_DENOISE, name = "Noise Reduction", staticType = ParameterType.NUMBER, defaultValue = 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_file_adjust_image_denoise_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("image", "处理后的图像", VTypeRegistry.IMAGE.id)
+        OutputDefinition("image", "Processed Image", VTypeRegistry.IMAGE.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -98,7 +98,7 @@ class AdjustImageModule : BaseModule() {
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
         val imageVar = context.getVariableAsImage(INPUT_IMAGE)
-            ?: return ExecutionResult.Failure("参数错误", "需要一个图像变量作为输入。")
+            ?: return ExecutionResult.Failure("Parameter error", "Need an image variable as input.")
 
         val appContext = context.applicationContext
         val params = getInputs().associate {
@@ -106,7 +106,7 @@ class AdjustImageModule : BaseModule() {
             it.id to (context.getVariableAsNumber(it.id) ?: 0.0).toFloat()
         }
 
-        onProgress(ProgressUpdate("正在加载图像..."))
+        onProgress(ProgressUpdate("Loading image..."))
         try {
             // 设置 allowHardware(false) 以确保获取软件位图，避免 copy 异常
             val request = ImageRequest.Builder(appContext)
@@ -115,11 +115,11 @@ class AdjustImageModule : BaseModule() {
                 .build()
             val result = Coil.imageLoader(appContext).execute(request)
             val originalBitmap = result.drawable?.toBitmap()
-                ?: return ExecutionResult.Failure("图像加载失败", "无法从URI加载位图: ${imageVar.uriString}")
+                ?: return ExecutionResult.Failure("Image Load Failed", "Could not load bitmap from URI: ${imageVar.uriString}")
 
             var mutableBitmap = originalBitmap.copy(Bitmap.Config.ARGB_8888, true)
 
-            onProgress(ProgressUpdate("正在应用图像效果..."))
+            onProgress(ProgressUpdate("Applying image effects..."))
 
             // 链式应用所有效果
             val width = mutableBitmap.width
@@ -145,7 +145,7 @@ class AdjustImageModule : BaseModule() {
                 mutableBitmap = applyVignette(mutableBitmap, params[P_VIGNETTE] ?: 0f)
             }
 
-            onProgress(ProgressUpdate("正在保存处理后的图像..."))
+            onProgress(ProgressUpdate("Saving processed image..."))
             // 使用 context.workDir 存储结果
             val outputFile = File(context.workDir, "adjusted_${UUID.randomUUID()}.png")
             FileOutputStream(outputFile).use {
@@ -157,7 +157,7 @@ class AdjustImageModule : BaseModule() {
             return ExecutionResult.Success(mapOf("image" to VImage(outputUri)))
 
         } catch (e: Exception) {
-            return ExecutionResult.Failure("图像处理异常", e.localizedMessage ?: "发生未知错误")
+            return ExecutionResult.Failure("Image Processing Error", e.localizedMessage ?: "Unknown error occurred")
         }
     }
 

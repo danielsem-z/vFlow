@@ -17,8 +17,8 @@ class AesCryptoModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_aes_name,
         descriptionStringRes = R.string.module_vflow_data_aes_desc,
-        name = "AES 加解密",
-        description = "使用 AES 对文本进行加密或解密",
+        name = "AES Encrypt/Decrypt",
+        description = "Encrypt or decrypt text using AES",
         iconRes = R.drawable.rounded_chef_hat_24,
         category = "数据处理",
         categoryId = "data"

@@ -40,8 +40,8 @@ class HashModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_hash_name,
         descriptionStringRes = R.string.module_vflow_data_hash_desc,
-        name = "Hash 计算",
-        description = "计算文本的 MD5、SHA、SM3 等哈希值",
+        name = "Hash",
+        description = "Calculate text hashes with MD5, SHA, SM3 and other algorithms",
         iconRes = R.drawable.rounded_chef_hat_24,
         category = "数据处理",
         categoryId = "data"
@@ -66,7 +66,7 @@ class HashModule : BaseModule() {
         InputDefinition(
             id = "algorithm",
             nameStringRes = R.string.param_vflow_data_hash_algorithm_name,
-            name = "算法",
+            name = "Algorithm",
             staticType = ParameterType.ENUM,
             defaultValue = ALG_SHA256,
             options = algorithms,
@@ -85,7 +85,7 @@ class HashModule : BaseModule() {
         InputDefinition(
             id = "source_text",
             nameStringRes = R.string.param_vflow_data_hash_source_text_name,
-            name = "源文本",
+            name = "Source Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -94,7 +94,7 @@ class HashModule : BaseModule() {
         InputDefinition(
             id = "input_encoding",
             nameStringRes = R.string.param_vflow_data_hash_input_encoding_name,
-            name = "输入编码",
+            name = "Input Encoding",
             staticType = ParameterType.ENUM,
             defaultValue = CryptoModuleSupport.ENCODING_UTF8,
             options = listOf(
@@ -115,7 +115,7 @@ class HashModule : BaseModule() {
         InputDefinition(
             id = "output_encoding",
             nameStringRes = R.string.param_vflow_data_hash_output_encoding_name,
-            name = "输出编码",
+            name = "Output Encoding",
             staticType = ParameterType.ENUM,
             defaultValue = CryptoModuleSupport.ENCODING_HEX,
             options = listOf(CryptoModuleSupport.ENCODING_HEX, CryptoModuleSupport.ENCODING_BASE64),
@@ -129,7 +129,7 @@ class HashModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?) = CryptoModuleSupport.resultOutput(
-        name = "哈希结果",
+        name = "Hash Result",
         nameStringRes = R.string.output_vflow_data_hash_result_text_name
     )
 

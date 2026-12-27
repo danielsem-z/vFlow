@@ -49,8 +49,8 @@ class ParseHtmlModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_parse_html_name,
         descriptionStringRes = R.string.module_vflow_data_parse_html_desc,
-        name = "解析 HTML (XPath)",  // Fallback / 备用名称
-        description = "从 HTML 文本中通过 XPath 提取数据",  // Fallback / 备用描述
+        name = "Parse HTML (XPath)",  // Fallback / 备用名称
+        description = "Extract data from HTML text using XPath",  // Fallback / 备用描述
         iconRes = R.drawable.rounded_html_24,
         category = "数据",
         categoryId = "data"
@@ -69,7 +69,7 @@ class ParseHtmlModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "html",
-            name = "HTML 文本",
+            name = "HTML Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -91,45 +91,45 @@ class ParseHtmlModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "first_value",
-            name = "第一个匹配值",
+            name = "First Matched Value",
             typeName = VTypeRegistry.ANY.id,
             nameStringRes = R.string.output_vflow_data_parse_html_first_value_name
         ),
         OutputDefinition(
             id = "all_values",
-            name = "所有匹配值",
+            name = "All Matched Values",
             typeName = VTypeRegistry.LIST.id,
             listElementType = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_data_parse_html_all_values_name
         ),
         OutputDefinition(
             id = "first_element",
-            name = "第一个匹配元素",
+            name = "First Matched Element",
             typeName = VTypeRegistry.DICTIONARY.id,
             nameStringRes = R.string.output_vflow_data_parse_html_first_element_name
         ),
         OutputDefinition(
             id = "all_elements",
-            name = "所有匹配元素",
+            name = "All Matched Elements",
             typeName = VTypeRegistry.LIST.id,
             listElementType = VTypeRegistry.DICTIONARY.id,
             nameStringRes = R.string.output_vflow_data_parse_html_all_elements_name
         ),
         OutputDefinition(
             id = "scalar_value",
-            name = "标量结果",
+            name = "Scalar Result",
             typeName = VTypeRegistry.ANY.id,
             nameStringRes = R.string.output_vflow_data_parse_html_scalar_value_name
         ),
         OutputDefinition(
             id = "match_count",
-            name = "匹配数量",
+            name = "Match Count",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_data_parse_html_match_count_name
         ),
         OutputDefinition(
             id = "truncated",
-            name = "结果已截断",
+            name = "Result Truncated",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_data_parse_html_truncated_name
         )
@@ -144,14 +144,14 @@ class ParseHtmlModule : BaseModule() {
         )
 
         if (VariableResolver.isComplex(rawHtml)) {
-            return PillUtil.buildSpannable(context, "使用", xpathPill, "解析 HTML", PillUtil.richTextPreview(rawHtml))
+            return PillUtil.buildSpannable(context, "Use", xpathPill, "Parse HTML", PillUtil.richTextPreview(rawHtml))
         }
 
         val htmlPill = PillUtil.createPillFromParam(
             step.parameters["html"],
             inputs.find { it.id == "html" }
         )
-        return PillUtil.buildSpannable(context, "使用", xpathPill, "解析 HTML", htmlPill)
+        return PillUtil.buildSpannable(context, "Use", xpathPill, "Parse HTML", htmlPill)
     }
 
     override suspend fun execute(

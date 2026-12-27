@@ -17,8 +17,8 @@ class ModifyVariableModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_variable_modify_name,
         descriptionStringRes = R.string.module_vflow_variable_modify_desc,
-        name = "修改变量",  // Fallback
-        description = "修改一个已存在的命名变量的值",  // Fallback
+        name = "Modify Variable",  // Fallback
+        description = "Modify the value of an existing named variable",  // Fallback
         iconRes = R.drawable.ic_variable_type,
         category = "数据",
         categoryId = "data"
@@ -38,7 +38,7 @@ class ModifyVariableModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "variable", // ID 从 "variableName" 改为 "variable"
-            name = "变量",
+            name = "Variables",
             nameStringRes = R.string.param_vflow_variable_modify_variable_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -47,7 +47,7 @@ class ModifyVariableModule : BaseModule() {
         ),
         InputDefinition(
             id = "newValue",
-            name = "新值",
+            name = "New Value",
             nameStringRes = R.string.param_vflow_variable_modify_newValue_name,
             staticType = ParameterType.ANY,
             defaultValue = "",
@@ -128,10 +128,10 @@ class ModifyVariableModule : BaseModule() {
         val newValue = context.getVariable("newValue")
         if (isGlobalVariable) {
             context.setGlobalVariable(variableName, newValue)
-            onProgress(ProgressUpdate("已修改全局变量 '$variableName' 的值"))
+            onProgress(ProgressUpdate("Changed global variable '$variableName' value"))
         } else {
             context.setVariable(variableName, newValue)
-            onProgress(ProgressUpdate("已修改变量 '$variableName' 的值"))
+            onProgress(ProgressUpdate("Changed variable '$variableName' value"))
         }
         return ExecutionResult.Success()
     }

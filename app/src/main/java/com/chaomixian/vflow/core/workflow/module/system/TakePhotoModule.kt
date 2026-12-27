@@ -45,9 +45,9 @@ class TakePhotoModule : BaseModule() {
     override val id = "vflow.device.take_photo"
 
     override val metadata = ActionMetadata(
-        name = "拍照",
+        name = "Take Photo",
         nameStringRes = R.string.module_vflow_device_take_photo_name,
-        description = "使用前置或后置摄像头拍照并保存为图片文件。",
+        description = "Take a photo using the front or rear camera and save as an image file.",
         descriptionStringRes = R.string.module_vflow_device_take_photo_desc,
         iconRes = R.drawable.rounded_photo_camera_24,
         category = "应用与系统",
@@ -113,7 +113,7 @@ class TakePhotoModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "camera",
-            name = "摄像头",
+            name = "Camera",
             staticType = ParameterType.ENUM,
             defaultValue = CAMERA_BACK,
             options = CAMERA_OPTIONS,
@@ -126,7 +126,7 @@ class TakePhotoModule : BaseModule() {
         ),
         InputDefinition(
             id = "flash",
-            name = "闪光灯",
+            name = "Flash",
             staticType = ParameterType.ENUM,
             defaultValue = FLASH_OFF,
             options = FLASH_OPTIONS,
@@ -139,7 +139,7 @@ class TakePhotoModule : BaseModule() {
         ),
         InputDefinition(
             id = "quality",
-            name = "图片质量 (10-100)",
+            name = "Image Quality (10-100)",
             staticType = ParameterType.NUMBER,
             defaultValue = 95,
             sliderConfig = slider(10f, 100f, 1f),
@@ -151,7 +151,7 @@ class TakePhotoModule : BaseModule() {
         ),
         InputDefinition(
             id = "save_path",
-            name = "保存路径",
+            name = "Save Path (empty for auto-generate)",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -165,25 +165,25 @@ class TakePhotoModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_take_photo_success_name
         ),
         OutputDefinition(
             id = "image",
-            name = "照片图像",
+            name = "Image Object",
             typeName = VTypeRegistry.IMAGE.id,
             nameStringRes = R.string.output_vflow_device_take_photo_image_name
         ),
         OutputDefinition(
             id = "file",
-            name = "照片文件",
+            name = "File Object",
             typeName = VTypeRegistry.FILE.id,
             nameStringRes = R.string.output_vflow_device_take_photo_file_name
         ),
         OutputDefinition(
             id = "path",
-            name = "文件路径",
+            name = "File Path",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_device_take_photo_path_name
         )
@@ -207,13 +207,13 @@ class TakePhotoModule : BaseModule() {
         val inputs = getInputs()
         val cameraFacing = inputs.normalizeEnumValueOrNull("camera", context.getVariableAsString("camera", CAMERA_BACK))
             ?: return@withContext ExecutionResult.Failure(
-                "摄像头参数无效",
-                "不支持摄像头取值「${context.getVariableAsString("camera", "")}」，可选值：${CAMERA_OPTIONS.joinToString()}。"
+                "Invalid camera parameter",
+                "Unsupported camera \"${context.getVariableAsString("camera", "")}\", options: ${CAMERA_OPTIONS.joinToString()}。"
             )
         val flashMode = inputs.normalizeEnumValueOrNull("flash", context.getVariableAsString("flash", FLASH_OFF))
             ?: return@withContext ExecutionResult.Failure(
-                "闪光灯参数无效",
-                "不支持闪光灯取值「${context.getVariableAsString("flash", "")}」，可选值：${FLASH_OPTIONS.joinToString()}。"
+                "Invalid flash parameter",
+                "Unsupported flash \"${context.getVariableAsString("flash", "")}\", options: ${FLASH_OPTIONS.joinToString()}。"
             )
         val qualityRaw = context.getVariableAsNumber("quality") ?: 95.0
         val quality = qualityRaw.toInt().coerceIn(10, 100)
@@ -227,13 +227,13 @@ class TakePhotoModule : BaseModule() {
         )) {
             is DeviceMediaSupport.SaveTarget.FileTarget -> target.file
             is DeviceMediaSupport.SaveTarget.Invalid -> return@withContext ExecutionResult.Failure(
-                "保存路径无效",
+                "Invalid save path",
                 target.reason
             )
         }
 
         val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
-            ?: return@withContext ExecutionResult.Failure("获取相机服务失败", "系统未能提供 CameraManager 服务。")
+            ?: return@withContext ExecutionResult.Failure("Failed to get the camera service", "CameraManager service unavailable.")
 
         onProgress(ProgressUpdate(appContext.getString(R.string.msg_vflow_device_take_photo_opening)))
 
@@ -248,25 +248,25 @@ class TakePhotoModule : BaseModule() {
             findCameraId(cameraManager, targetLensFacing)
         } catch (e: SecurityException) {
             return@withContext ExecutionResult.Failure(
-                "无法访问摄像头",
+                "Could not access the camera",
                 DeviceCaptureMessages.cameraFailure(classifyDeviceAccessError(e), lensLabel, e.message)
             )
         } catch (e: CameraAccessException) {
             return@withContext ExecutionResult.Failure(
-                "无法访问摄像头",
+                "Could not access the camera",
                 DeviceCaptureMessages.cameraFailure(classifyDeviceAccessError(e), lensLabel, e.message)
             )
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             return@withContext ExecutionResult.Failure(
-                "无法访问摄像头",
+                "Could not access the camera",
                 DeviceCaptureMessages.cameraFailure(classifyDeviceAccessError(e), lensLabel, e.message)
             )
         }
         val resolvedCameraId = cameraId ?: return@withContext ExecutionResult.Failure(
-            "未找到指定摄像头",
-            "设备上未找到${lensLabel}摄像头，不会使用其它朝向的摄像头替代。"
+            "Requested camera not found",
+            "Not found on this device: ${lensLabel}camera; no other camera will be used instead."
         )
 
         val captureResult = withTimeoutOrNull(15000L) {
@@ -283,16 +283,16 @@ class TakePhotoModule : BaseModule() {
 
         if (captureResult == null) {
             return@withContext ExecutionResult.Failure(
-                "拍照超时",
-                "拍照操作在 15 秒内未完成，已释放相机资源。请检查摄像头是否被占用，或应用是否处于后台。"
+                "Photo timed out",
+                "The photo did not finish within 15 seconds and the camera was released. Check whether the camera is in use or the app is in the background."
             )
         }
 
         if (captureResult.isFailure) {
             val error = captureResult.exceptionOrNull()
-            val throwable = error ?: Exception("未知相机错误")
+            val throwable = error ?: Exception("Unknown camera error")
             return@withContext ExecutionResult.Failure(
-                "拍照失败",
+                "Photo failed",
                 DeviceCaptureMessages.cameraFailure(
                     classifyDeviceAccessError(throwable),
                     lensLabel,
@@ -302,7 +302,7 @@ class TakePhotoModule : BaseModule() {
         }
 
         if (!targetFile.exists() || targetFile.length() == 0L) {
-            return@withContext ExecutionResult.Failure("拍照失败", "生成的图片文件为空或不存在。")
+            return@withContext ExecutionResult.Failure("Photo failed", "The generated image is empty or missing.")
         }
 
         if (DeviceMediaSupport.shouldRequestMediaScan(targetFile, mediaScanExcludedRoots(appContext))) {
@@ -485,7 +485,7 @@ class TakePhotoModule : BaseModule() {
                             }
 
                             override fun onConfigureFailed(session: CameraCaptureSession) {
-                                safeResumeWith(Result.failure(Exception("相机捕获会话配置失败")))
+                                safeResumeWith(Result.failure(Exception("Camera capture session setup failed")))
                             }
                         }
 
@@ -498,19 +498,19 @@ class TakePhotoModule : BaseModule() {
 
                 override fun onDisconnected(camera: CameraDevice) {
                     camera.close()
-                    safeResumeWith(Result.failure(Exception("相机已断开连接")))
+                    safeResumeWith(Result.failure(Exception("Camera disconnected")))
                 }
 
                 override fun onError(camera: CameraDevice, error: Int) {
                     camera.close()
                     val errorMsg = when (error) {
-                        ERROR_CAMERA_IN_USE -> "相机正在被其他应用使用"
-                        ERROR_MAX_CAMERAS_IN_USE -> "已达到相机最大并发使用限制"
+                        ERROR_CAMERA_IN_USE -> "Camera is in use by another app"
+                        ERROR_MAX_CAMERAS_IN_USE -> "Maximum concurrent camera use reached"
                         ERROR_CAMERA_DISABLED ->
-                            "相机已被系统禁用。${DeviceCaptureMessages.BACKGROUND_HINT}"
-                        ERROR_CAMERA_DEVICE -> "相机设备发生致命错误"
-                        ERROR_CAMERA_SERVICE -> "相机系统服务发生致命错误"
-                        else -> "相机错误代码: $error"
+                            "The system disabled the camera.${DeviceCaptureMessages.BACKGROUND_HINT}"
+                        ERROR_CAMERA_DEVICE -> "Fatal camera device error"
+                        ERROR_CAMERA_SERVICE -> "Fatal camera service error"
+                        else -> "Camera error code: $error"
                     }
                     safeResumeWith(Result.failure(Exception(errorMsg)))
                 }

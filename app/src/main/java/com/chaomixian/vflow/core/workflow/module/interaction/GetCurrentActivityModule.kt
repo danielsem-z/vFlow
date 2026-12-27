@@ -23,9 +23,9 @@ class GetCurrentActivityModule : BaseModule() {
     override val id = "vflow.interaction.get_current_activity"
 
     override val metadata: ActionMetadata = ActionMetadata(
-        name = "获取当前活动",
+        name = "Get Current Activity",
         nameStringRes = R.string.module_vflow_interaction_get_current_activity_name,
-        description = "获取当前前台 Activity 的信息",
+        description = "Get information about the current foreground Activity, including Activity name, package name, app name, etc.",
         descriptionStringRes = R.string.module_vflow_interaction_get_current_activity_desc,
         iconRes = R.drawable.rounded_preview_24,
         category = "界面交互",
@@ -50,31 +50,31 @@ class GetCurrentActivityModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "activity_info",
-            name = "活动信息",
+            name = "Activity Info",
             nameStringRes = R.string.output_vflow_interaction_get_current_activity_activity_info_name,
             typeName = VTypeRegistry.DICTIONARY.id
         ),
         OutputDefinition(
             id = "package_name",
-            name = "包名",
+            name = "Package Name",
             nameStringRes = R.string.output_vflow_interaction_get_current_activity_package_name_name,
             typeName = VTypeRegistry.STRING.id
         ),
         OutputDefinition(
             id = "class_name",
-            name = "类名",
+            name = "Class Name",
             nameStringRes = R.string.output_vflow_interaction_get_current_activity_class_name_name,
             typeName = VTypeRegistry.STRING.id
         ),
         OutputDefinition(
             id = "app_name",
-            name = "应用名称",
+            name = "App Name",
             nameStringRes = R.string.output_vflow_interaction_get_current_activity_app_name_name,
             typeName = VTypeRegistry.STRING.id
         ),
         OutputDefinition(
             id = "is_foreground",
-            name = "是否前台",
+            name = "Is Foreground",
             nameStringRes = R.string.output_vflow_interaction_get_current_activity_is_foreground_name,
             typeName = VTypeRegistry.BOOLEAN.id
         )
@@ -91,7 +91,7 @@ class GetCurrentActivityModule : BaseModule() {
         if (!ServiceStateBus.isAccessibilityServiceRunning()) {
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_interaction_get_current_activity_service_not_running),
-                "获取当前活动需要无障碍服务，请确保无障碍服务已开启。"
+                "Getting the current activity needs the accessibility service, make sure it is on."
             )
         }
 
@@ -101,7 +101,7 @@ class GetCurrentActivityModule : BaseModule() {
         if (packageName.isNullOrBlank() || className.isNullOrBlank()) {
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_interaction_get_current_activity_not_available),
-                "无法获取当前活动信息。请确保无障碍服务已正确连接，并尝试切换到其他应用后再试。"
+                "Could not get the current activity. Make sure the accessibility service is connected, then switch to another app and try again."
             )
         }
 

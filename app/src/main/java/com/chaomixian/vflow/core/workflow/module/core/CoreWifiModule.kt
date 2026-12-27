@@ -27,9 +27,9 @@ class CoreWifiModule : BaseModule() {
 
     override val id = "vflow.core.wifi"
     override val metadata = ActionMetadata(
-        name = "WiFi控制",  // Fallback
+        name = "WiFi Control",  // Fallback
         nameStringRes = R.string.module_vflow_core_wifi_name,
-        description = "使用 vFlow Core 控制WiFi开关状态（开启/关闭/切换）。",  // Fallback
+        description = "Control WiFi state using vFlow Core (on/off/toggle).",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_wifi_desc,
         iconRes = R.drawable.rounded_android_wifi_3_bar_24,
         category = "Core (Beta)",
@@ -74,8 +74,8 @@ class CoreWifiModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_set_wifi_success_name),
-        OutputDefinition("enabled", "切换后的状态", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_wifi_state_enabled_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_set_wifi_success_name),
+        OutputDefinition("enabled", "Resulting State", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_wifi_state_enabled_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

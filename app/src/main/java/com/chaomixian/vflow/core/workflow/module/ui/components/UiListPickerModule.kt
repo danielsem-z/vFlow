@@ -37,9 +37,9 @@ import com.chaomixian.vflow.ui.workflow_editor.PillUtil
 class UiListPickerModule : BaseUiComponentModule() {
     override val id = "vflow.ui.component.listpicker"
     override val metadata = ActionMetadata(
-        name = "列表选择",  // Fallback
+        name = "List Picker",  // Fallback
         nameStringRes = R.string.module_vflow_ui_component_listpicker_name,
-        description = "让用户从一组选项中挑选一个值。",  // Fallback
+        description = "Let the user pick one value from a list of options.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_component_listpicker_desc,
         iconRes = R.drawable.rounded_arrow_drop_down_24,
         category = "UI 组件",
@@ -48,35 +48,35 @@ class UiListPickerModule : BaseUiComponentModule() {
 
     override fun getInputs() = listOf(
         InputDefinition(
-            "key", "ID (变量名)",
+            "key", "ID (Variable Name)",
             ParameterType.STRING,
             "picker1",
             acceptsMagicVariable = false,
             nameStringRes = R.string.param_vflow_ui_component_listpicker_key_name
         ),
         InputDefinition(
-            "label", "标签",
+            "label", "Tags",
             ParameterType.STRING,
             "请选择",
             acceptsMagicVariable = true,
             nameStringRes = R.string.param_vflow_ui_component_listpicker_label_name
         ),
         InputDefinition(
-            "options", "选项 (每行一项)",
+            "options", "Options (one per line)",
             ParameterType.STRING,
-            "选项 1\n选项 2\n选项 3",
+            "Option 1\nOption 2\nOption 3",
             acceptsMagicVariable = true,
             nameStringRes = R.string.param_vflow_ui_component_listpicker_options_name
         ),
         InputDefinition(
-            "default_value", "默认选中",
+            "default_value", "Default Selection",
             ParameterType.STRING,
             "",
             acceptsMagicVariable = true,
             nameStringRes = R.string.param_vflow_ui_component_listpicker_default_value_name
         ),
         InputDefinition(
-            "trigger_event", "选中时触发事件",
+            "trigger_event", "Trigger Event on Selection",
             ParameterType.BOOLEAN,
             true,
             nameStringRes = R.string.param_vflow_ui_component_listpicker_trigger_event_name

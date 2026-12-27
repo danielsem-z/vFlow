@@ -27,9 +27,9 @@ class CoreBluetoothModule : BaseModule() {
 
     override val id = "vflow.core.bluetooth"
     override val metadata = ActionMetadata(
-        name = "蓝牙控制",  // Fallback
+        name = "Bluetooth Control",  // Fallback
         nameStringRes = R.string.module_vflow_core_bluetooth_name,
-        description = "使用 vFlow Core 控制蓝牙开关状态（开启/关闭/切换）。",  // Fallback
+        description = "Use vFlow Core to control Bluetooth state (on/off/toggle).",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_bluetooth_desc,
         iconRes = R.drawable.rounded_bluetooth_24,
         category = "Core (Beta)",
@@ -74,8 +74,8 @@ class CoreBluetoothModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_bluetooth_success_name),
-        OutputDefinition("enabled", "切换后的状态", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_bluetooth_enabled_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_bluetooth_success_name),
+        OutputDefinition("enabled", "Resulting State", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_bluetooth_enabled_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

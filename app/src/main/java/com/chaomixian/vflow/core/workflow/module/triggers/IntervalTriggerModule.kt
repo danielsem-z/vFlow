@@ -29,8 +29,8 @@ class IntervalTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_interval_name,
         descriptionStringRes = R.string.module_vflow_trigger_interval_desc,
-        name = "间隔触发",
-        description = "按指定时间间隔重复触发工作流",
+        name = "Interval Trigger",
+        description = "Repeat the workflow at a fixed time interval",
         iconRes = R.drawable.rounded_avg_time_24,
         category = "触发器",
         categoryId = "trigger"
@@ -43,7 +43,7 @@ class IntervalTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "interval",
-            name = "时间间隔",
+            name = "Interval",
             nameStringRes = R.string.param_vflow_trigger_interval_value_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 1L,
@@ -52,7 +52,7 @@ class IntervalTriggerModule : BaseModule() {
         ),
         InputDefinition(
             id = "unit",
-            name = "间隔单位",
+            name = "Interval Unit",
             nameStringRes = R.string.param_vflow_trigger_interval_unit_name,
             staticType = ParameterType.ENUM,
             defaultValue = UNIT_MINUTE,
@@ -111,7 +111,7 @@ class IntervalTriggerModule : BaseModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("间隔任务已触发"))
+        onProgress(ProgressUpdate("Interval task fired"))
         return ExecutionResult.Success()
     }
 

@@ -71,7 +71,7 @@ class PpOcrV5ModelManager(context: Context) {
                 copyAssetToFile("$ASSETS_DIR/$fileName", File(targetDir, fileName))
             }
             if (!hasRequiredModelFiles(targetDir)) {
-                throw IOException("内置 PP-OCRv5 模型安装不完整")
+                throw IOException("Built-in PP-OCRv5 model is incomplete")
             }
         } catch (e: Exception) {
             targetDir.deleteRecursively()

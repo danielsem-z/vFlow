@@ -21,7 +21,7 @@ class ClipboardTriggerModule : BaseModule() {
         private val MODE_OPTIONS = listOf(MODE_STANDARD, MODE_CORE)
         private val MODE_INPUT = InputDefinition(
             id = "mode",
-            name = "监听模式",
+            name = "Listening Mode",
             nameStringRes = R.string.param_vflow_trigger_clipboard_mode_name,
             staticType = ParameterType.ENUM,
             defaultValue = MODE_STANDARD,
@@ -39,8 +39,8 @@ class ClipboardTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_clipboard_name,
         descriptionStringRes = R.string.module_vflow_trigger_clipboard_desc,
-        name = "剪贴板变更",
-        description = "当剪贴板内容发生变化时触发工作流",
+        name = "Clipboard Changed",
+        description = "Trigger workflow when clipboard content changes",
         iconRes = R.drawable.rounded_content_paste_24,
         category = "触发器",
         categoryId = "trigger"
@@ -56,13 +56,13 @@ class ClipboardTriggerModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "text_content",
-            name = "剪贴板文本",
+            name = "Clipboard Text",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_trigger_clipboard_text_content_name
         ),
         OutputDefinition(
             id = "image_content",
-            name = "剪贴板图片",
+            name = "Clipboard Image",
             typeName = VTypeRegistry.IMAGE.id,
             nameStringRes = R.string.output_vflow_trigger_clipboard_image_content_name
         )

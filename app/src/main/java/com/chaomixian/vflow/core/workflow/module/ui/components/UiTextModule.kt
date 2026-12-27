@@ -27,17 +27,17 @@ import com.chaomixian.vflow.ui.workflow_editor.PillUtil
 class UiTextModule : BaseUiComponentModule() {
     override val id = "vflow.ui.component.text"
     override val metadata = ActionMetadata(
-        name = "文本展示",  // Fallback
+        name = "Text Display",  // Fallback
         nameStringRes = R.string.module_vflow_ui_component_text_name,
-        description = "显示一段静态文字。",  // Fallback
+        description = "Display static text.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_component_text_desc,
         iconRes = R.drawable.rounded_convert_to_text_24,
         category = "UI 组件",
         categoryId = "ui"
     )
     override fun getInputs() = listOf(
-        InputDefinition("content", "内容", ParameterType.STRING, acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_ui_component_text_content_name),
-        InputDefinition("key", "ID (可选)", ParameterType.STRING, "", isHidden = true, nameStringRes = R.string.param_vflow_ui_component_text_key_name)
+        InputDefinition("content", "Content", ParameterType.STRING, acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_ui_component_text_content_name),
+        InputDefinition("key", "ID (Optional)", ParameterType.STRING, "", isHidden = true, nameStringRes = R.string.param_vflow_ui_component_text_key_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

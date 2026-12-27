@@ -15,9 +15,9 @@ import com.chaomixian.vflow.ui.workflow_editor.PillUtil
 class RemoveNotificationModule : BaseModule() {
     override val id = "vflow.notification.remove"
     override val metadata = ActionMetadata(
-        name = "移除通知",  // Fallback
+        name = "Remove Notification",  // Fallback
         nameStringRes = R.string.module_vflow_notification_remove_name,
-        description = "从状态栏移除一个或多个通知。",  // Fallback
+        description = "Remove one or more notifications from status bar.",  // Fallback
         descriptionStringRes = R.string.module_vflow_notification_remove_desc,
         iconRes = R.drawable.rounded_close_small_24,
         category = "应用与系统",
@@ -39,7 +39,7 @@ class RemoveNotificationModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "target",
-            name = "目标通知",
+            name = "Target Notification",
             staticType = ParameterType.ANY,
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(VTypeRegistry.NOTIFICATION.id, VTypeRegistry.LIST.id),
@@ -48,7 +48,7 @@ class RemoveNotificationModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_notification_remove_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_notification_remove_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

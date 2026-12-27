@@ -59,7 +59,7 @@ class ExternalActionModule(
                 appContext.getString(R.string.error_vflow_external_module_missing, spec.name)
             )
 
-        onProgress(ProgressUpdate("正在调用外部扩展: ${providerManifest.providerName}"))
+        onProgress(ProgressUpdate("Calling external extension: ${providerManifest.providerName}"))
 
         val request = Bundle().apply {
             putString(ExternalModuleProtocol.KEY_REQUEST_ID, UUID.randomUUID().toString())

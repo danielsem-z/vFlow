@@ -37,7 +37,7 @@ object TriggerExecutionCoordinator {
             val permissionNames = remainingPermissions.joinToString { it.getLocalizedName(appContext) }
             DebugLogger.w(
                 TAG,
-                "触发器已命中，但工作流 '${trigger.workflowName}' 仍缺少权限: $permissionNames"
+                "Trigger matched, but workflow '${trigger.workflowName}' still lacks permissions: $permissionNames"
             )
             LogManager.addLog(
                 LogEntry(

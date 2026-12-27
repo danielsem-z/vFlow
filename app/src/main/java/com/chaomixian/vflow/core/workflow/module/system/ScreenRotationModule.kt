@@ -42,9 +42,9 @@ class ScreenRotationModule : BaseModule() {
 
     override val id = "vflow.system.screen_rotation"
     override val metadata = ActionMetadata(
-        name = "屏幕旋转",
+        name = "Screen Rotation",
         nameStringRes = R.string.module_vflow_system_screen_rotation_name,
-        description = "控制自动旋转或锁定屏幕方向。",
+        description = "Control auto-rotate or lock the screen orientation.",
         descriptionStringRes = R.string.module_vflow_system_screen_rotation_desc,
         iconRes = R.drawable.rounded_rotate_90_degrees_cw_24,
         category = "应用与系统",
@@ -66,7 +66,7 @@ class ScreenRotationModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = INPUT_AUTO_ROTATE,
-            name = "自动旋转",
+            name = "Auto Rotate",
             staticType = com.chaomixian.vflow.core.module.ParameterType.BOOLEAN,
             defaultValue = false,
             acceptsMagicVariable = false,
@@ -75,7 +75,7 @@ class ScreenRotationModule : BaseModule() {
         ),
         InputDefinition(
             id = INPUT_DIRECTION,
-            name = "屏幕方向",
+            name = "Screen Orientation",
             staticType = com.chaomixian.vflow.core.module.ParameterType.ENUM,
             defaultValue = DIRECTION_PORTRAIT,
             options = DIRECTION_OPTIONS,
@@ -95,7 +95,7 @@ class ScreenRotationModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_screen_rotation_success_name
         )

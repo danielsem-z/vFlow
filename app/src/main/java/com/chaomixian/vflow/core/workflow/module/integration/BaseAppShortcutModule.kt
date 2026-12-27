@@ -36,7 +36,7 @@ abstract class BaseAppShortcutModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "result",
-            "命令输出",
+            "Command Output",
             VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_shizuku_alipay_shortcuts_result_name
         )

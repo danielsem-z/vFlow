@@ -21,9 +21,9 @@ class JsModule : BaseModule() {
 
     override val id = "vflow.system.js"
     override val metadata = ActionMetadata(
-        name = "JavaScript脚本",  // Fallback
+        name = "JavaScript Script",  // Fallback
         nameStringRes = R.string.module_vflow_system_js_name,
-        description = "执行一段JavaScript脚本，可调用其他模块功能。",  // Fallback
+        description = "Execute JavaScript script, can call other module functions.",  // Fallback
         descriptionStringRes = R.string.module_vflow_system_js_desc,
         iconRes = R.drawable.rounded_js_24,
         category = "应用与系统",
@@ -45,7 +45,7 @@ class JsModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "script",
-            name = "JavaScript 脚本",
+            name = "JavaScript Script",
             staticType = ParameterType.STRING,
             defaultValue = "vflow.device.toast({ message: 'Hello from JavaScript!' })\n\n// Read values from script inputs.\n// var myVar = inputs.my_variable\n\n// Return a dictionary as outputs.\nvar r = {};\nr.result = 1 + 1;\nr;",
             acceptsMagicVariable = true,
@@ -53,7 +53,7 @@ class JsModule : BaseModule() {
         ),
         InputDefinition(
             id = "inputs",
-            name = "脚本输入",
+            name = "Script Inputs",
             staticType = ParameterType.ANY,
             defaultValue = emptyMap<String, Any>(),
             acceptsMagicVariable = true
@@ -61,7 +61,7 @@ class JsModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("outputs", "脚本返回值", VTypeRegistry.DICTIONARY.id)
+        OutputDefinition("outputs", "Script Return Value", VTypeRegistry.DICTIONARY.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -83,7 +83,7 @@ class JsModule : BaseModule() {
     ): ExecutionResult {
         val script = context.getVariableAsString("script", "")
         if (script.isNullOrBlank()) {
-            return ExecutionResult.Failure("脚本错误", "JavaScript脚本内容不能为空。")
+            return ExecutionResult.Failure("Script Error", "JavaScript script content cannot be empty.")
         }
 
         val scriptInputs = mutableMapOf<String, Any?>()
@@ -101,17 +101,17 @@ class JsModule : BaseModule() {
             }
         }
 
-        onProgress(ProgressUpdate("正在准备JavaScript环境..."))
+        onProgress(ProgressUpdate("Preparing JavaScript environment..."))
         val jsExecutor = JsExecutor(context)
 
         return try {
-            onProgress(ProgressUpdate("正在执行JavaScript脚本..."))
+            onProgress(ProgressUpdate("Executing JavaScript script..."))
             val resultTable = jsExecutor.execute(script, scriptInputs)
-            onProgress(ProgressUpdate("脚本执行完成"))
+            onProgress(ProgressUpdate("Script execution completed"))
             val vMap = resultTable.mapValues { VObjectFactory.from(it.value) }
             ExecutionResult.Success(mapOf("outputs" to VDictionary(vMap)))
         } catch (e: Exception) {
-            ExecutionResult.Failure("JavaScript脚本执行失败", e.localizedMessage ?: "未知错误")
+            ExecutionResult.Failure("JavaScript Script Execution Failed", e.localizedMessage ?: "Unknown error")
         }
     }
 }

@@ -43,13 +43,13 @@ object RepositoryApiClient {
 
             if (!response.isSuccessful) {
                 return@withContext Result.failure(
-                    IOException("获取工作流索引失败: ${response.code}")
+                    IOException("Failed to get the workflow index: ${response.code}")
                 )
             }
 
             val json = response.body?.string()
                 ?: return@withContext Result.failure(
-                    IOException("响应体为空")
+                    IOException("Empty response body")
                 )
 
             val index = gson.fromJson(json, RepoIndex::class.java)
@@ -58,7 +58,7 @@ object RepositoryApiClient {
         } catch (e: IOException) {
             Result.failure(e)
         } catch (e: Exception) {
-            Result.failure(IOException("解析工作流索引失败: ${e.message}", e))
+            Result.failure(IOException("Failed to parse the workflow index: ${e.message}", e))
         }
     }
 
@@ -77,13 +77,13 @@ object RepositoryApiClient {
 
             if (!response.isSuccessful) {
                 return@withContext Result.failure(
-                    IOException("获取模块索引失败: ${response.code}")
+                    IOException("Failed to get the module index: ${response.code}")
                 )
             }
 
             val json = response.body?.string()
                 ?: return@withContext Result.failure(
-                    IOException("响应体为空")
+                    IOException("Empty response body")
                 )
 
             val index = gson.fromJson(json, RepoModuleIndex::class.java)
@@ -92,7 +92,7 @@ object RepositoryApiClient {
         } catch (e: IOException) {
             Result.failure(e)
         } catch (e: Exception) {
-            Result.failure(IOException("解析模块索引失败: ${e.message}", e))
+            Result.failure(IOException("Failed to parse the module index: ${e.message}", e))
         }
     }
 
@@ -112,13 +112,13 @@ object RepositoryApiClient {
 
             if (!response.isSuccessful) {
                 return@withContext Result.failure(
-                    IOException("下载工作流失败: ${response.code}")
+                    IOException("Failed to download workflow: ${response.code}")
                 )
             }
 
             val json = response.body?.string()
                 ?: return@withContext Result.failure(
-                    IOException("响应体为空")
+                    IOException("Empty response body")
                 )
 
             Result.success(json)
@@ -126,7 +126,7 @@ object RepositoryApiClient {
         } catch (e: IOException) {
             Result.failure(e)
         } catch (e: Exception) {
-            Result.failure(IOException("下载工作流失败: ${e.message}", e))
+            Result.failure(IOException("Failed to download workflow: ${e.message}", e))
         }
     }
 
@@ -146,13 +146,13 @@ object RepositoryApiClient {
 
             if (!response.isSuccessful) {
                 return@withContext Result.failure(
-                    IOException("下载模块失败: ${response.code}")
+                    IOException("Failed to download module: ${response.code}")
                 )
             }
 
             val bytes = response.body?.bytes()
                 ?: return@withContext Result.failure(
-                    IOException("响应体为空")
+                    IOException("Empty response body")
                 )
 
             Result.success(bytes)
@@ -160,7 +160,7 @@ object RepositoryApiClient {
         } catch (e: IOException) {
             Result.failure(e)
         } catch (e: Exception) {
-            Result.failure(IOException("下载模块失败: ${e.message}", e))
+            Result.failure(IOException("Failed to download module: ${e.message}", e))
         }
     }
 }

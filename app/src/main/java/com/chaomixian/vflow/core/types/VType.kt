@@ -9,7 +9,7 @@ import com.chaomixian.vflow.R
  */
 data class VPropertyDef(
     val name: String,       // 属性名 (e.g. "width")
-    val displayName: String,// 显示名 (e.g. "宽度") - Fallback
+    val displayName: String,// 显示名 (e.g. "Width") - Fallback
     val type: VType,        // 属性值的类型 (e.g. VTypeRegistry.NUMBER)
     val nameStringRes: Int? = null,  // 显示名的字符串资源ID（用于国际化，可选）
     val aliases: Set<String> = emptySet()

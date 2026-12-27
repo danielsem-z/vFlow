@@ -27,8 +27,8 @@ class RandomVariableModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_variable_random_name,
         descriptionStringRes = R.string.module_vflow_variable_random_desc,
-        name = "创建随机变量",  // Fallback
-        description = "创建新的随机变量，可选择为其命名以便后续修改或读取",  // Fallback
+        name = "Create Random Variable",  // Fallback
+        description = "Create new random variable, optionally name it for later modification or reading",  // Fallback
         iconRes = R.drawable.rounded_add_24,
         category = "数据",
         categoryId = "data"
@@ -52,7 +52,7 @@ class RandomVariableModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "type",
-            name = "变量类型",
+            name = "Variable Type",
             nameStringRes = R.string.param_vflow_variable_random_type_name,
             staticType = ParameterType.ENUM,
             defaultValue = CreateVariableModule.TYPE_NUMBER,
@@ -67,7 +67,7 @@ class RandomVariableModule : BaseModule() {
         // 可为空，用于存储生成结果的变量名（不带方括号）。
         InputDefinition(
             id = "variableName",
-            name = "变量名称 (可选)",
+            name = "Variable Name (Optional)",
             nameStringRes = R.string.param_vflow_variable_random_variableName_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -76,7 +76,7 @@ class RandomVariableModule : BaseModule() {
         // 随机数的下限（包含）。默认为 0。
         InputDefinition(
             id = "min",
-            name = "随机数最小值 (默认为 0)",
+            name = "Min Value (default 0)",
             nameStringRes = R.string.param_vflow_variable_random_min_name,
             staticType = ParameterType.NUMBER,
             defaultValue = "",
@@ -87,7 +87,7 @@ class RandomVariableModule : BaseModule() {
         // 随机数的上限（包含）。默认为 100。
         InputDefinition(
             id = "max",
-            name = "随机数最大值 (默认为 100)",
+            name = "Max Value (default 100)",
             nameStringRes = R.string.param_vflow_variable_random_max_name,
             staticType = ParameterType.NUMBER,
             defaultValue = "",
@@ -98,7 +98,7 @@ class RandomVariableModule : BaseModule() {
         // 随机数的步进值。默认为 1。
         InputDefinition(
             id = "step",
-            name = "步长 (默认为 1)",
+            name = "Step (default 1)",
             nameStringRes = R.string.param_vflow_variable_random_step_name,
             staticType = ParameterType.NUMBER,
             defaultValue = "",
@@ -109,7 +109,7 @@ class RandomVariableModule : BaseModule() {
         // 生成随机文本的长度。
         InputDefinition(
             id = "length",
-            name = "随机文本长度 (默认为 8)",
+            name = "Text Length (default 8)",
             nameStringRes = R.string.param_vflow_variable_random_length_name,
             staticType = ParameterType.NUMBER,
             defaultValue = "",
@@ -120,7 +120,7 @@ class RandomVariableModule : BaseModule() {
         // 可选。如果为空，则使用默认字符集（数字+字母）。
         InputDefinition(
             id = "custom_chars",
-            name = "随机文本符集 (默认为 a-zA-Z0-9)",
+            name = "Charset (default a-zA-Z0-9)",
             nameStringRes = R.string.param_vflow_variable_random_custom_chars_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -139,7 +139,7 @@ class RandomVariableModule : BaseModule() {
             CreateVariableModule.TYPE_STRING -> VTypeRegistry.STRING.id
             else -> VTypeRegistry.NUMBER.id
         }
-        return listOf(OutputDefinition("randomVariable", "随机变量", outputTypeName, nameStringRes = R.string.output_vflow_variable_random_randomVariable_name))
+        return listOf(OutputDefinition("randomVariable", "Random Variable", outputTypeName, nameStringRes = R.string.output_vflow_variable_random_randomVariable_name))
     }
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence? {
@@ -280,10 +280,10 @@ class RandomVariableModule : BaseModule() {
             }
             if (globalVariableName != null) {
                 context.setGlobalVariable(globalVariableName, resultVariable)
-                onProgress(ProgressUpdate("已创建全局变量 '$globalVariableName'"))
+                onProgress(ProgressUpdate("Created global variable '$globalVariableName'"))
             } else {
                 context.setVariable(varName, resultVariable)
-                onProgress(ProgressUpdate("已创建命名变量 '$varName'"))
+                onProgress(ProgressUpdate("Created named variable '$varName'"))
             }
         }
 

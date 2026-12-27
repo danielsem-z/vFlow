@@ -20,8 +20,8 @@ class UrlEncodeOrDecodeModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_url_codec_name,
         descriptionStringRes = R.string.module_vflow_data_url_codec_desc,
-        name = "URL 编解码",
-        description = "对文本执行 URL 编码或解码",
+        name = "URL Encode/Decode",
+        description = "Encode or decode text using URL encoding",
         iconRes = R.drawable.rounded_chef_hat_24,
         category = "数据处理",
         categoryId = "data"
@@ -56,7 +56,7 @@ class UrlEncodeOrDecodeModule : BaseModule() {
         InputDefinition(
             id = "source_text",
             nameStringRes = R.string.param_vflow_data_url_codec_source_text_name,
-            name = "源文本",
+            name = "Source Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -65,7 +65,7 @@ class UrlEncodeOrDecodeModule : BaseModule() {
         InputDefinition(
             id = "charset",
             nameStringRes = R.string.param_vflow_data_url_codec_charset_name,
-            name = "字符集",
+            name = "Charset",
             staticType = ParameterType.ENUM,
             defaultValue = "UTF-8",
             options = listOf("UTF-8", "GBK", "GB2312", "ISO-8859-1"),

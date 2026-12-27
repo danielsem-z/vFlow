@@ -145,7 +145,7 @@ object WidgetUpdater {
                 } else {
                     views.setViewVisibility(containerId, View.VISIBLE)
                     views.setViewVisibility(iconId, View.VISIBLE)
-                    views.setTextViewText(nameId, "失效")
+                    views.setTextViewText(nameId, "Expired")
                     views.setOnClickPendingIntent(containerId, null)
                 }
             } else {

@@ -22,9 +22,9 @@ class LuaModule : BaseModule() {
 
     override val id = "vflow.system.lua"
     override val metadata = ActionMetadata(
-        name = "Lua脚本",  // Fallback
+        name = "Lua Script",  // Fallback
         nameStringRes = R.string.module_vflow_system_lua_name,
-        description = "执行一段Lua脚本，可调用其他模块功能。",  // Fallback
+        description = "Execute Lua script, can call other module functions.",  // Fallback
         descriptionStringRes = R.string.module_vflow_system_lua_desc,
         iconRes = R.drawable.rounded_lua_24,
         category = "应用与系统",
@@ -46,14 +46,14 @@ class LuaModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "script",
-            name = "Lua 脚本",
+            name = "Lua Script",
             staticType = ParameterType.STRING,
             defaultValue = "vflow.device.toast({ message = 'Hello from Lua!' })\n\n-- Read values from script inputs.\n-- local myVar = inputs.my_variable\n\n-- Return a table as outputs.\nreturn { result = 'some value' }",
             acceptsMagicVariable = false
         ),
         InputDefinition(
             id = "inputs",
-            name = "脚本输入",
+            name = "Script Inputs",
             staticType = ParameterType.ANY,
             defaultValue = emptyMap<String, Any>(),
             acceptsMagicVariable = true // 这里的接受其实是其value接受魔法变量
@@ -61,7 +61,7 @@ class LuaModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("outputs", "脚本返回值", VTypeRegistry.DICTIONARY.id)
+        OutputDefinition("outputs", "Script Return Value", VTypeRegistry.DICTIONARY.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -84,7 +84,7 @@ class LuaModule : BaseModule() {
     ): ExecutionResult {
         val script = context.getVariableAsString("script", "")
         if (script.isNullOrBlank()) {
-            return ExecutionResult.Failure("脚本错误", "Lua脚本内容不能为空。")
+            return ExecutionResult.Failure("Script Error", "Lua script content cannot be empty.")
         }
 
         val scriptInputs = mutableMapOf<String, Any?>()
@@ -103,18 +103,18 @@ class LuaModule : BaseModule() {
             }
         }
 
-        onProgress(ProgressUpdate("正在准备Lua环境..."))
+        onProgress(ProgressUpdate("Preparing Lua environment..."))
         val luaExecutor = LuaExecutor(context)
 
         return try {
-            onProgress(ProgressUpdate("正在执行Lua脚本..."))
+            onProgress(ProgressUpdate("Executing Lua script..."))
             val resultTable = luaExecutor.execute(script, scriptInputs)
-            onProgress(ProgressUpdate("脚本执行完成"))
+            onProgress(ProgressUpdate("Script execution completed"))
             // Convert Map<String, Any?> to Map<String, VObject>
             val vMap = resultTable.mapValues { VObjectFactory.from(it.value) }
             ExecutionResult.Success(mapOf("outputs" to VDictionary(vMap)))
         } catch (e: Exception) {
-            ExecutionResult.Failure("Lua脚本执行失败", e.localizedMessage ?: "未知错误")
+            ExecutionResult.Failure("Lua Script Execution Failed", e.localizedMessage ?: "Unknown error")
         }
     }
 }

@@ -85,8 +85,8 @@ class LocationRangeCheckModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_location_range_check_name,
         descriptionStringRes = R.string.module_vflow_system_location_range_check_desc,
-        name = "位置范围判断",
-        description = "获取当前位置并判断是否在设定坐标半径内",
+        name = "Location Range Check",
+        description = "Get the current location and check whether it is within the configured radius",
         iconRes = R.drawable.rounded_alt_route_24,
         category = "应用与系统",
         categoryId = "device"
@@ -98,28 +98,28 @@ class LocationRangeCheckModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "latitude",
-            name = "纬度",
+            name = "Latitude",
             staticType = ParameterType.NUMBER,
             defaultValue = DEFAULT_LATITUDE,
             nameStringRes = R.string.param_vflow_system_location_range_check_latitude_name
         ),
         InputDefinition(
             id = "longitude",
-            name = "经度",
+            name = "Longitude",
             staticType = ParameterType.NUMBER,
             defaultValue = DEFAULT_LONGITUDE,
             nameStringRes = R.string.param_vflow_system_location_range_check_longitude_name
         ),
         InputDefinition(
             id = "radius",
-            name = "半径",
+            name = "Radius (meters)",
             staticType = ParameterType.NUMBER,
             defaultValue = DEFAULT_RADIUS_METERS,
             nameStringRes = R.string.param_vflow_system_location_range_check_radius_name
         ),
         InputDefinition(
             id = "location_name",
-            name = "位置名称",
+            name = "Location Name",
             staticType = ParameterType.STRING,
             defaultValue = "",
             nameStringRes = R.string.param_vflow_system_location_range_check_location_name_name
@@ -129,31 +129,31 @@ class LocationRangeCheckModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "inside",
-            name = "是否在范围内",
+            name = "Inside Radius",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_location_range_check_inside_name
         ),
         OutputDefinition(
             id = "latitude",
-            name = "当前纬度",
+            name = "Current Latitude",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_system_location_range_check_latitude_name
         ),
         OutputDefinition(
             id = "longitude",
-            name = "当前经度",
+            name = "Current Longitude",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_system_location_range_check_longitude_name
         ),
         OutputDefinition(
             id = "accuracy",
-            name = "定位精度",
+            name = "Accuracy",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_system_location_range_check_accuracy_name
         ),
         OutputDefinition(
             id = "distance",
-            name = "距离目标点",
+            name = "Distance to Target",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_system_location_range_check_distance_name
         )
@@ -161,16 +161,16 @@ class LocationRangeCheckModule : BaseModule() {
 
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
         val latitude = (step.parameters["latitude"] as? Number)?.toDouble()
-            ?: return ValidationResult(false, "纬度必须是数字")
+            ?: return ValidationResult(false, "Latitude must be a number")
         val longitude = (step.parameters["longitude"] as? Number)?.toDouble()
-            ?: return ValidationResult(false, "经度必须是数字")
+            ?: return ValidationResult(false, "Longitude must be a number")
         val radius = (step.parameters["radius"] as? Number)?.toDouble()
-            ?: return ValidationResult(false, "半径必须是数字")
+            ?: return ValidationResult(false, "Radius must be a number")
 
         return when {
-            latitude !in -90.0..90.0 -> ValidationResult(false, "纬度必须在 -90 到 90 之间")
-            longitude !in -180.0..180.0 -> ValidationResult(false, "经度必须在 -180 到 180 之间")
-            radius < 0.0 -> ValidationResult(false, "半径不能小于 0")
+            latitude !in -90.0..90.0 -> ValidationResult(false, "Latitude must be between -90 and 90")
+            longitude !in -180.0..180.0 -> ValidationResult(false, "Longitude must be between -180 and 180")
+            radius < 0.0 -> ValidationResult(false, "Radius cannot be less than 0")
             else -> ValidationResult(true)
         }
     }
@@ -210,26 +210,26 @@ class LocationRangeCheckModule : BaseModule() {
         val radiusMeters = context.getVariableAsNumber("radius") ?: DEFAULT_RADIUS_METERS
 
         if (targetLatitude !in -90.0..90.0) {
-            return ExecutionResult.Failure("参数错误", "纬度必须在 -90 到 90 之间")
+            return ExecutionResult.Failure("Parameter error", "Latitude must be between -90 and 90")
         }
         if (targetLongitude !in -180.0..180.0) {
-            return ExecutionResult.Failure("参数错误", "经度必须在 -180 到 180 之间")
+            return ExecutionResult.Failure("Parameter error", "Longitude must be between -180 and 180")
         }
         if (radiusMeters < 0.0) {
-            return ExecutionResult.Failure("参数错误", "半径不能小于 0")
+            return ExecutionResult.Failure("Parameter error", "Radius cannot be less than 0")
         }
 
         if (!hasLocationPermission(appContext)) {
-            return ExecutionResult.Failure("权限不足", "未授予定位权限")
+            return ExecutionResult.Failure("Insufficient Privileges", "Location permission not granted")
         }
 
-        onProgress(ProgressUpdate("正在获取当前位置"))
+        onProgress(ProgressUpdate("Getting current location"))
 
         val locationManager = appContext.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
-            ?: return ExecutionResult.Failure("定位失败", "无法获取定位服务")
+            ?: return ExecutionResult.Failure("Location failed", "Could not get the location service")
 
         val currentLocation = getBestLocation(locationManager)
-            ?: return ExecutionResult.Failure("定位失败", "无法获取当前位置，请确认定位服务已开启")
+            ?: return ExecutionResult.Failure("Location failed", "Could not get the current location, make sure location is on")
 
         val distanceMeters = LocationRangeMath.distanceMeters(
             startLatitude = currentLocation.latitude,
@@ -241,7 +241,7 @@ class LocationRangeCheckModule : BaseModule() {
 
         onProgress(
             ProgressUpdate(
-                if (inside) "当前位置在设定范围内" else "当前位置不在设定范围内"
+                if (inside) "Current location is inside the range" else "Current location is outside the range"
             )
         )
 

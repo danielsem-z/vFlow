@@ -13,9 +13,9 @@ import com.chaomixian.vflow.core.workflow.model.ActionStep
 class GeminiAssistantModule : BaseAppShortcutModule() {
     override val id = "vflow.shizuku.gemini_shortcut"
     override val metadata = ActionMetadata(
-        name = "Gemini 助手",
+        name = "Gemini Assistant",
         nameStringRes = R.string.module_vflow_shizuku_gemini_shortcut_name,
-        description = "启动 Google Gemini 语音助理。",
+        description = "Launch Google Gemini voice assistant.",
         descriptionStringRes = R.string.module_vflow_shizuku_gemini_shortcut_desc,
         iconRes = R.drawable.ic_gemini,
         category = "应用集成",

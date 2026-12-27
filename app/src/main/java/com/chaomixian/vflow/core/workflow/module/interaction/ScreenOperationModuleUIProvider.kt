@@ -100,8 +100,8 @@ class ScreenOperationModuleUIProvider : ModuleUIProvider {
             return inputView
         }
 
-        holder.startInputView = setupInput(holder.startContainer, "target", "目标位置 / 起点")
-        holder.endInputView = setupInput(holder.endContainer, "target_end", "滑动终点")
+        holder.startInputView = setupInput(holder.startContainer, "target", "Target position / start")
+        holder.endInputView = setupInput(holder.endContainer, "target_end", "Swipe End Point")
 
         // 恢复持续时间
         val duration = (currentParameters["duration"] as? Number)?.toFloat()
@@ -144,7 +144,7 @@ class ScreenOperationModuleUIProvider : ModuleUIProvider {
             holder.endContainer.isVisible = (type == OP_SWIPE)
             holder.durationContainer.isVisible = (type == OP_SWIPE || type == OP_LONG_PRESS)
 
-            val startLabel = if (type == OP_SWIPE) "滑动起点" else "目标位置"
+            val startLabel = if (type == OP_SWIPE) "Swipe Start" else "Target Position"
             holder.startInputView?.findViewById<TextView>(R.id.input_name)?.text = startLabel
 
             // 智能设置默认时间
@@ -231,7 +231,7 @@ class ScreenOperationModuleUIProvider : ModuleUIProvider {
                 context = context,
                 isNumber = false,
                 currentValue = valStr ?: "",
-                hint = "输入坐标 x,y"
+                hint = "Enter coordinates x,y"
             )
             val editText = textInputLayout.editText as? TextInputEditText
             editText?.inputType = InputType.TYPE_CLASS_TEXT

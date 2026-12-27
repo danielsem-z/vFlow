@@ -25,9 +25,9 @@ class FindInstalledAppModule : BaseModule() {
 
     override val id = "vflow.system.find_installed_app"
     override val metadata = ActionMetadata(
-        name = "查找本机应用",
+        name = "Find Installed App",
         nameStringRes = R.string.module_vflow_system_find_installed_app_name,
-        description = "按应用名称或包名查询本机已安装应用，返回最匹配的包名",
+        description = "Search installed local apps by app name or package name and return the best-matching package id.",
         descriptionStringRes = R.string.module_vflow_system_find_installed_app_desc,
         iconRes = R.drawable.rounded_search_24,
         category = "应用与系统",
@@ -48,7 +48,7 @@ class FindInstalledAppModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "query",
-            name = "应用名称或包名",
+            name = "App Name or Package",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -57,7 +57,7 @@ class FindInstalledAppModule : BaseModule() {
         ),
         InputDefinition(
             id = "launchableOnly",
-            name = "仅查找可启动应用",
+            name = "Launchable Only",
             staticType = ParameterType.BOOLEAN,
             defaultValue = true,
             acceptsMagicVariable = false,
@@ -66,7 +66,7 @@ class FindInstalledAppModule : BaseModule() {
         ),
         InputDefinition(
             id = "userId",
-            name = "用户 ID",
+            name = "User ID",
             staticType = ParameterType.NUMBER,
             defaultValue = null,
             acceptsMagicVariable = false,
@@ -75,7 +75,7 @@ class FindInstalledAppModule : BaseModule() {
         ),
         InputDefinition(
             id = "maxResults",
-            name = "最大结果数",
+            name = "Max Results",
             staticType = ParameterType.NUMBER,
             defaultValue = 5,
             acceptsMagicVariable = false,
@@ -87,67 +87,67 @@ class FindInstalledAppModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_success_name,
         ),
         OutputDefinition(
             id = "found",
-            name = "是否找到匹配",
+            name = "Found Match",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_found_name,
         ),
         OutputDefinition(
             id = "query",
-            name = "搜索词",
+            name = "Query",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_query_name,
         ),
         OutputDefinition(
             id = "package_name",
-            name = "包名",
+            name = "Package Name",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_package_name_name,
         ),
         OutputDefinition(
             id = "app_name",
-            name = "应用名称",
+            name = "App Name",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_app_name_name,
         ),
         OutputDefinition(
             id = "activity_name",
-            name = "Activity 名称",
+            name = "Activity Name",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_activity_name_name,
         ),
         OutputDefinition(
             id = "user_id",
-            name = "用户 ID",
+            name = "User ID",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_user_id_name,
         ),
         OutputDefinition(
             id = "match_count",
-            name = "匹配数量",
+            name = "Match Count",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_match_count_name,
         ),
         OutputDefinition(
             id = "exact_match",
-            name = "是否精确匹配",
+            name = "Exact Match",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_exact_match_name,
         ),
         OutputDefinition(
             id = "best_match",
-            name = "最佳匹配",
+            name = "Best Match",
             typeName = VTypeRegistry.DICTIONARY.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_best_match_name,
         ),
         OutputDefinition(
             id = "all_matches",
-            name = "全部匹配",
+            name = "All Matches",
             typeName = VTypeRegistry.LIST.id,
             listElementType = VTypeRegistry.DICTIONARY.id,
             nameStringRes = R.string.output_vflow_system_find_installed_app_all_matches_name,

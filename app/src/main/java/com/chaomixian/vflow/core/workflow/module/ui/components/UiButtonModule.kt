@@ -35,9 +35,9 @@ import com.chaomixian.vflow.ui.workflow_editor.PillUtil
 class UiButtonModule : BaseUiComponentModule() {
     override val id = "vflow.ui.component.button"
     override val metadata = ActionMetadata(
-        name = "按钮",  // Fallback
+        name = "Button",  // Fallback
         nameStringRes = R.string.module_vflow_ui_component_button_name,
-        description = "点击后提交表单或触发事件。",  // Fallback
+        description = "Submit form or trigger event when clicked.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_component_button_desc,
         iconRes = R.drawable.rounded_ads_click_24,
         category = "UI 组件",
@@ -45,9 +45,9 @@ class UiButtonModule : BaseUiComponentModule() {
     )
 
     override fun getInputs() = listOf(
-        InputDefinition("key", "ID (事件源)", ParameterType.STRING, "btn1", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_component_button_key_name),
-        InputDefinition("text", "按钮文字", ParameterType.STRING, "确定", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_component_button_text_name),
-        InputDefinition("trigger_event", "仅触发事件 (不关闭窗口)", ParameterType.BOOLEAN, true, nameStringRes = R.string.param_vflow_ui_component_button_trigger_event_name)
+        InputDefinition("key", "ID (Event Source)", ParameterType.STRING, "btn1", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_component_button_key_name),
+        InputDefinition("text", "Button Text", ParameterType.STRING, "Confirm", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_component_button_text_name),
+        InputDefinition("trigger_event", "Only trigger the event (keep the window open)", ParameterType.BOOLEAN, true, nameStringRes = R.string.param_vflow_ui_component_button_trigger_event_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep) =

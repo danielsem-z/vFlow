@@ -21,7 +21,7 @@ class LocationTriggerModule : BaseModule() {
         private val EVENT_OPTIONS = listOf(EVENT_ENTER, EVENT_EXIT)
         private val EVENT_INPUT = InputDefinition(
             id = "event",
-            name = "事件",
+            name = "Event",
             staticType = ParameterType.ENUM,
             defaultValue = EVENT_ENTER,
             options = EVENT_OPTIONS,
@@ -42,8 +42,8 @@ class LocationTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_location_name,
         descriptionStringRes = R.string.module_vflow_trigger_location_desc,
-        name = "位置触发器",
-        description = "当进入或离开指定区域时触发工作流",
+        name = "Location Trigger",
+        description = "Trigger workflow when entering or leaving a specific area",
         iconRes = R.drawable.rounded_location_on_24,
         category = "触发器",
         categoryId = "trigger"
@@ -53,8 +53,8 @@ class LocationTriggerModule : BaseModule() {
         PermissionManager.LOCATION,
         Permission(
             id = android.Manifest.permission.ACCESS_BACKGROUND_LOCATION,
-            name = "后台位置访问",
-            description = "需要在后台监听位置变化时使用此权限。",
+            name = "Background Location Access",
+            description = "Needed to watch location changes in the background.",
             type = PermissionType.RUNTIME,
             nameStringRes = R.string.permission_name_background_location,
             descriptionStringRes = R.string.permission_desc_background_location
@@ -65,28 +65,28 @@ class LocationTriggerModule : BaseModule() {
         EVENT_INPUT,
         InputDefinition(
             id = "latitude",
-            name = "纬度",
+            name = "Latitude",
             staticType = ParameterType.NUMBER,
             defaultValue = 39.9042,
             nameStringRes = R.string.param_vflow_trigger_location_latitude_name
         ),
         InputDefinition(
             id = "longitude",
-            name = "经度",
+            name = "Longitude",
             staticType = ParameterType.NUMBER,
             defaultValue = 116.4074,
             nameStringRes = R.string.param_vflow_trigger_location_longitude_name
         ),
         InputDefinition(
             id = "radius",
-            name = "半径",
+            name = "Radius (meters)",
             staticType = ParameterType.NUMBER,
             defaultValue = 500.0,
             nameStringRes = R.string.param_vflow_trigger_location_radius_name
         ),
         InputDefinition(
             id = "location_name",
-            name = "位置名称",
+            name = "Location Name",
             staticType = ParameterType.STRING,
             defaultValue = "",
             nameStringRes = R.string.param_vflow_trigger_location_location_name_name
@@ -96,19 +96,19 @@ class LocationTriggerModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "latitude",
-            name = "当前纬度",
+            name = "Current Latitude",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_trigger_location_latitude_name
         ),
         OutputDefinition(
             id = "longitude",
-            name = "当前经度",
+            name = "Current Longitude",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_trigger_location_longitude_name
         ),
         OutputDefinition(
             id = "accuracy",
-            name = "精度",
+            name = "Accuracy",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_trigger_location_accuracy_name
         )

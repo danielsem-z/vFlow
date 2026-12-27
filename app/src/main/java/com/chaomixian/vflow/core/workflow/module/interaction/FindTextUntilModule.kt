@@ -47,8 +47,8 @@ class FindTextUntilModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_interaction_find_until_name,
         descriptionStringRes = R.string.module_vflow_interaction_find_until_desc,
-        name = "查找直到出现",
-        description = "持续查找屏幕上的文本，直到出现或超时。支持 OCR 兜底。",
+        name = "Find Until",
+        description = "Continuously find text on screen until it appears or timeout. Supports OCR fallback",
         iconRes = R.drawable.rounded_search_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -63,18 +63,18 @@ class FindTextUntilModule : BaseModule() {
     private val searchModeOptions = listOf(SEARCH_AUTO, SEARCH_ACCESSIBILITY, SEARCH_OCR)
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition("targetText", "目标文本", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_interaction_find_until_target_text_name),
+        InputDefinition("targetText", "Target Text", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_interaction_find_until_target_text_name),
         InputDefinition("matchMode", "匹配模式", ParameterType.ENUM, MATCH_CONTAINS, options = matchModeOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_until_match_contains, R.string.option_vflow_interaction_find_until_match_exact, R.string.option_vflow_interaction_find_until_match_regex), legacyValueMap = mapOf("包含" to MATCH_CONTAINS, "Contains" to MATCH_CONTAINS, "完全匹配" to MATCH_EXACT, "Exact Match" to MATCH_EXACT, "正则" to MATCH_REGEX, "Regex" to MATCH_REGEX), acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_interaction_find_until_match_mode_name),
-        InputDefinition("timeout", "超时时间(秒)", ParameterType.NUMBER, 10.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_interaction_find_until_timeout_name),
+        InputDefinition("timeout", "Timeout (s)", ParameterType.NUMBER, 10.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_interaction_find_until_timeout_name),
 
         InputDefinition("searchMode", "查找模式", ParameterType.ENUM, SEARCH_AUTO, options = searchModeOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_until_search_auto, R.string.option_vflow_interaction_find_until_search_accessibility, R.string.option_vflow_interaction_find_until_search_ocr), legacyValueMap = mapOf("自动" to SEARCH_AUTO, "Auto" to SEARCH_AUTO, "无障碍" to SEARCH_ACCESSIBILITY, "Accessibility" to SEARCH_ACCESSIBILITY, "OCR" to SEARCH_OCR), acceptsMagicVariable = false, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_until_search_mode_name),
-        InputDefinition("interval", "轮询间隔(ms)", ParameterType.NUMBER, 1000.0, acceptsMagicVariable = true, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_until_interval_name)
+        InputDefinition("interval", "Polling Interval (ms)", ParameterType.NUMBER, 1000.0, acceptsMagicVariable = true, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_until_interval_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否找到", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_find_until_success_name),
-        OutputDefinition("element", "找到的元素", VTypeRegistry.SCREEN_ELEMENT.id, nameStringRes = R.string.output_vflow_interaction_find_until_element_name),
-        OutputDefinition("coordinate", "中心坐标", VTypeRegistry.COORDINATE.id, nameStringRes = R.string.output_vflow_interaction_find_until_coordinate_name)
+        OutputDefinition("success", "Found", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_find_until_success_name),
+        OutputDefinition("element", "Found Element", VTypeRegistry.SCREEN_ELEMENT.id, nameStringRes = R.string.output_vflow_interaction_find_until_element_name),
+        OutputDefinition("coordinate", "Center Coordinate", VTypeRegistry.COORDINATE.id, nameStringRes = R.string.output_vflow_interaction_find_until_coordinate_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

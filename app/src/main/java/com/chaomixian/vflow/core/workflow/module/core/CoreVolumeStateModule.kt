@@ -22,9 +22,9 @@ class CoreVolumeStateModule : BaseModule() {
 
     override val id = "vflow.core.volume_state"
     override val metadata = ActionMetadata(
-        name = "读取音量",
+        name = "Read Volume",
         nameStringRes = R.string.module_vflow_core_volume_state_name,
-        description = "使用 vFlow Core 读取不同音频流的当前音量。",
+        description = "Read current volume levels for different audio streams using vFlow Core.",
         descriptionStringRes = R.string.module_vflow_core_volume_state_desc,
         iconRes = R.drawable.rounded_volume_up_24,
         category = "Core (Beta)",
@@ -61,18 +61,18 @@ class CoreVolumeStateModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf()
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("musicLevel", "音乐音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_music_level_name),
-        OutputDefinition("notificationLevel", "通知音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_notification_level_name),
-        OutputDefinition("ringLevel", "铃声音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_ring_level_name),
-        OutputDefinition("systemLevel", "系统音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_system_level_name),
-        OutputDefinition("alarmLevel", "闹钟音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_alarm_level_name),
-        OutputDefinition("callLevel", "通话音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_call_level_name),
-        OutputDefinition("musicMax", "音乐最大音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_music_max_name),
-        OutputDefinition("notificationMax", "通知最大音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_notification_max_name),
-        OutputDefinition("ringMax", "铃声最大音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_ring_max_name),
-        OutputDefinition("systemMax", "系统最大音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_system_max_name),
-        OutputDefinition("alarmMax", "闹钟最大音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_alarm_max_name),
-        OutputDefinition("callMax", "通话最大音量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_call_max_name)
+        OutputDefinition("musicLevel", "Music Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_music_level_name),
+        OutputDefinition("notificationLevel", "Notification Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_notification_level_name),
+        OutputDefinition("ringLevel", "Ring Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_ring_level_name),
+        OutputDefinition("systemLevel", "System Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_system_level_name),
+        OutputDefinition("alarmLevel", "Alarm Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_alarm_level_name),
+        OutputDefinition("callLevel", "Call Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_call_level_name),
+        OutputDefinition("musicMax", "Music Max Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_music_max_name),
+        OutputDefinition("notificationMax", "Notification Max Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_notification_max_name),
+        OutputDefinition("ringMax", "Ring Max Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_ring_max_name),
+        OutputDefinition("systemMax", "System Max Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_system_max_name),
+        OutputDefinition("alarmMax", "Alarm Max Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_alarm_max_name),
+        OutputDefinition("callMax", "Call Max Volume", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_volume_call_max_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

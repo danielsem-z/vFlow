@@ -24,8 +24,8 @@ class SendNotificationModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_notification_send_notification_name,
         descriptionStringRes = R.string.module_vflow_notification_send_notification_desc,
-        name = "发送通知",  // Fallback
-        description = "在系统通知栏中创建一个自定义通知",  // Fallback
+        name = "Send Notification",  // Fallback
+        description = "Create a custom notification in the system notification bar",  // Fallback
         iconRes = R.drawable.rounded_notifications_unread_24,
         category = "应用与系统",
         categoryId = "device"
@@ -52,7 +52,7 @@ class SendNotificationModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "title",
-            name = "标题",
+            name = "Title",
             nameStringRes = R.string.param_vflow_notification_send_notification_title_name,
             staticType = ParameterType.STRING,
             defaultValue = appContext.getString(R.string.param_vflow_notification_send_notification_title_default),
@@ -62,7 +62,7 @@ class SendNotificationModule : BaseModule() {
         ),
         InputDefinition(
             id = "message",
-            name = "内容",
+            name = "Content",
             nameStringRes = R.string.param_vflow_notification_send_notification_message_name,
             staticType = ParameterType.STRING,
             defaultValue = appContext.getString(R.string.param_vflow_notification_send_notification_message_default),
@@ -75,7 +75,7 @@ class SendNotificationModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "success",
-            "是否成功",
+            "Success",
             VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_notification_send_notification_success_name
         )

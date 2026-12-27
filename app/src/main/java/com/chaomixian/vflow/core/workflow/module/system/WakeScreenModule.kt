@@ -29,8 +29,8 @@ class WakeScreenModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_wake_screen_name,
         descriptionStringRes = R.string.module_vflow_system_wake_screen_desc,
-        name = "唤醒屏幕",
-        description = "点亮息屏状态的屏幕，不执行解锁操作。需要 Shizuku 或 Root 权限。",
+        name = "Wake Screen",
+        description = "Wake up the screen without performing any unlock action. Requires Shizuku or Root permission.",
         iconRes = R.drawable.rounded_brightness_5_24,
         category = "应用与系统",
         categoryId = "device"
@@ -50,13 +50,13 @@ class WakeScreenModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_wake_screen_success_name
         ),
         OutputDefinition(
             id = "screen_on",
-            name = "屏幕是否点亮",
+            name = "Screen On",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_wake_screen_screen_on_name
         )
@@ -96,7 +96,7 @@ class WakeScreenModule : BaseModule() {
         } catch (e: Exception) {
             ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_wake_screen_exec_failed),
-                e.localizedMessage ?: "发生未知错误"
+                e.localizedMessage ?: "Unknown error occurred"
             )
         }
     }

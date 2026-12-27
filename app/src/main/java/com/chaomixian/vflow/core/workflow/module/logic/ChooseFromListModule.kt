@@ -23,8 +23,8 @@ class ChooseFromListModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_list_choose_name,
         descriptionStringRes = R.string.module_vflow_logic_list_choose_desc,
-        name = "从列表中选取",
-        description = "从传入列表中选择一个项目",
+        name = "Choose from List",
+        description = "Choose an item from an input list",
         iconRes = R.drawable.rounded_list_alt_check_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -34,7 +34,7 @@ class ChooseFromListModule : BaseModule() {
         InputDefinition(
             id = "prompt",
             nameStringRes = R.string.param_vflow_logic_list_choose_prompt_name,
-            name = "提示",
+            name = "Prompt",
             staticType = ParameterType.STRING,
             defaultValue = "请选择",
             acceptsMagicVariable = false
@@ -51,8 +51,8 @@ class ChooseFromListModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("selected_item", "所选项目", VTypeRegistry.ANY.id, nameStringRes = R.string.output_vflow_logic_list_choose_selected_item_name),
-        OutputDefinition("selected_index", "所选索引", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_logic_list_choose_selected_index_name)
+        OutputDefinition("selected_item", "Selected Item", VTypeRegistry.ANY.id, nameStringRes = R.string.output_vflow_logic_list_choose_selected_item_name),
+        OutputDefinition("selected_index", "Selected Index", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_logic_list_choose_selected_index_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -67,17 +67,17 @@ class ChooseFromListModule : BaseModule() {
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
         val items = (context.getVariable("items") as? VList)?.raw
-            ?: return ExecutionResult.Failure("列表无效", "请选择一个列表变量作为输入")
-        if (items.isEmpty()) return ExecutionResult.Failure("列表为空", "没有可选择的项目")
+            ?: return ExecutionResult.Failure("Invalid list", "Choose a list variable as input")
+        if (items.isEmpty()) return ExecutionResult.Failure("List is empty", "No items to choose from")
         val uiService = context.services.get(ExecutionUIService::class)
-            ?: return ExecutionResult.Failure("服务缺失", "无法显示列表")
+            ?: return ExecutionResult.Failure("Service missing", "Could not show the list")
         val selectedIndex = uiService.requestMenuChoice(
             context.getVariableAsString("prompt", "请选择"),
             items.map { it.asString() }
-        ) ?: return ExecutionResult.Failure("已取消选择", "用户取消了列表选择")
+        ) ?: return ExecutionResult.Failure("Deselected", "User cancelled the list")
         val selectedItem = items.getOrNull(selectedIndex)
-            ?: return ExecutionResult.Failure("选择无效", "未找到所选项目")
-        onProgress(ProgressUpdate("已选择: ${selectedItem.asString()}"))
+            ?: return ExecutionResult.Failure("Invalid choice", "Selected item not found")
+        onProgress(ProgressUpdate("Selected: ${selectedItem.asString()}"))
         return ExecutionResult.Success(
             mapOf(
                 "selected_item" to selectedItem,

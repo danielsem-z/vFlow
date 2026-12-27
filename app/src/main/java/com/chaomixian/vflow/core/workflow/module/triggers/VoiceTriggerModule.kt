@@ -21,8 +21,8 @@ class VoiceTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_voice_template_name,
         descriptionStringRes = R.string.module_vflow_trigger_voice_template_desc,
-        name = "语音触发器",
-        description = "使用模块配置中的全局语音模板，在后台持续监听相似语音片段并触发工作流",
+        name = "Voice Trigger",
+        description = "Use the shared 3-recording template from Module Config and keep listening in the background for similar speech segments.",
         iconRes = R.drawable.rounded_voice_chat_24,
         category = "触发器",
         categoryId = "trigger",
@@ -35,19 +35,19 @@ class VoiceTriggerModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "similarity",
-            name = "相似度",
+            name = "Similarity",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_trigger_voice_template_similarity_name,
         ),
         OutputDefinition(
             id = "segmentDurationMs",
-            name = "语音时长",
+            name = "Speech duration",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_trigger_voice_template_segment_duration_name,
         ),
         OutputDefinition(
             id = "hitCount",
-            name = "命中模板数",
+            name = "Matched template count",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_trigger_voice_template_hit_count_name,
         ),

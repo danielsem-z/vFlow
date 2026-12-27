@@ -23,8 +23,8 @@ class LoadVariablesModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_variable_load_name,
         descriptionStringRes = R.string.module_vflow_variable_load_desc,
-        name = "载入变量",
-        description = "从另一个工作流获取命名变量的使用权。",
+        name = "Load Variables",
+        description = "Obtain usage rights for named variables from another workflow",
         iconRes = R.drawable.rounded_system_update_alt_24,
         category = "数据",
         categoryId = "data"
@@ -36,7 +36,7 @@ class LoadVariablesModule : BaseModule() {
         InputDefinition(
             id = "workflow_id",
             nameStringRes = R.string.param_vflow_variable_load_workflow_id_name,
-            name = "工作流",
+            name = "Workflows",
             staticType = ParameterType.STRING,
             acceptsMagicVariable = false,
             acceptsNamedVariable = false
@@ -44,7 +44,7 @@ class LoadVariablesModule : BaseModule() {
         InputDefinition(
             id = "variable_names",
             nameStringRes = R.string.param_vflow_variable_load_variable_names_name,
-            name = "变量",
+            name = "Variables",
             staticType = ParameterType.STRING,
             acceptsMagicVariable = false,
             acceptsNamedVariable = false
@@ -52,7 +52,7 @@ class LoadVariablesModule : BaseModule() {
         InputDefinition(
             id = "mode",
             nameStringRes = R.string.label_load_variables_mode,
-            name = "模式",
+            name = "Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_SHARE,
             options = listOf(MODE_SHARE, MODE_COPY),

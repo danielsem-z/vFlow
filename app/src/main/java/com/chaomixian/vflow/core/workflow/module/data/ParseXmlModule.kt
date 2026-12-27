@@ -35,8 +35,8 @@ class ParseXmlModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_parse_xml_name,
         descriptionStringRes = R.string.module_vflow_data_parse_xml_desc,
-        name = "解析 XML",
-        description = "从 XML 文本中通过 XPath 提取数据",
+        name = "Parse XML",
+        description = "Extract data from XML text using XPath",
         iconRes = R.drawable.rounded_code_xml_24,
         category = "数据",
         categoryId = "data"
@@ -55,7 +55,7 @@ class ParseXmlModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "xml",
-            name = "XML 文本",
+            name = "XML Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -77,13 +77,13 @@ class ParseXmlModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "first_value",
-            name = "第一个匹配值",
+            name = "First Matched Value",
             typeName = VTypeRegistry.ANY.id,
             nameStringRes = R.string.output_vflow_data_parse_xml_first_value_name
         ),
         OutputDefinition(
             id = "all_values",
-            name = "所有匹配值",
+            name = "All Matched Values",
             typeName = VTypeRegistry.LIST.id,
             nameStringRes = R.string.output_vflow_data_parse_xml_all_values_name
         )
@@ -98,14 +98,14 @@ class ParseXmlModule : BaseModule() {
         )
 
         if (VariableResolver.isComplex(rawXml)) {
-            return PillUtil.buildSpannable(context, "使用", xpathPill, "解析 XML", PillUtil.richTextPreview(rawXml))
+            return PillUtil.buildSpannable(context, "Use", xpathPill, "Parse XML", PillUtil.richTextPreview(rawXml))
         }
 
         val xmlPill = PillUtil.createPillFromParam(
             step.parameters["xml"],
             inputs.find { it.id == "xml" }
         )
-        return PillUtil.buildSpannable(context, "使用", xpathPill, "解析 XML", xmlPill)
+        return PillUtil.buildSpannable(context, "Use", xpathPill, "Parse XML", xmlPill)
     }
 
     override suspend fun execute(
@@ -131,14 +131,14 @@ class ParseXmlModule : BaseModule() {
             )
         }
 
-        onProgress(ProgressUpdate("正在解析 XML..."))
+        onProgress(ProgressUpdate("Parsing XML..."))
 
         return try {
             val document = parseXmlSecurely(xml)
             val xpath = XPathFactory.newInstance().newXPath()
             val matchedValues = extractValues(xpath, document, xpathExpression)
 
-            onProgress(ProgressUpdate("解析完成，找到 ${matchedValues.size} 个匹配项"))
+            onProgress(ProgressUpdate("Parsing finished, found ${matchedValues.size} matches"))
 
             ExecutionResult.Success(
                 mapOf(

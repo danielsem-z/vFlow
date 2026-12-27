@@ -29,9 +29,9 @@ class GetAppUsageStatsModule : BaseModule() {
 
     override val id = "vflow.system.get_usage_stats"
     override val metadata = ActionMetadata(
-        name = "获取应用使用情况",  // Fallback
+        name = "Get App Usage Stats",  // Fallback
         nameStringRes = R.string.module_vflow_system_get_usage_stats_name,
-        description = "获取设备上应用的屏幕使用时间统计。",  // Fallback
+        description = "Get screen usage time statistics for apps on device.",  // Fallback
         descriptionStringRes = R.string.module_vflow_system_get_usage_stats_desc,
         iconRes = R.drawable.rounded_data_object_24,
         category = "应用与系统",
@@ -55,7 +55,7 @@ class GetAppUsageStatsModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "interval",
-            name = "时间范围",
+            name = "Time Range",
             staticType = ParameterType.ENUM,
             defaultValue = INTERVAL_TODAY,
             options = intervalOptions,
@@ -85,7 +85,7 @@ class GetAppUsageStatsModule : BaseModule() {
         ),
         InputDefinition(
             id = "max_results",
-            name = "最大结果数",
+            name = "Max Results",
             staticType = ParameterType.NUMBER,
             defaultValue = 10.0, // 默认前10个
             acceptsMagicVariable = true,
@@ -95,9 +95,9 @@ class GetAppUsageStatsModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("stats_list", "统计列表", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.DICTIONARY.id, nameStringRes = R.string.output_vflow_system_get_usage_stats_stats_list_name),
-        OutputDefinition("most_used_app", "最常使用的应用", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_system_get_usage_stats_most_used_app_name),
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_get_usage_stats_success_name)
+        OutputDefinition("stats_list", "Stats List", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.DICTIONARY.id, nameStringRes = R.string.output_vflow_system_get_usage_stats_stats_list_name),
+        OutputDefinition("most_used_app", "Most Used App", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_system_get_usage_stats_most_used_app_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_get_usage_stats_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -152,7 +152,7 @@ class GetAppUsageStatsModule : BaseModule() {
             else -> endTime - 24 * 60 * 60 * 1000
         }
 
-        onProgress(ProgressUpdate("正在查询 $intervalStr 的使用记录..."))
+        onProgress(ProgressUpdate("Querying $intervalStr usage history..."))
 
         // 查询并聚合数据
         // queryAndAggregateUsageStats 返回的是 Map<String, UsageStats>
@@ -160,7 +160,7 @@ class GetAppUsageStatsModule : BaseModule() {
 
         if (statsMap.isEmpty()) {
             // 如果返回为空，可能是权限没给，或者系统未记录
-            return ExecutionResult.Failure("获取失败", "未获取到使用数据，请确保“使用情况访问权限”已授予且系统已记录数据。")
+            return ExecutionResult.Failure("Fetch failed", "No usage data. Make sure usage access is granted and the system has recorded data.")
         }
 
         // 过滤和排序
@@ -187,7 +187,7 @@ class GetAppUsageStatsModule : BaseModule() {
             }
 
         if (sortedStats.isEmpty()) {
-            onProgress(ProgressUpdate("指定时间段内没有应用使用记录"))
+            onProgress(ProgressUpdate("No app usage in this period"))
             return ExecutionResult.Success(mapOf(
                 "stats_list" to VList(emptyList()),
                 "most_used_app" to VString(""),
@@ -199,7 +199,7 @@ class GetAppUsageStatsModule : BaseModule() {
         val mostUsed = sortedStats.firstOrNull()?.get("package_name") as? String ?: ""
         val mostUsedName = sortedStats.firstOrNull()?.get("app_name") as? String ?: ""
 
-        onProgress(ProgressUpdate("最常使用: $mostUsedName"))
+        onProgress(ProgressUpdate("Most used: $mostUsedName"))
 
         return ExecutionResult.Success(mapOf(
             "stats_list" to VList(sortedStats.map { VObjectFactory.from(it) }),

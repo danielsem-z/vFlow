@@ -67,8 +67,8 @@ object FeishuOAuthManager {
         val appSecret = FeishuModuleConfig.getAppSecret(appContext)
         if (appId.isBlank() || appSecret.isBlank()) {
             return StartResult.Failure(
-                title = "缺少飞书配置",
-                message = "请先填写飞书 App ID 和 App Secret"
+                title = "Missing Feishu settings",
+                message = "Enter the Feishu App ID and App Secret first"
             )
         }
 
@@ -81,8 +81,8 @@ object FeishuOAuthManager {
         synchronized(sessionLock) {
             if (currentSessionId != null) {
                 return StartResult.Failure(
-                    title = "认证进行中",
-                    message = "当前已有一个飞书认证流程正在进行，请先完成或取消当前认证"
+                    title = "Signing in",
+                    message = "A Feishu sign-in is already in progress; finish or cancel it first"
                 )
             }
 
@@ -90,8 +90,8 @@ object FeishuOAuthManager {
                 server.start(NanoHTTPD.SOCKET_READ_TIMEOUT, false)
             } catch (e: IOException) {
                 return StartResult.Failure(
-                    title = "启动本地回调失败",
-                    message = e.message ?: "无法监听飞书 OAuth 回调地址"
+                    title = "Failed to start the local callback",
+                    message = e.message ?: "Could not listen on the Feishu OAuth callback address"
                 )
             }
 
@@ -99,7 +99,7 @@ object FeishuOAuthManager {
             callbackServer = server
             mutableState.value = AuthUiState(
                 phase = Phase.WaitingForAuthorization,
-                message = "浏览器已打开，请在飞书完成授权。完成后这里会自动更新。"
+                message = "Browser opened. Authorize in Feishu; this page then updates automatically."
             )
         }
 
@@ -112,7 +112,7 @@ object FeishuOAuthManager {
                 finishSessionLocked()
                 mutableState.value = AuthUiState(
                     phase = Phase.Failure,
-                    message = "飞书授权已超时，请重新开始认证。"
+                    message = "Feishu authorization timed out, sign in again."
                 )
             }
         }
@@ -181,7 +181,7 @@ object FeishuOAuthManager {
                     stopCallbackServerLocked()
                     mutableState.value = AuthUiState(
                         phase = Phase.ExchangingToken,
-                        message = "已收到飞书授权，正在换取用户令牌。"
+                        message = "Feishu authorization received, getting the user token."
                     )
                 }
 
@@ -201,9 +201,9 @@ object FeishuOAuthManager {
                                 AuthUiState(
                                     phase = Phase.Success,
                                     message = if (resolution.hasRefreshToken) {
-                                        "飞书用户认证完成，后续会自动刷新登录状态。"
+                                        "Feishu sign-in complete; it will renew automatically."
                                     } else {
-                                        "飞书用户认证完成，但当前没有 refresh_token，到期后需要重新认证。"
+                                        "Feishu sign-in complete, but there is no refresh_token; sign in again after it expires."
                                     }
                                 )
                             }
@@ -255,13 +255,13 @@ object FeishuOAuthManager {
                     val response = htmlResponse(
                         status = Response.Status.BAD_REQUEST,
                         body = buildHtmlPage(
-                            title = "飞书授权失败",
-                            message = errorDescription.ifBlank { "请返回 vFlow 重新开始认证。" }
+                            title = "Feishu authorization failed",
+                            message = errorDescription.ifBlank { "Return to vFlow and sign in again." }
                         )
                     )
                     dispatchResult(
                         CallbackResult.Error(
-                            errorDescription.ifBlank { "飞书授权失败: $error" }
+                            errorDescription.ifBlank { "Feishu authorization failed: $error" }
                         )
                     )
                     response
@@ -271,11 +271,11 @@ object FeishuOAuthManager {
                     val response = htmlResponse(
                         status = Response.Status.BAD_REQUEST,
                         body = buildHtmlPage(
-                            title = "飞书授权失败",
-                            message = "回调状态无效，请返回 vFlow 重新开始认证。"
+                            title = "Feishu authorization failed",
+                            message = "Invalid callback state, return to vFlow and sign in again."
                         )
                     )
-                    dispatchResult(CallbackResult.Error("飞书授权状态校验失败，请重新开始认证。"))
+                    dispatchResult(CallbackResult.Error("Feishu authorization state check failed, sign in again."))
                     response
                 }
 
@@ -283,11 +283,11 @@ object FeishuOAuthManager {
                     val response = htmlResponse(
                         status = Response.Status.BAD_REQUEST,
                         body = buildHtmlPage(
-                            title = "飞书授权失败",
-                            message = "没有收到授权结果，请返回 vFlow 重新开始认证。"
+                            title = "Feishu authorization failed",
+                            message = "No authorization result received, return to vFlow and sign in again."
                         )
                     )
-                    dispatchResult(CallbackResult.Error("飞书未返回有效的授权码，请重新开始认证。"))
+                    dispatchResult(CallbackResult.Error("Feishu returned no valid authorization code, sign in again."))
                     response
                 }
 
@@ -295,8 +295,8 @@ object FeishuOAuthManager {
                     val response = htmlResponse(
                         status = Response.Status.OK,
                         body = buildHtmlPage(
-                            title = "飞书授权完成",
-                            message = "你已经可以返回 vFlow 继续使用。"
+                            title = "Feishu authorization complete",
+                            message = "You can now return to vFlow."
                         )
                     )
                     dispatchResult(CallbackResult.Authorized(code))

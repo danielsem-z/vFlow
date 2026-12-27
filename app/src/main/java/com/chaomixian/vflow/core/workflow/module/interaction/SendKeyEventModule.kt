@@ -33,8 +33,8 @@ class SendKeyEventModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_device_send_key_event_name,
         descriptionStringRes = R.string.module_vflow_device_send_key_event_desc,
-        name = "执行全局操作",
-        description = "执行系统级操作，如返回、回到主屏幕、打开通知等。",
+        name = "Global Action",
+        description = "Execute system-level operations such as back, home, open notification, etc.",
         iconRes = R.drawable.rounded_keyboard_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -65,7 +65,7 @@ class SendKeyEventModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "key_action",
-            name = "全局操作", // 名称更新
+            name = "Global Action", // 名称更新
             staticType = ParameterType.ENUM,
             defaultValue = ACTION_BACK,
             options = keyOptions.keys.toList(),
@@ -97,7 +97,7 @@ class SendKeyEventModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_device_send_key_event_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_device_send_key_event_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -117,21 +117,21 @@ class SendKeyEventModule : BaseModule() {
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
         val service = context.services.get(VFlowAccessibilityService::class)
-            ?: return ExecutionResult.Failure("服务未连接", "执行此操作需要无障碍服务。")
+            ?: return ExecutionResult.Failure("Service Not Connected", "This action needs the accessibility service.")
 
         val actionInput = getInputs().first { it.id == "key_action" }
         val rawKeyName = context.getVariableAsString("key_action", ACTION_BACK)
         val keyName = actionInput.normalizeEnumValue(rawKeyName) ?: rawKeyName
         val action = keyOptions[keyName]
-            ?: return ExecutionResult.Failure("参数错误", "无效的操作名称: $keyName")
+            ?: return ExecutionResult.Failure("Parameter error", "Invalid action name: $keyName")
 
-        onProgress(ProgressUpdate("正在执行操作: $keyName"))
+        onProgress(ProgressUpdate("Running action: $keyName"))
 
         val success = service.performGlobalAction(action)
 
         if (!success) {
-            onProgress(ProgressUpdate("执行操作失败: $keyName"))
-            return ExecutionResult.Failure("操作失败", "系统未能成功执行该全局操作。")
+            onProgress(ProgressUpdate("Action failed: $keyName"))
+            return ExecutionResult.Failure("Action failed", "The system could not run this global action.")
         }
 
         return ExecutionResult.Success(mapOf("success" to VBoolean(true)))

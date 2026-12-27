@@ -130,8 +130,8 @@ class IfModule : BaseBlockModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_if_start_name,
         descriptionStringRes = R.string.module_vflow_logic_if_start_desc,
-        name = "如果",
-        description = "根据条件执行不同的操作",
+        name = "If",
+        description = "Execute different operations based on condition",
         iconRes = R.drawable.rounded_alt_route_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -152,10 +152,10 @@ class IfModule : BaseBlockModule() {
 
     /** 获取静态输入参数定义。 */
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition(id = "input1", nameStringRes = R.string.param_vflow_logic_if_start_input1_name, name = "输入", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.BOOLEAN.id, VTypeRegistry.NUMBER.id, VTypeRegistry.STRING.id, VTypeRegistry.DICTIONARY.id, VTypeRegistry.LIST.id, VTypeRegistry.SCREEN_ELEMENT.id)),
+        InputDefinition(id = "input1", nameStringRes = R.string.param_vflow_logic_if_start_input1_name, name = "Input", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.BOOLEAN.id, VTypeRegistry.NUMBER.id, VTypeRegistry.STRING.id, VTypeRegistry.DICTIONARY.id, VTypeRegistry.LIST.id, VTypeRegistry.SCREEN_ELEMENT.id)),
         InputDefinition(id = "operator", nameStringRes = R.string.param_vflow_logic_if_start_operator_name, name = "条件", staticType = ParameterType.ENUM, defaultValue = OP_EXISTS, options = ALL_OPERATORS, acceptsMagicVariable = false, optionsStringRes = CONDITION_OPERATOR_OPTION_RES_IDS, legacyValueMap = CONDITION_OPERATOR_LEGACY_MAP),
-        InputDefinition(id = "value1", nameStringRes = R.string.param_vflow_logic_if_start_value1_name, name = "比较值 1", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.STRING.id, VTypeRegistry.NUMBER.id, VTypeRegistry.BOOLEAN.id)),
-        InputDefinition(id = "value2", nameStringRes = R.string.param_vflow_logic_if_start_value2_name, name = "比较值 2", staticType = ParameterType.NUMBER, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id))
+        InputDefinition(id = "value1", nameStringRes = R.string.param_vflow_logic_if_start_value1_name, name = "Compare Value 1", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.STRING.id, VTypeRegistry.NUMBER.id, VTypeRegistry.BOOLEAN.id)),
+        InputDefinition(id = "value2", nameStringRes = R.string.param_vflow_logic_if_start_value2_name, name = "Compare Value 2", staticType = ParameterType.NUMBER, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id))
     )
 
     /**
@@ -208,7 +208,7 @@ class IfModule : BaseBlockModule() {
     }
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", nameStringRes = R.string.output_vflow_logic_if_start_result_name, name = "条件结果", typeName = VTypeRegistry.BOOLEAN.id)
+        OutputDefinition("result", nameStringRes = R.string.output_vflow_logic_if_start_result_name, name = "Condition Result", typeName = VTypeRegistry.BOOLEAN.id)
     )
 
     /**
@@ -263,7 +263,7 @@ class IfModule : BaseBlockModule() {
         val value2 = context.getVariable("value2")
 
         val result = ConditionEvaluator.evaluateCondition(input1, operator, value1, value2)
-        onProgress(ProgressUpdate("条件判断: $result (操作: $operator)"))
+        onProgress(ProgressUpdate("Condition: $result (action: $operator)"))
 
         // 无论条件结果如何，都需要更新 stepOutputs，以便 ElseModule 能正确读取
         context.stepOutputs[context.allSteps[context.currentStepIndex].id] = mapOf("result" to VBoolean(result))
@@ -370,8 +370,8 @@ class ElseModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_if_middle_name,
         descriptionStringRes = R.string.module_vflow_logic_if_middle_desc,
-        name = "否则",
-        description = "如果条件不满足，则执行这里的操作",
+        name = "Else",
+        description = "Execute operations here when condition is not met",
         iconRes = R.drawable.rounded_alt_route_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -392,13 +392,13 @@ class ElseModule : BaseModule() {
         }
 
         if (ifOutput == true) {
-            onProgress(ProgressUpdate("如果条件为真，跳过否则块。"))
+            onProgress(ProgressUpdate("If the condition is true, skip the else block."))
             val jumpTo = BlockNavigator.findNextBlockPosition(context.allSteps, context.currentStepIndex, setOf(IF_END_ID))
             if (jumpTo != -1) {
                 return ExecutionResult.Signal(ExecutionSignal.Jump(jumpTo))
             }
         }
-        onProgress(ProgressUpdate("进入否则块"))
+        onProgress(ProgressUpdate("Entering the else block"))
         return ExecutionResult.Success()
     }
 
@@ -445,7 +445,7 @@ class EndIfModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_if_end_name,
         descriptionStringRes = R.string.module_vflow_logic_if_end_desc,
-        name = "结束如果",
+        name = "End If",
         description = "",
         iconRes = R.drawable.rounded_alt_route_24,
         category = "逻辑控制",

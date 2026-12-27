@@ -202,7 +202,7 @@
 
         <activity
             android:name=".ui.common.DynamicUiActivity"
-            android:label="用户界面"
+            android:label="User interface"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.vFlow" />
@@ -254,7 +254,7 @@
 
         <service
             android:name=".services.VFlowIME"
-            android:label="vFlow 输入法"
+            android:label="vFlow keyboard"
             android:permission="android.permission.BIND_INPUT_METHOD"
             android:exported="true">
             <intent-filter>
@@ -353,7 +353,7 @@
         <receiver
             android:name=".ui.widget.WorkflowWidgetProvider"
             android:exported="true"
-            android:label="vFlow 小组件 (4x2)">
+            android:label="vFlow widget (4x2)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -366,7 +366,7 @@
         <receiver
             android:name=".ui.widget.WorkflowWidgetProvider2x2"
             android:exported="true"
-            android:label="vFlow 小组件 (2x2)">
+            android:label="vFlow widget (2x2)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -378,7 +378,7 @@
         <activity
             android:name=".ui.settings.KeyTesterActivity"
             android:exported="false"
-            android:label="按键测试器"
+            android:label="Key tester"
             android:theme="@style/Theme.vFlow" />
 
         <activity
@@ -390,19 +390,19 @@
         <activity
             android:name=".ui.settings.ModuleConfigActivity"
             android:exported="false"
-            android:label="模块配置"
+            android:label="Module configuration"
             android:theme="@style/Theme.vFlow" />
 
         <activity
             android:name=".ui.settings.CoreManagementActivity"
             android:exported="false"
-            android:label="Server 管理"
+            android:label="Server management"
             android:theme="@style/Theme.vFlow" />
 
         <activity
             android:name=".ui.settings.ApiSettingsActivity"
             android:exported="false"
-            android:label="远程API"
+            android:label="Remote API"
             android:theme="@style/Theme.vFlow" />
 
         <activity
@@ -414,7 +414,7 @@
         <activity
             android:name=".ui.changelog.ChangelogActivity"
             android:exported="false"
-            android:label="版本历史"
+            android:label="Version history"
             android:theme="@style/Theme.vFlow" />
 
         <!-- 20个TileService声明 -->

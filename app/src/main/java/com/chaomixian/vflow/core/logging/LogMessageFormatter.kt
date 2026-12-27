@@ -56,7 +56,7 @@ internal object LogMessageFormatter {
         }
 
         return when (normalizedMessage) {
-            "执行完毕",
+            "Finished",
             "执行完成" -> ResolvedMessage(LogMessageKey.EXECUTION_COMPLETED)
             "执行已停止" -> ResolvedMessage(LogMessageKey.EXECUTION_CANCELLED)
             "工作流正在执行，本次触发已忽略" -> ResolvedMessage(LogMessageKey.REENTRY_BLOCKED_NEW_EXECUTION)

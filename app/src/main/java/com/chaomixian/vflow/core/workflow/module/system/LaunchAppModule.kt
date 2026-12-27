@@ -26,8 +26,8 @@ class LaunchAppModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_launch_app_name,
         descriptionStringRes = R.string.module_vflow_system_launch_app_desc,
-        name = "启动应用/活动",  // Fallback
-        description = "启动一个指定的应用程序或其内部的某个页面(Activity)",  // Fallback
+        name = "Launch App/Activity",  // Fallback
+        description = "Launch a specified application or one of its internal pages (Activity).",  // Fallback
         iconRes = R.drawable.rounded_activity_zone_24,
         category = "应用与系统",
         categoryId = "device"
@@ -50,7 +50,7 @@ class LaunchAppModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "packageName",
-            name = "应用包名",  // Fallback
+            name = "Package Name",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -59,7 +59,7 @@ class LaunchAppModule : BaseModule() {
         ),
         InputDefinition(
             id = "activityName",
-            name = "Activity 名称",  // Fallback
+            name = "Activity Name",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "LAUNCH", // "LAUNCH" 是一个特殊值，代表仅启动应用
             acceptsMagicVariable = true,
@@ -68,7 +68,7 @@ class LaunchAppModule : BaseModule() {
         ),
         InputDefinition(
             id = "userId",
-            name = "用户 ID",
+            name = "User ID",
             staticType = ParameterType.NUMBER,
             defaultValue = null,
             acceptsMagicVariable = true,
@@ -77,7 +77,7 @@ class LaunchAppModule : BaseModule() {
         ),
         InputDefinition(
             id = "useAdb",
-            name = "使用 Shell 命令",  // Fallback
+            name = "Use Shell Command",  // Fallback
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
             isFolded = true,
@@ -97,7 +97,7 @@ class LaunchAppModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_launch_app_success_name
         )
@@ -211,7 +211,7 @@ class LaunchAppModule : BaseModule() {
         } catch (e: Exception) {
             ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_launch_app_exception),
-                e.localizedMessage ?: "发生了未知错误"
+                e.localizedMessage ?: "Unknown error occurred"
             )
         }
     }
@@ -259,7 +259,7 @@ class LaunchAppModule : BaseModule() {
                 CrossUserLaunchRoute.UNAVAILABLE ->
                     ExecutionResult.Failure(
                         appContext.getString(R.string.error_vflow_system_launch_app_launch_failed),
-                        "该用户不是系统可见 profile，需启用 Shizuku 或 Root 才能启动"
+                        "This user is not a visible profile, enable Shizuku or root to launch"
                     )
             }
         }
@@ -290,7 +290,7 @@ class LaunchAppModule : BaseModule() {
         } catch (e: Exception) {
             ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_launch_app_exception),
-                e.localizedMessage ?: "发生了未知错误"
+                e.localizedMessage ?: "Unknown error occurred"
             )
         }
     }
@@ -304,13 +304,13 @@ class LaunchAppModule : BaseModule() {
         val userHandle = AppUserSupport.findUserHandle(appContext, userId)
             ?: return@withContext ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_launch_app_launch_failed),
-                "找不到用户 ${userId}，请重新选择应用"
+                "User not found: ${userId}, choose the app again"
             )
 
         val launcherApps = appContext.getSystemService(LauncherApps::class.java)
             ?: return@withContext ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_launch_app_launch_failed),
-                "系统未提供跨用户启动能力"
+                "The system cannot launch apps across users"
             )
 
         val launcherActivities = try {
@@ -318,7 +318,7 @@ class LaunchAppModule : BaseModule() {
         } catch (e: Exception) {
             return@withContext ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_launch_app_launch_failed),
-                e.localizedMessage ?: "无法读取目标用户下的应用入口"
+                e.localizedMessage ?: "Could not read the app entry for the target user"
             )
         }
 
@@ -331,7 +331,7 @@ class LaunchAppModule : BaseModule() {
         if (targetActivity == null) {
             return@withContext ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_launch_app_launch_failed),
-                "目标用户下未找到可启动入口；如需启动非桌面 Activity，请启用 Shell 命令"
+                "No launchable entry for the target user; to open a non-launcher Activity, enable Shell commands"
             )
         }
 
@@ -342,7 +342,7 @@ class LaunchAppModule : BaseModule() {
         } catch (e: Exception) {
             ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_launch_app_exception),
-                e.localizedMessage ?: "发生了未知错误"
+                e.localizedMessage ?: "Unknown error occurred"
             )
         }
     }

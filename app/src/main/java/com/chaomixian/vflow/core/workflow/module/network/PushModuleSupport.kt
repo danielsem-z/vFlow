@@ -82,7 +82,7 @@ internal fun moduleProxyInputDefinitions(): List<InputDefinition> {
     return listOf(
         InputDefinition(
             id = MODULE_PROXY_MODE_INPUT_ID,
-            name = "代理模式",
+            name = "Proxy mode",
             nameStringRes = R.string.param_vflow_network_module_proxy_mode_name,
             staticType = ParameterType.ENUM,
             defaultValue = MODULE_PROXY_MODE_FOLLOW_GLOBAL,
@@ -101,14 +101,14 @@ internal fun moduleProxyInputDefinitions(): List<InputDefinition> {
         ),
         InputDefinition(
             id = MODULE_PROXY_INPUT_ID,
-            name = "代理地址",
+            name = "Proxy address",
             nameStringRes = R.string.param_vflow_network_module_proxy_address_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
             supportsRichText = true,
             isFolded = true,
             visibility = InputVisibility.whenEquals(MODULE_PROXY_MODE_INPUT_ID, MODULE_PROXY_MODE_MANUAL),
-            hint = "例如 http://host:port 或 socks5://host:port",
+            hint = "For example: http://host:port or socks5://host:port",
             hintStringRes = R.string.hint_vflow_network_module_proxy_address
         )
     )
@@ -316,7 +316,7 @@ internal fun parseHeadersJson(headersJson: String): ParsedWebhookHeaders {
         val jsonObject = JsonParser.parseString(headersJson).asJsonObject
         ParsedWebhookHeaders(jsonObject.entrySet().associate { (key, value) -> key to value.asString })
     } catch (e: Exception) {
-        ParsedWebhookHeaders(emptyMap(), e.message ?: "请求头 JSON 格式错误")
+        ParsedWebhookHeaders(emptyMap(), e.message ?: "Invalid request header JSON")
     }
 }
 

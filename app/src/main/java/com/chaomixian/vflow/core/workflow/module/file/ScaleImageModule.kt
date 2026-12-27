@@ -32,8 +32,8 @@ class ScaleImageModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_file_scale_image_name,
         descriptionStringRes = R.string.module_vflow_file_scale_image_desc,
-        name = "缩放图片",
-        description = "按百分比缩放图片。",
+        name = "Scale Image",
+        description = "Scale an image by percentage.",
         iconRes = R.drawable.rounded_photo_24,
         category = "文件",
         categoryId = "file"
@@ -53,7 +53,7 @@ class ScaleImageModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "image",
-            name = "源图像",
+            name = "Source Image",
             staticType = ParameterType.ANY,
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(VTypeRegistry.IMAGE.id),
@@ -61,7 +61,7 @@ class ScaleImageModule : BaseModule() {
         ),
         InputDefinition(
             id = "scale_percent",
-            name = "缩放比例",
+            name = "Scale",
             staticType = ParameterType.NUMBER,
             defaultValue = 100.0,
             acceptsMagicVariable = true,
@@ -73,7 +73,7 @@ class ScaleImageModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "image",
-            name = "缩放后的图像",
+            name = "Scaled Image",
             typeName = VTypeRegistry.IMAGE.id,
             nameStringRes = R.string.output_vflow_file_scale_image_image_name
         )

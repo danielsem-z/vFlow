@@ -28,8 +28,8 @@ class ForEachModule : BaseBlockModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_foreach_start_name,
         descriptionStringRes = R.string.module_vflow_logic_foreach_start_desc,
-        name = "重复每一项",
-        description = "遍历列表中的每一个项目，并分别执行操作。",
+        name = "For Each",
+        description = "Iterate through each item in a list and execute operations",
         iconRes = R.drawable.rounded_repeat_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -41,7 +41,7 @@ class ForEachModule : BaseBlockModule() {
         InputDefinition(
             id = "input_list",
             nameStringRes = R.string.param_vflow_logic_foreach_start_input_list_name,
-            name = "输入列表",
+            name = "Input List",
             staticType = ParameterType.ANY,
             acceptsMagicVariable = true,
             acceptsNamedVariable = true
@@ -49,8 +49,8 @@ class ForEachModule : BaseBlockModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("item", nameStringRes = R.string.output_vflow_logic_foreach_start_item_name, name = "重复项目", typeName = VTypeRegistry.ANY.id), // 默认类型，实际类型由 getDynamicOutputs 确定
-        OutputDefinition("index", nameStringRes = R.string.output_vflow_logic_foreach_start_index_name, name = "重复索引", typeName = VTypeRegistry.NUMBER.id)
+        OutputDefinition("item", nameStringRes = R.string.output_vflow_logic_foreach_start_item_name, name = "Item", typeName = VTypeRegistry.ANY.id), // 默认类型，实际类型由 getDynamicOutputs 确定
+        OutputDefinition("index", nameStringRes = R.string.output_vflow_logic_foreach_start_index_name, name = "Repeat index", typeName = VTypeRegistry.NUMBER.id)
     )
 
     /**
@@ -61,8 +61,8 @@ class ForEachModule : BaseBlockModule() {
         val listElementType = inferListElementType(step, allSteps)
 
         return listOf(
-            OutputDefinition("item", nameStringRes = R.string.output_vflow_logic_foreach_start_item_name, name = "重复项目", typeName = listElementType ?: VTypeRegistry.ANY.id),
-            OutputDefinition("index", nameStringRes = R.string.output_vflow_logic_foreach_start_index_name, name = "重复索引", typeName = VTypeRegistry.NUMBER.id)
+            OutputDefinition("item", nameStringRes = R.string.output_vflow_logic_foreach_start_item_name, name = "Item", typeName = listElementType ?: VTypeRegistry.ANY.id),
+            OutputDefinition("index", nameStringRes = R.string.output_vflow_logic_foreach_start_index_name, name = "Repeat index", typeName = VTypeRegistry.NUMBER.id)
         )
     }
 
@@ -132,19 +132,19 @@ class ForEachModule : BaseBlockModule() {
         }
 
         if (items.isEmpty()) {
-            onProgress(ProgressUpdate("输入为空，跳过循环。"))
+            onProgress(ProgressUpdate("Empty input, skipping the loop."))
             // 使用 BlockNavigator
             val endPc = BlockNavigator.findNextBlockPosition(context.allSteps, context.currentStepIndex, setOf(FOREACH_END_ID))
             return if (endPc != -1) {
                 ExecutionResult.Signal(ExecutionSignal.Jump(endPc + 1)) // 跳转到结束块之后
             } else {
-                ExecutionResult.Failure("执行错误", "找不到配对的结束循环块。")
+                ExecutionResult.Failure("Execution Error", "Matching end-of-loop block not found.")
             }
         }
 
         // 只有列表类型才保持元素类型，其他都是字符串
         val itemType = if (inputVar is VList) VTypeRegistry.ANY.id else VTypeRegistry.STRING.id
-        onProgress(ProgressUpdate("开始遍历，共 ${items.size} 项。"))
+        onProgress(ProgressUpdate("Starting iteration, total ${items.size} items."))
 
         // 存储当前输入类型，用于推断 item 类型
         context.magicVariables["__foreach_input_type"] = VString(itemType)
@@ -162,7 +162,7 @@ class EndForEachModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_foreach_end_name,
         descriptionStringRes = R.string.module_vflow_logic_foreach_end_desc,
-        name = "结束重复",
+        name = "End For Each",
         description = "",
         iconRes = R.drawable.rounded_repeat_24,
         category = "逻辑控制",
@@ -178,7 +178,7 @@ class EndForEachModule : BaseModule() {
     ): ExecutionResult {
         val loopState = context.loopStack.peek()
         if (loopState !is LoopState.ForEachLoopState) {
-            return ExecutionResult.Failure("执行错误", "结束重复模块不在一个'重复每一项'循环内。")
+            return ExecutionResult.Failure("Execution Error", "End repeat module is not inside a 'Repeat for each' loop.")
         }
 
         loopState.currentIndex++ // 移动到下一项
@@ -190,13 +190,13 @@ class EndForEachModule : BaseModule() {
             if (forEachStartPos != -1) {
                 ExecutionResult.Signal(ExecutionSignal.Jump(forEachStartPos + 1))
             } else {
-                ExecutionResult.Failure("执行错误", "找不到配对的'重复每一项'起始块。")
+                ExecutionResult.Failure("Execution Error", "Matching 'Repeat for each' start block not found.")
             }
         } else {
             // 循环结束，弹出状态并继续
             context.loopStack.pop()
             context.magicVariables.remove("__foreach_input_type")
-            onProgress(ProgressUpdate("遍历完成。"))
+            onProgress(ProgressUpdate("Iteration finished."))
             ExecutionResult.Success()
         }
     }

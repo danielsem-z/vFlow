@@ -47,8 +47,8 @@ class CaptureScreenModule : BaseModule() {
 
     override val id = "vflow.system.capture_screen"
     override val metadata = ActionMetadata(
-        name = "截屏",
-        description = "捕获当前屏幕内容。",
+        name = "Capture Screen",
+        description = "Capture current screen content.",
         iconRes = R.drawable.rounded_fullscreen_portrait_24,
         category = "界面交互",
         categoryId = "interaction",
@@ -75,7 +75,7 @@ class CaptureScreenModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "mode",
-            name = "模式",
+            name = "Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_AUTO,
             options = modeOptions,
@@ -93,7 +93,7 @@ class CaptureScreenModule : BaseModule() {
         ),
         InputDefinition(
             id = "region",
-            name = "区域 (可选)",
+            name = "Region (Optional)",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -107,7 +107,7 @@ class CaptureScreenModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("image", "截图", VTypeRegistry.IMAGE.id, nameStringRes = R.string.output_vflow_system_capture_screen_image_name)
+        OutputDefinition("image", "Screenshot", VTypeRegistry.IMAGE.id, nameStringRes = R.string.output_vflow_system_capture_screen_image_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -330,7 +330,7 @@ class CaptureScreenModule : BaseModule() {
 
                 // 检查文件是否存在且大小正常 (忽略 ShellManager 的文本返回值，只看文件结果)
                 if (cacheFile.exists() && cacheFile.length() > 0) {
-                    DebugLogger.i(TAG, "Shell 截图成功: ${cacheFile.length()} 字节")
+                    DebugLogger.i(TAG, "Shell 截图成功: ${cacheFile.length()} bytes")
                     Uri.fromFile(cacheFile)
                 } else {
                     DebugLogger.w(TAG, "Shell 截图未生成文件: exists=${cacheFile.exists()}, length=${cacheFile.length()}, result=$result")

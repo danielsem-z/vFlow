@@ -20,9 +20,9 @@ class AlipayShortcutsModule : BaseAppShortcutModule() {
 
     override val id = "vflow.shizuku.alipay_shortcuts"
     override val metadata = ActionMetadata(
-        name = "支付宝",
+        name = "Alipay",
         nameStringRes = R.string.module_vflow_shizuku_alipay_shortcuts_name,
-        description = "快速打开支付宝的扫一扫、付款码、收款码等。",
+        description = "Quick access to Alipay's scan, payment code, collection code, etc.",
         descriptionStringRes = R.string.module_vflow_shizuku_alipay_shortcuts_desc,
         iconRes = R.drawable.ic_alipay,
         category = "应用集成",

@@ -17,9 +17,9 @@ import com.chaomixian.vflow.ui.workflow_editor.PillUtil
 class FindNotificationModule : BaseModule() {
     override val id = "vflow.notification.find"
     override val metadata = ActionMetadata(
-        name = "查找通知",  // Fallback
+        name = "Find Notification",  // Fallback
         nameStringRes = R.string.module_vflow_notification_find_name,
-        description = "查找当前状态栏中所有可见的通知。",  // Fallback
+        description = "Find all visible notifications in current status bar.",  // Fallback
         descriptionStringRes = R.string.module_vflow_notification_find_desc,
         iconRes = R.drawable.rounded_search_24,
         category = "应用与系统",
@@ -39,13 +39,13 @@ class FindNotificationModule : BaseModule() {
     override val requiredPermissions = listOf(PermissionManager.NOTIFICATION_LISTENER_SERVICE)
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition("app_filter", "应用包名", ParameterType.STRING, nameStringRes = R.string.param_vflow_notification_find_app_filter_name),
-        InputDefinition("title_filter", "标题包含", ParameterType.STRING, nameStringRes = R.string.param_vflow_notification_find_title_filter_name),
+        InputDefinition("app_filter", "Package Name", ParameterType.STRING, nameStringRes = R.string.param_vflow_notification_find_app_filter_name),
+        InputDefinition("title_filter", "Title Contains", ParameterType.STRING, nameStringRes = R.string.param_vflow_notification_find_title_filter_name),
         InputDefinition("content_filter", "内容包含", ParameterType.STRING, nameStringRes = R.string.param_vflow_notification_find_content_filter_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("notifications", "找到的通知", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.NOTIFICATION.id, nameStringRes = R.string.output_vflow_notification_find_notifications_name)
+        OutputDefinition("notifications", "Found Notifications", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.NOTIFICATION.id, nameStringRes = R.string.output_vflow_notification_find_notifications_name)
     )
 
     /**

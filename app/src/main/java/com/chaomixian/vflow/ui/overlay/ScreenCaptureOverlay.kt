@@ -213,7 +213,7 @@ class ScreenCaptureOverlay(
             DebugLogger.i("ScreenCaptureOverlay", "截图命令执行结果: $result")
 
             if (cacheFile.exists() && cacheFile.length() > 0) {
-                DebugLogger.i("ScreenCaptureOverlay", "截图文件大小: ${cacheFile.length()} 字节")
+                DebugLogger.i("ScreenCaptureOverlay", "截图文件大小: ${cacheFile.length()} bytes")
                 screenshotBitmap = BitmapFactory.decodeFile(path)
                 cacheFile.delete() // 删除临时文件
                 if (screenshotBitmap != null) {

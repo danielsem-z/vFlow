@@ -40,8 +40,8 @@ class BarkPushModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_network_bark_push_name,
         descriptionStringRes = R.string.module_vflow_network_bark_push_desc,
-        name = "Bark 推送",
-        description = "向 Bark App 发送通知消息",
+        name = "Bark Push",
+        description = "Send notification messages to Bark App",
         iconRes = R.drawable.rounded_notifications_unread_24,
         category = "网络",
         categoryId = "network"
@@ -50,7 +50,7 @@ class BarkPushModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "server_url",
-            name = "服务器地址",
+            name = "Server URL",
             nameStringRes = R.string.param_vflow_network_bark_push_server_url_name,
             staticType = ParameterType.STRING,
             defaultValue = "https://api.day.app",
@@ -58,14 +58,14 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "device_key",
-            name = "设备 Key",
+            name = "Device Key",
             nameStringRes = R.string.param_vflow_network_bark_push_device_key_name,
             staticType = ParameterType.STRING,
             supportsRichText = true
         ),
         InputDefinition(
             id = "title",
-            name = "标题",
+            name = "Title",
             nameStringRes = R.string.param_vflow_network_bark_push_title_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -73,14 +73,14 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "body",
-            name = "内容",
+            name = "Content",
             nameStringRes = R.string.param_vflow_network_bark_push_body_name,
             staticType = ParameterType.STRING,
             supportsRichText = true
         ),
         InputDefinition(
             id = "subtitle",
-            name = "副标题",
+            name = "Subtitle",
             nameStringRes = R.string.param_vflow_network_bark_push_subtitle_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -89,7 +89,7 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "level",
-            name = "通知级别",
+            name = "Level",
             nameStringRes = R.string.param_vflow_network_bark_push_level_name,
             staticType = ParameterType.ENUM,
             defaultValue = LEVEL_ACTIVE,
@@ -117,7 +117,7 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "volume",
-            name = "音量",
+            name = "Volume",
             nameStringRes = R.string.param_vflow_network_bark_push_volume_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 5,
@@ -128,7 +128,7 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "badge",
-            name = "角标",
+            name = "Badge",
             nameStringRes = R.string.param_vflow_network_bark_push_badge_name,
             staticType = ParameterType.NUMBER,
             defaultValue = null,
@@ -137,7 +137,7 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "icon",
-            name = "图标地址",
+            name = "Icon URL",
             nameStringRes = R.string.param_vflow_network_bark_push_icon_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -146,7 +146,7 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "image",
-            name = "图片地址",
+            name = "Image URL",
             nameStringRes = R.string.param_vflow_network_bark_push_image_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -155,7 +155,7 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "auto_copy",
-            name = "自动复制",
+            name = "Auto Copy",
             nameStringRes = R.string.param_vflow_network_bark_push_auto_copy_name,
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
@@ -165,7 +165,7 @@ class BarkPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "copy",
-            name = "复制内容",
+            name = "Copy Content",
             nameStringRes = R.string.param_vflow_network_bark_push_copy_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -186,7 +186,7 @@ class BarkPushModule : BaseModule() {
     ) + moduleProxyInputDefinitions() + listOf(
         InputDefinition(
             id = "timeout",
-            name = "超时(秒)",
+            name = "Timeout (sec)",
             nameStringRes = R.string.param_vflow_network_bark_push_timeout_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 15,
@@ -195,31 +195,31 @@ class BarkPushModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_network_bark_push_success_name),
-        OutputDefinition("response_code", "响应码", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_bark_push_response_code_name),
-        OutputDefinition("response_message", "响应消息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_bark_push_response_message_name),
-        OutputDefinition("response_json", "响应 JSON", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_bark_push_response_json_name),
-        OutputDefinition("error", "错误信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_bark_push_error_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_network_bark_push_success_name),
+        OutputDefinition("response_code", "Response Code", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_bark_push_response_code_name),
+        OutputDefinition("response_message", "Response Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_bark_push_response_message_name),
+        OutputDefinition("response_json", "Response JSON", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_bark_push_response_json_name),
+        OutputDefinition("error", "Error Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_bark_push_error_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
         val inputs = getInputs()
         val titlePill = PillUtil.createPillFromParam(step.parameters["title"], inputs.find { it.id == "title" })
-        return PillUtil.buildSpannable(context, "Bark 推送", titlePill)
+        return PillUtil.buildSpannable(context, "Bark Push", titlePill)
     }
 
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
         val deviceKey = step.parameters["device_key"]?.toString()?.trim().orEmpty()
         if (deviceKey.isEmpty()) {
-            return ValidationResult(false, "设备 Key 不能为空")
+            return ValidationResult(false, "Device key cannot be empty")
         }
         val body = step.parameters["body"]?.toString()?.trim().orEmpty()
         if (body.isEmpty()) {
-            return ValidationResult(false, "推送内容不能为空")
+            return ValidationResult(false, "Message cannot be empty")
         }
         val serverUrl = step.parameters["server_url"]?.toString()?.trim().orEmpty()
         if (serverUrl.isEmpty()) {
-            return ValidationResult(false, "服务器地址不能为空")
+            return ValidationResult(false, "Server address cannot be empty")
         }
         return ValidationResult(true)
     }

@@ -29,9 +29,9 @@ class WeChatShortcutsModule : BaseAppShortcutModule() {
 
     override val id = "vflow.shizuku.wechat_shortcuts"
     override val metadata = ActionMetadata(
-        name = "微信",
+        name = "WeChat",
         nameStringRes = R.string.module_vflow_shizuku_wechat_shortcuts_name,
-        description = "快速打开微信的扫一扫、付款码等。",
+        description = "Quick access to WeChat's collection code, payment code.",
         descriptionStringRes = R.string.module_vflow_shizuku_wechat_shortcuts_desc,
         iconRes = R.drawable.ic_wechat,
         category = "应用集成",

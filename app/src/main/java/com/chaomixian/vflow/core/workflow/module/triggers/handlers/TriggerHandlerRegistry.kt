@@ -56,7 +56,7 @@ object TriggerHandlerRegistry {
     private fun register(triggerModuleId: String, factory: () -> ITriggerHandler) {
         if (handlerFactories.containsKey(triggerModuleId)) {
             // 在开发阶段打印警告，以防重复注册
-            println("警告: 模块ID为 '$triggerModuleId' 的触发器处理器被重复注册。")
+            println("Warning: module with ID '$triggerModuleId' trigger handler registered twice.")
         }
         handlerFactories[triggerModuleId] = factory
     }

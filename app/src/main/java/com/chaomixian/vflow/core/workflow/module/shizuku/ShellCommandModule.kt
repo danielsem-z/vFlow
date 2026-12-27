@@ -29,9 +29,9 @@ class ShellCommandModule : BaseModule() {
 
     override val id = "vflow.shizuku.shell_command"
     override val metadata = ActionMetadata(
-        name = "执行Shell命令",  // Fallback
+        name = "Execute Shell Command",  // Fallback
         nameStringRes = R.string.module_vflow_shizuku_shell_command_name,
-        description = "通过 Shell 执行命令 (支持 Root/Shizuku)。",  // Fallback
+        description = "Execute commands via Shell (supports Root/Shizuku).",  // Fallback
         descriptionStringRes = R.string.module_vflow_shizuku_shell_command_desc,
         iconRes = R.drawable.rounded_terminal_24,
         category = "Shizuku",
@@ -66,7 +66,7 @@ class ShellCommandModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "mode",
-            name = "执行方式",
+            name = "Execution Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_AUTO,
             options = modeOptions,
@@ -88,7 +88,7 @@ class ShellCommandModule : BaseModule() {
         ),
         InputDefinition(
             id = "command",
-            name = "命令",
+            name = "Command",
             staticType = ParameterType.STRING,
             defaultValue = "echo 'Hello'",
             acceptsMagicVariable = true,
@@ -99,9 +99,9 @@ class ShellCommandModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", "命令输出", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_shizuku_shell_command_result_name),
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_shizuku_shell_command_success_name),
-        OutputDefinition("exit_code", "返回值", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_shizuku_shell_command_exit_code_name)
+        OutputDefinition("result", "Command Output", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_shizuku_shell_command_result_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_shizuku_shell_command_success_name),
+        OutputDefinition("exit_code", "Return Value", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_shizuku_shell_command_exit_code_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -134,7 +134,7 @@ class ShellCommandModule : BaseModule() {
         val command = VariableResolver.resolve(rawCommand, context)
 
         if (command.isBlank()) {
-            return ExecutionResult.Failure("参数错误", "要执行的命令不能为空。")
+            return ExecutionResult.Failure("Parameter error", "Command to execute cannot be empty.")
         }
 
         val mode = when (modeStr) {
@@ -145,7 +145,7 @@ class ShellCommandModule : BaseModule() {
             else -> ShellManager.ShellMode.AUTO
         }
 
-        onProgress(ProgressUpdate("正在通过 $modeStr 执行: $command"))
+        onProgress(ProgressUpdate("Using $modeStr running: $command"))
 
         val result = ShellManager.execShellCommandWithResult(context.applicationContext, command, mode)
 

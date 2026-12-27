@@ -278,7 +278,7 @@ class WorkflowHandler(
             return errorResponse(1001, "Workflow not found")
         }
 
-        val newName = request?.newName ?: "${original.name} (副本)"
+        val newName = request?.newName ?: "${original.name} (copy)"
         val newWorkflow = original.copy(
             id = UUID.randomUUID().toString(),
             name = newName,
@@ -440,7 +440,7 @@ class WorkflowHandler(
             // 这里简化处理，实际应该从模块定义获取输出
             magicVariables.add(mapOf(
                 "key" to "{{$stepId.result}}",
-                "label" to "$stepName - 结果",
+                "label" to "$stepName - result",
                 "type" to "any",
                 "stepId" to stepId,
                 "stepName" to stepName,

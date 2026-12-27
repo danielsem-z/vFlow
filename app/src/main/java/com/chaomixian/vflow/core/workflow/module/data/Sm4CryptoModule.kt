@@ -18,8 +18,8 @@ class Sm4CryptoModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_sm4_name,
         descriptionStringRes = R.string.module_vflow_data_sm4_desc,
-        name = "SM4 加解密",
-        description = "使用 SM4 对文本进行加密或解密",
+        name = "SM4 Encrypt/Decrypt",
+        description = "Encrypt or decrypt text using SM4",
         iconRes = R.drawable.rounded_chef_hat_24,
         category = "数据处理",
         categoryId = "data"

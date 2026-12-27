@@ -17,8 +17,8 @@ class DesCryptoModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_des_name,
         descriptionStringRes = R.string.module_vflow_data_des_desc,
-        name = "DES 加解密",
-        description = "使用 DES 对文本进行加密或解密",
+        name = "DES Encrypt/Decrypt",
+        description = "Encrypt or decrypt text using DES",
         iconRes = R.drawable.rounded_chef_hat_24,
         category = "数据处理",
         categoryId = "data"

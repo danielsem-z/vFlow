@@ -158,7 +158,7 @@ object WorkflowExecutor {
     private fun cancelExecutions(workflowId: String, executions: List<ExecutionInstance>) {
         executions.forEach {
             it.cancel()
-            GlobalDebugLogger.d("WorkflowExecutor", "工作流 '$workflowId' 已被用户手动停止。")
+            GlobalDebugLogger.d("WorkflowExecutor", "Workflow '$workflowId' was stopped by the user.")
         }
     }
 
@@ -203,17 +203,17 @@ object WorkflowExecutor {
             } else {
                 when (workflow.reentryBehavior) {
                     WorkflowReentryBehavior.BLOCK_NEW -> {
-                        GlobalDebugLogger.w("WorkflowExecutor", "工作流 '${workflow.name}' 已在运行，忽略新的执行请求。")
+                        GlobalDebugLogger.w("WorkflowExecutor", "Workflow '${workflow.name}' is already running, ignoring the new request.")
                         addReentryLog(workflow, LogMessageKey.REENTRY_BLOCKED_NEW_EXECUTION)
                         return null
                     }
                     WorkflowReentryBehavior.STOP_CURRENT_AND_RUN_NEW -> {
-                        GlobalDebugLogger.i("WorkflowExecutor", "工作流 '${workflow.name}' 再次触发，停止当前执行并启动新执行。")
+                        GlobalDebugLogger.i("WorkflowExecutor", "Workflow '${workflow.name}' triggered again, stopping the current run and starting a new one.")
                         addReentryLog(workflow, LogMessageKey.REENTRY_STOPPED_RUNNING_EXECUTION)
                         running.toList()
                     }
                     WorkflowReentryBehavior.ALLOW_PARALLEL -> {
-                        GlobalDebugLogger.i("WorkflowExecutor", "工作流 '${workflow.name}' 再次触发，允许并行执行。")
+                        GlobalDebugLogger.i("WorkflowExecutor", "Workflow '${workflow.name}' triggered again, running in parallel.")
                         emptyList()
                     }
                 }
@@ -222,9 +222,9 @@ object WorkflowExecutor {
             liveLog = getOrCreateExecutionLog(workflow.id, context.applicationContext)
             liveLog?.let {
                 if (it.file.length() > 0L) it.appendLine("") // 并行执行时与已有内容分隔
-                it.appendLine("--- 开始执行: ${workflow.name} ---")
+                it.appendLine("--- Start: ${workflow.name} ---")
                 it.appendLine("ID: ${workflow.id}")
-                if (triggerData != null) it.appendLine("触发数据: $triggerData")
+                if (triggerData != null) it.appendLine("Trigger data: $triggerData")
             }
             job = Job(scope.coroutineContext[Job])
             instance = ExecutionInstance(executionInstanceId, job, terminal)
@@ -245,14 +245,14 @@ object WorkflowExecutor {
                 if (liveLog == null) {
                     GlobalDebugLogger.w(
                         "WorkflowExecutor",
-                        "无法保存详细日志。请释放存储空间，或在系统设置中允许 vFlow 访问所有文件。"
+                        "Unable to save detailed logs. Free up storage or allow all files access for vFlow in system settings."
                     )
                     launch(Dispatchers.Main) {
                         runCatching {
                             val appContext = context.applicationContext
                             val localized = LocaleManager.applyLanguage(appContext, LocaleManager.getLanguage(appContext))
                             localized.longToast(R.string.execution_log_storage_unavailable)
-                        }.onFailure { GlobalDebugLogger.w("WorkflowExecutor", "显示日志存储提示失败", it) }
+                        }.onFailure { GlobalDebugLogger.w("WorkflowExecutor", "Failed to show the log storage notice", it) }
                     }
                 }
 
@@ -264,8 +264,8 @@ object WorkflowExecutor {
                         stepIndex = -1
                     )
                 )
-                DebugLogger.d("WorkflowExecutor", "开始执行主工作流: ${workflow.name} (ID: ${workflow.id})")
-                updateNotification(workflow, ExecutionNotificationState.Running(0, "正在开始..."))
+                DebugLogger.d("WorkflowExecutor", "Starting main workflow: ${workflow.name} (ID: ${workflow.id})")
+                updateNotification(workflow, ExecutionNotificationState.Running(0, "Starting..."))
                 WorkflowExecutionWakeLockManager.acquireIfEnabled(context.applicationContext, executionInstanceId)
 
                 // 创建本次执行的独立工作目录
@@ -298,18 +298,18 @@ object WorkflowExecutor {
                             executeWorkflowInternal(workflow, initialContext, executionInstanceId)
                         }
                     } catch (e: TimeoutCancellationException) {
-                        DebugLogger.e("WorkflowExecutor", "工作流执行超时（最大 ${maxExecutionTime} 秒）")
-                        updateNotification(workflow, ExecutionNotificationState.Cancelled("执行超时（${maxExecutionTime}秒）"))
+                        DebugLogger.e("WorkflowExecutor", "Workflow timed out (max ${maxExecutionTime} s)")
+                        updateNotification(workflow, ExecutionNotificationState.Cancelled("Timed out (${maxExecutionTime}s)"))
                         try {
                             withContext(Dispatchers.Main) {
                                 android.widget.Toast.makeText(
                                     initialContext.applicationContext,
-                                    "工作流执行超时（${maxExecutionTime}秒）",
+                                    "Workflow timed out (${maxExecutionTime}s)",
                                     android.widget.Toast.LENGTH_LONG
                                 ).show()
                             }
                         } catch (toastException: Exception) {
-                            DebugLogger.w("WorkflowExecutor", "显示超时 Toast 失败", toastException)
+                            DebugLogger.w("WorkflowExecutor", "Failed to show the timeout toast", toastException)
                         }
                         null
                     }
@@ -324,38 +324,38 @@ object WorkflowExecutor {
                     }
                     is GraphResult.Finished, GraphResult.Stopped -> {
                         if (result is GraphResult.Finished) ensureActive()
-                        updateNotification(workflow, ExecutionNotificationState.Completed("执行完毕"))
+                        updateNotification(workflow, ExecutionNotificationState.Completed("Finished"))
                         state = ExecutionState.Finished(workflow.id, executionInstanceId, logFile)
                     }
                     null -> Unit // 超时已在上面处理。
                 }
             } catch (e: CancellationException) {
-                DebugLogger.d("WorkflowExecutor", "主工作流 '${workflow.name}' 已被取消。")
-                if (started) updateNotification(workflow, ExecutionNotificationState.Cancelled("已停止"))
+                DebugLogger.d("WorkflowExecutor", "Main workflow '${workflow.name}' was cancelled.")
+                if (started) updateNotification(workflow, ExecutionNotificationState.Cancelled("Stopped"))
             } catch (e: Exception) {
-                DebugLogger.e("WorkflowExecutor", "主工作流 '${workflow.name}' 执行时发生未捕获的异常。", e)
-                updateNotification(workflow, ExecutionNotificationState.Cancelled("执行异常"))
+                DebugLogger.e("WorkflowExecutor", "Main workflow '${workflow.name}' threw an uncaught exception.", e)
+                updateNotification(workflow, ExecutionNotificationState.Cancelled("Execution exception"))
             } finally {
                 job.complete()
                 withContext(NonCancellable) {
                     try {
                         WorkflowExecutionWakeLockManager.release(executionInstanceId)
                     } catch (e: Exception) {
-                        DebugLogger.w("WorkflowExecutor", "释放工作流唤醒锁失败", e)
+                        DebugLogger.w("WorkflowExecutor", "Failed to release the workflow wake lock", e)
                     }
                     try {
                         if (createdWorkDir?.deleteRecursively() == true) {
-                            DebugLogger.d("WorkflowExecutor", "已清理工作目录")
+                            DebugLogger.d("WorkflowExecutor", "Working folder cleaned")
                         }
                     } catch (e: Exception) {
-                        DebugLogger.w("WorkflowExecutor", "清理工作目录失败: ${e.message}")
+                        DebugLogger.w("WorkflowExecutor", "Failed to clean the working folder: ${e.message}")
                     }
 
                     unregisterExecution(workflow.id, executionInstanceId)
                     terminal.complete(state)
                     ExecutionStateBus.postState(state)
                     if (state !is ExecutionState.Failure && started) {
-                        DebugLogger.d("WorkflowExecutor", "主工作流 '${workflow.name}' 执行完毕。")
+                        DebugLogger.d("WorkflowExecutor", "Main workflow '${workflow.name}' finished.")
                     }
                     if (started) {
                         // 只移除本次执行仍拥有的通知，给用户时间查看最终状态。
@@ -375,7 +375,7 @@ object WorkflowExecutor {
      * @return 包含子工作流返回值和所有变量的结果。
      */
     suspend fun executeSubWorkflow(workflow: Workflow, parentContext: ExecutionContext): SubWorkflowResult {
-        DebugLogger.d("WorkflowExecutor", "开始执行子工作流: ${workflow.name}")
+        DebugLogger.d("WorkflowExecutor", "Starting sub-workflow: ${workflow.name}")
 
         // 创建子工作流的上下文，继承大部分父上下文状态，但使用自己的步骤列表和调用栈
         val subWorkflowContext = parentContext.copy(
@@ -474,7 +474,7 @@ object WorkflowExecutor {
                 module = ModuleRegistry.getModule(step.moduleId)
             }
             if (module == null) {
-                DebugLogger.w("WorkflowExecutor", "模块未找到: ${step.moduleId}")
+                DebugLogger.w("WorkflowExecutor", "Module not found: ${step.moduleId}")
                 pc++
                 continue
             }
@@ -492,7 +492,7 @@ object WorkflowExecutor {
                     }
                     else -> pc + 1
                 }
-                DebugLogger.d("WorkflowExecutor", "[${workflow.name}][#${pc + 1}] -> 跳过已禁用步骤: ${module.metadata.name}")
+                DebugLogger.d("WorkflowExecutor", "[${workflow.name}][#${pc + 1}] -> Skipping disabled step: ${module.metadata.name}")
                 pc = nextPc
                 continue
             }
@@ -537,7 +537,7 @@ object WorkflowExecutor {
 
             // 更新进度通知
             val progress = (pc * 100) / workflow.steps.size
-            val progressMessage = "步骤 ${pc + 1}/${workflow.steps.size}: ${module.metadata.name}"
+            val progressMessage = "Step ${pc + 1}/${workflow.steps.size}: ${module.metadata.name}"
             updateNotification(workflow, ExecutionNotificationState.Running(progress, progressMessage))
 
             // 为当前步骤创建执行上下文
@@ -582,13 +582,13 @@ object WorkflowExecutor {
             }.exceptionOrNull()
 
             val preExecutionFailure = parameterResolutionFailure?.let { error ->
-                val message = formatExecutionExceptionMessage(error, "参数解析失败")
-                DebugLogger.e("WorkflowExecutor", "步骤参数解析失败: $message")
-                ExecutionResult.Failure("参数解析失败", message)
+                val message = formatExecutionExceptionMessage(error, "Failed to parse parameters")
+                DebugLogger.e("WorkflowExecutor", "Failed to parse step parameters: $message")
+                ExecutionResult.Failure("Failed to parse parameters", message)
             }
 
             // 使用本地 DebugLogger，它会自动记录到本次执行的日志文件
-            DebugLogger.d("WorkflowExecutor", "[${workflow.name}][#${pc + 1}] -> 执行: ${module.metadata.name}")
+            DebugLogger.d("WorkflowExecutor", "[${workflow.name}][#${pc + 1}] -> Running: ${module.metadata.name}")
 
             // --- 错误处理与重试逻辑 ---
             val executionSettings = ActionStepExecutionSettings.fromParameters(step.parameters)
@@ -601,21 +601,21 @@ object WorkflowExecutor {
 
             while (attempt <= retryCount || errorPolicy != ActionStepExecutionSettings.POLICY_RETRY) {
                 if (attempt > 0) {
-                    DebugLogger.w("WorkflowExecutor", "步骤执行失败，正在进行第 $attempt 次重试 (等待 ${retryInterval}ms)...")
+                    DebugLogger.w("WorkflowExecutor", "Step failed, starting $attempt retry (waiting ${retryInterval}ms)...")
                     // 在模块内部进度更新时，也刷新通知
-                    updateNotification(workflow, ExecutionNotificationState.Running(progress, "重试 ($attempt/$retryCount): ${module.metadata.name}"))
+                    updateNotification(workflow, ExecutionNotificationState.Running(progress, "Retry ($attempt/$retryCount): ${module.metadata.name}"))
                     delay(retryInterval)
                 }
 
                 finalResult = preExecutionFailure ?: try {
                     module.execute(executionContext) { progressUpdate ->
-                        DebugLogger.d("WorkflowExecutor", "[进度] ${module.metadata.name}: ${progressUpdate.message}")
+                        DebugLogger.d("WorkflowExecutor", "[progress] ${module.metadata.name}: ${progressUpdate.message}")
                         updateNotification(workflow, ExecutionNotificationState.Running(progress, progressUpdate.message))
                     }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    DebugLogger.e("WorkflowExecutor", "模块执行异常: ${module.metadata.name}", e)
+                    DebugLogger.e("WorkflowExecutor", "Module exception: ${module.metadata.name}", e)
                     executionExceptionToFailure(e)
                 }
 
@@ -641,10 +641,10 @@ object WorkflowExecutor {
                     pc++
                 }
                 is ExecutionResult.Failure -> {
-                    DebugLogger.e("WorkflowExecutor", "模块执行失败: ${result.errorTitle} - ${result.errorMessage}")
+                    DebugLogger.e("WorkflowExecutor", "Module failed: ${result.errorTitle} - ${result.errorMessage}")
 
                     if (errorPolicy == ActionStepExecutionSettings.POLICY_SKIP) {
-                        DebugLogger.w("WorkflowExecutor", "根据策略，跳过错误继续执行。")
+                        DebugLogger.w("WorkflowExecutor", "Skipping the error and continuing, as configured.")
 
                         // 1. 如果模块提供了 partialOutputs，使用它们作为基础
                         // 2. 否则生成默认的 VNull 输出
@@ -675,7 +675,7 @@ object WorkflowExecutor {
                         pc++ // 继续下一步
                     } else {
                         // POLICY_STOP (默认) 或 重试耗尽
-                        updateNotification(workflow, ExecutionNotificationState.Cancelled("失败: ${result.errorMessage}"))
+                        updateNotification(workflow, ExecutionNotificationState.Cancelled("Failed: ${result.errorMessage}"))
 
                         // 尝试获取 UI 服务并显示错误弹窗
                         // 仅当应用在前台或有悬浮窗权限时，弹窗才会显示（由 ExecutionUIService 处理）
@@ -695,14 +695,14 @@ object WorkflowExecutor {
                                 errorMessage = result.errorMessage
                             )
                         } catch (e: Exception) {
-                            DebugLogger.e("WorkflowExecutor", "显示错误弹窗失败", e)
+                            DebugLogger.e("WorkflowExecutor", "Failed to show the error dialog", e)
                         }
 
                         return GraphResult.Failed(pc)
                     }
                 }
                 is ExecutionResult.Signal -> {
-                    DebugLogger.d("WorkflowExecutor", "信号: ${result.signal}")
+                    DebugLogger.d("WorkflowExecutor", "Signal: ${result.signal}")
                     when (val signal = result.signal) {
                         is ExecutionSignal.Jump -> {
                             pc = signal.pc
@@ -718,7 +718,7 @@ object WorkflowExecutor {
                                         if (loopStartPos != -1) {
                                             pc = loopStartPos + 1
                                         } else {
-                                            DebugLogger.w("WorkflowExecutor", "找不到循环起点，异常退出循环。")
+                                            DebugLogger.w("WorkflowExecutor", "Loop start not found, leaving the loop.")
                                             pc++
                                         }
                                     } else {
@@ -733,9 +733,9 @@ object WorkflowExecutor {
                             val endBlockPosition = BlockNavigator.findEndBlockPosition(workflow.steps, pc, currentLoopPairingId)
                             if (endBlockPosition != -1) {
                                 pc = endBlockPosition + 1
-                                DebugLogger.d("WorkflowExecutor", "接收到Break信号，跳出循环 '$currentLoopPairingId' 到步骤 $pc")
+                                DebugLogger.d("WorkflowExecutor", "Break received, leaving loop '$currentLoopPairingId' to step $pc")
                             } else {
-                                DebugLogger.w("WorkflowExecutor", "接收到Break信号，但找不到匹配的结束循环块。")
+                                DebugLogger.w("WorkflowExecutor", "Break received, but no matching end-of-loop block found.")
                                 pc++
                             }
                         }
@@ -749,19 +749,19 @@ object WorkflowExecutor {
                                 } else {
                                     pc++
                                 }
-                                DebugLogger.d("WorkflowExecutor", "接收到Continue信号，跳转到步骤 $pc")
+                                DebugLogger.d("WorkflowExecutor", "Continue received, jumping to step $pc")
                             } else {
-                                DebugLogger.w("WorkflowExecutor", "接收到Continue信号，但找不到循环起点。")
+                                DebugLogger.w("WorkflowExecutor", "Continue received, but the loop start was not found.")
                                 pc++
                             }
                         }
                         is ExecutionSignal.Stop -> {
-                            DebugLogger.d("WorkflowExecutor", "接收到Stop信号，正常终止工作流。")
+                            DebugLogger.d("WorkflowExecutor", "Stop received, ending the workflow.")
                             return GraphResult.Stopped
                         }
                         // 处理 Return 信号
                         is ExecutionSignal.Return -> {
-                            DebugLogger.d("WorkflowExecutor", "接收到Return信号，返回值: ${signal.result}")
+                            DebugLogger.d("WorkflowExecutor", "Return received, value: ${signal.result}")
                             return GraphResult.Finished(signal.result)
                         }
                     }
@@ -779,14 +779,14 @@ object WorkflowExecutor {
         return when (error) {
             is InlineScriptEvaluator.InlineScriptExecutionException -> {
                 ExecutionResult.Failure(
-                    errorTitle = "Inline JavaScript 执行失败",
-                    errorMessage = formatExecutionExceptionMessage(error, "Inline JavaScript 执行失败")
+                    errorTitle = "Inline JavaScript failed",
+                    errorMessage = formatExecutionExceptionMessage(error, "Inline JavaScript failed")
                 )
             }
             else -> {
                 ExecutionResult.Failure(
-                    errorTitle = "模块执行异常",
-                    errorMessage = formatExecutionExceptionMessage(error, "模块执行异常")
+                    errorTitle = "Module exception",
+                    errorMessage = formatExecutionExceptionMessage(error, "Module exception")
                 )
             }
         }
@@ -812,7 +812,7 @@ object WorkflowExecutor {
                 outputs[def.id] = VNull
             }
         } catch (e: Exception) {
-            DebugLogger.w("WorkflowExecutor", "生成默认输出时出错: ${e.message}")
+            DebugLogger.w("WorkflowExecutor", "Error creating default output: ${e.message}")
         }
         return outputs
     }
@@ -822,7 +822,7 @@ object WorkflowExecutor {
         try {
             ExecutionNotificationManager.updateState(workflow, state, instanceId)
         } catch (e: Exception) {
-            DebugLogger.w("WorkflowExecutor", "更新工作流执行通知失败", e)
+            DebugLogger.w("WorkflowExecutor", "Failed to update the workflow notification", e)
         }
     }
 

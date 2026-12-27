@@ -35,9 +35,9 @@ class OperitModule : BaseModule() {
 
     override val id = "vflow.interaction.operit"
     override val metadata = ActionMetadata(
-        name = "Operit 交互",  // Fallback
+        name = "Operit Interaction",  // Fallback
         nameStringRes = R.string.module_vflow_interaction_operit_name,
-        description = "与 Operit AI 助手交互：发送消息或触发工作流。",  // Fallback
+        description = "Interact with Operit AI assistant: send messages or trigger workflows.",  // Fallback
         descriptionStringRes = R.string.module_vflow_interaction_operit_desc,
         iconRes = R.drawable.ic_operit,
         category = "应用集成",
@@ -53,7 +53,7 @@ class OperitModule : BaseModule() {
         // 通用参数
         InputDefinition(
             id = "mode",
-            name = "交互模式",
+            name = "Interaction Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_CHAT,
             options = modes,
@@ -74,7 +74,7 @@ class OperitModule : BaseModule() {
         // EXTERNAL_CHAT 模式参数
         InputDefinition(
             id = "message",
-            name = "消息内容",
+            name = "Message",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -83,7 +83,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "request_id",
-            name = "请求ID",
+            name = "Request ID",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -92,7 +92,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "create_new_chat",
-            name = "创建新对话",
+            name = "Create New Chat",
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
             acceptsMagicVariable = false,
@@ -101,7 +101,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "group",
-            name = "分组名称",
+            name = "Group Name",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -110,7 +110,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "chat_id",
-            name = "对话ID",
+            name = "Chat ID",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -119,7 +119,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "show_floating",
-            name = "显示悬浮窗",
+            name = "Show Float Window",
             staticType = ParameterType.BOOLEAN,
             defaultValue = true,
             acceptsMagicVariable = false,
@@ -128,7 +128,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "auto_exit_after_ms",
-            name = "自动退出时间(毫秒)",
+            name = "Auto Exit Time (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = -1.0,
             acceptsMagicVariable = false,
@@ -137,7 +137,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "stop_after",
-            name = "执行后停止",
+            name = "Stop After Execution",
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
             acceptsMagicVariable = false,
@@ -148,7 +148,7 @@ class OperitModule : BaseModule() {
         // WORKFLOW_TRIGGER 模式参数
         InputDefinition(
             id = "workflow_action",
-            name = "工作流Action",
+            name = "Workflow Action",
             staticType = ParameterType.STRING,
             defaultValue = ACTION_TRIGGER_WORKFLOW,
             acceptsMagicVariable = true,
@@ -157,7 +157,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "workflow_extras",
-            name = "工作流参数",
+            name = "Workflow Parameters",
             staticType = ParameterType.ANY,
             defaultValue = emptyMap<String, Any?>(),
             acceptsMagicVariable = true,
@@ -168,7 +168,7 @@ class OperitModule : BaseModule() {
         // 回传配置
         InputDefinition(
             id = "wait_for_result",
-            name = "等待结果",
+            name = "Wait for Result",
             staticType = ParameterType.BOOLEAN,
             defaultValue = true,
             acceptsMagicVariable = false,
@@ -177,7 +177,7 @@ class OperitModule : BaseModule() {
         ),
         InputDefinition(
             id = "timeout_ms",
-            name = "超时时间(毫秒)",
+            name = "Timeout (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 30000.0,
             acceptsMagicVariable = false,
@@ -187,10 +187,10 @@ class OperitModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_operit_success_name),
-        OutputDefinition("ai_response", "AI回复", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_operit_ai_response_name),
-        OutputDefinition("chat_id", "对话ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_operit_chat_id_name),
-        OutputDefinition("error", "错误信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_operit_error_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_operit_success_name),
+        OutputDefinition("ai_response", "AI Response", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_operit_ai_response_name),
+        OutputDefinition("chat_id", "Chat ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_operit_chat_id_name),
+        OutputDefinition("error", "Error Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_operit_error_name)
         )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -224,7 +224,7 @@ class OperitModule : BaseModule() {
         return when (mode) {
             MODE_CHAT -> executeExternalChat(context, onProgress)
             MODE_WORKFLOW -> executeWorkflowTrigger(context, onProgress)
-            else -> ExecutionResult.Failure("参数错误", "不支持的交互模式: $mode")
+            else -> ExecutionResult.Failure("Parameter error", "Unsupported interaction mode: $mode")
         }
     }
 
@@ -242,7 +242,7 @@ class OperitModule : BaseModule() {
         val message = VariableResolver.resolve(rawMessage, execContext)
 
         if (message.isBlank()) {
-            return ExecutionResult.Failure("参数错误", "消息内容不能为空")
+            return ExecutionResult.Failure("Parameter error", "Message cannot be empty")
         }
 
         val requestId = VariableResolver.resolve(
@@ -264,7 +264,7 @@ class OperitModule : BaseModule() {
         val waitForResult = execContext.getVariableAsBoolean("wait_for_result") ?: true
         val timeoutMs = execContext.getVariableAsLong("timeout_ms") ?: 30000L
 
-        onProgress(ProgressUpdate("正在发送消息到 Operit..."))
+        onProgress(ProgressUpdate("Sending message to Operit..."))
 
         // 构建发送给 Operit 的 Intent
         val intent = Intent(ACTION_EXTERNAL_CHAT).apply {
@@ -302,7 +302,7 @@ class OperitModule : BaseModule() {
             appContext.sendBroadcast(intent)
             DebugLogger.i("OperitModule", "已发送 EXTERNAL_CHAT 广播: message=$message, request_id=$requestId")
 
-            onProgress(ProgressUpdate("消息已发送"))
+            onProgress(ProgressUpdate("Message sent"))
 
             if (waitForResult) {
                 // 等待结果回传
@@ -317,13 +317,13 @@ class OperitModule : BaseModule() {
                         ))
                     } else {
                         ExecutionResult.Failure(
-                            "Operit 返回错误",
-                            result.error ?: "未知错误"
+                            "Operit returned error",
+                            result.error ?: "Unknown error"
                         )
                     }
                 } else {
                     // 超时，但消息已发送
-                    onProgress(ProgressUpdate("等待结果超时，但消息已发送"))
+                    onProgress(ProgressUpdate("Wait for result timeout, but message was sent"))
                     ExecutionResult.Success(mapOf(
                         "success" to VBoolean(true),
                         "ai_response" to VString(""),
@@ -342,7 +342,7 @@ class OperitModule : BaseModule() {
             }
         } catch (e: Exception) {
             DebugLogger.e("OperitModule", "发送消息失败", e)
-            ExecutionResult.Failure("发送失败", "发送广播失败: ${e.message}")
+            ExecutionResult.Failure("Send Failed", "Failed to send broadcast: ${e.message}")
         }
     }
 
@@ -362,10 +362,10 @@ class OperitModule : BaseModule() {
         val extrasMap = execContext.getVariableAsDictionary("workflow_extras")?.raw ?: emptyMap()
 
         if (workflowAction.isBlank()) {
-            return ExecutionResult.Failure("参数错误", "工作流Action不能为空")
+            return ExecutionResult.Failure("Parameter error", "Workflow Action cannot be empty")
         }
 
-        onProgress(ProgressUpdate("正在触发工作流: $workflowAction"))
+        onProgress(ProgressUpdate("Triggering workflow: $workflowAction"))
 
         // 构建显式广播 Intent（推荐方式）
         val intent = Intent().apply {
@@ -394,7 +394,7 @@ class OperitModule : BaseModule() {
             appContext.sendBroadcast(intent)
             DebugLogger.i("OperitModule", "已触发工作流: action=$workflowAction, extras=$extrasMap")
 
-            onProgress(ProgressUpdate("工作流已触发"))
+            onProgress(ProgressUpdate("Workflow triggered"))
             ExecutionResult.Success(mapOf(
                 "success" to VBoolean(true),
                 "ai_response" to VString(""),
@@ -403,7 +403,7 @@ class OperitModule : BaseModule() {
             ))
         } catch (e: Exception) {
             DebugLogger.e("OperitModule", "触发工作流失败", e)
-            ExecutionResult.Failure("触发失败", "发送工作流广播失败: ${e.message}")
+            ExecutionResult.Failure("Trigger Failed", "Failed to send workflow broadcast: ${e.message}")
         }
     }
 
@@ -427,7 +427,7 @@ class OperitModule : BaseModule() {
 
                             DebugLogger.i(
                                 "OperitModule",
-                                "收到回传: request_id=$resultRequestId, success=$success, chat_id=$chatId"
+                                "Callback received: request_id=$resultRequestId, success=$success, chat_id=$chatId"
                             )
 
                             // 取消注册并恢复协程

@@ -74,7 +74,7 @@ abstract class BaseWorkflowTileService : TileService() {
         if (workflow == null) {
             android.widget.Toast.makeText(
                 applicationContext,
-                "工作流不存在",
+                "Workflow does not exist",
                 android.widget.Toast.LENGTH_SHORT
             ).show()
             return
@@ -85,7 +85,7 @@ abstract class BaseWorkflowTileService : TileService() {
         if (!isManualTrigger) {
             android.widget.Toast.makeText(
                 applicationContext,
-                "此工作流不是手动触发器，无法通过Tile执行",
+                "This workflow has no manual trigger and cannot run from a Tile",
                 android.widget.Toast.LENGTH_SHORT
             ).show()
             return
@@ -93,7 +93,7 @@ abstract class BaseWorkflowTileService : TileService() {
 
         android.widget.Toast.makeText(
             applicationContext,
-            "执行工作流: ${workflow.name}",
+            "Run workflow: ${workflow.name}",
             android.widget.Toast.LENGTH_SHORT
         ).show()
 

@@ -43,7 +43,7 @@ class FindTextModule : BaseModule() {
     // 模块的元数据
     override val metadata = ActionMetadata(
         name = "查找文本",
-        description = "在屏幕上查找元素",
+        description = "Find elements on screen",
         nameStringRes = R.string.module_vflow_device_find_text_name,
         descriptionStringRes = R.string.module_vflow_device_find_text_desc,
         iconRes = R.drawable.rounded_feature_search_24,
@@ -97,7 +97,7 @@ class FindTextModule : BaseModule() {
         ),
         InputDefinition(
             id = "targetText",
-            name = "目标文本",
+            name = "Target Text",
             nameStringRes = R.string.param_vflow_device_find_text_targetText_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -106,7 +106,7 @@ class FindTextModule : BaseModule() {
         ),
         InputDefinition(
             id = "outputFormat",
-            name = "输出格式",
+            name = "Output Format",
             nameStringRes = R.string.param_vflow_device_find_text_outputFormat_name,
             staticType = ParameterType.ENUM,
             defaultValue = OUTPUT_ELEMENT,
@@ -138,8 +138,8 @@ class FindTextModule : BaseModule() {
         val format = outputFormatInput.normalizeEnumValue(rawFormat) ?: rawFormat
         // 定义通用的条件分支选项（存在/不存在）
         val conditions = listOf(
-            ConditionalOption("存在", "存在"),
-            ConditionalOption("不存在", "不存在")
+            ConditionalOption("Exists", "存在"),
+            ConditionalOption("Does not exist", "不存在")
         )
 
         // 根据输出格式确定主结果的类型
@@ -151,9 +151,9 @@ class FindTextModule : BaseModule() {
 
         // 定义所有输出
         return listOf(
-            OutputDefinition("first_result", "第一个结果", resultTypeName, conditions, nameStringRes = R.string.output_vflow_device_find_text_first_result_name),
-            OutputDefinition("all_results", "所有结果", VTypeRegistry.LIST.id, conditions, listElementType = resultTypeName, nameStringRes = R.string.output_vflow_device_find_text_all_results_name),
-            OutputDefinition("count", "结果数量", VTypeRegistry.NUMBER.id, conditions, nameStringRes = R.string.output_vflow_device_find_text_count_name)
+            OutputDefinition("first_result", "First Result", resultTypeName, conditions, nameStringRes = R.string.output_vflow_device_find_text_first_result_name),
+            OutputDefinition("all_results", "All Results", VTypeRegistry.LIST.id, conditions, listElementType = resultTypeName, nameStringRes = R.string.output_vflow_device_find_text_all_results_name),
+            OutputDefinition("count", "Result Count", VTypeRegistry.NUMBER.id, conditions, nameStringRes = R.string.output_vflow_device_find_text_count_name)
         )
     }
 
@@ -200,18 +200,18 @@ class FindTextModule : BaseModule() {
     ): ExecutionResult {
         // 获取无障碍服务实例
         val service = context.services.get(VFlowAccessibilityService::class)
-            ?: return ExecutionResult.Failure("服务未运行", "查找文本需要无障碍服务，但该服务当前未运行。")
+            ?: return ExecutionResult.Failure("Service not running", "Find text requires accessibility service, but it is not currently running.")
 
         // 获取目标文本，优先从魔法变量，其次从静态变量
         val targetText = context.getVariableAsString("targetText")
 
         // 校验目标文本是否为空
         if (targetText.isNullOrBlank()) {
-            return ExecutionResult.Failure("参数缺失", "目标文本不能为空。")
+            return ExecutionResult.Failure("Missing parameter", "Target text cannot be empty.")
         }
         // 获取当前活动窗口的根节点
         val rootNode = service.rootInActiveWindow
-            ?: return ExecutionResult.Failure("服务错误", "无法获取到当前窗口的根节点。")
+            ?: return ExecutionResult.Failure("Service error", "Cannot get root node of current window.")
 
         try {
             val inputsById = getInputs().associateBy { it.id }
@@ -231,8 +231,8 @@ class FindTextModule : BaseModule() {
                 // 返回 Failure，让用户通过"异常处理策略"选择行为
                 // 用户可以选择：重试（UI 可能还在加载）、忽略错误继续、停止工作流
                 return ExecutionResult.Failure(
-                    "未找到文本",
-                    "未在屏幕上找到匹配的文本: '$targetText' (匹配模式: $matchModeStr)",
+                    "Text Not Found",
+                    "Text not found on screen: '$targetText' (match mode: $matchModeStr)",
                     // 提供 partialOutputs，让"跳过此步骤继续"时有语义化的默认值
                     partialOutputs = mapOf(
                         "count" to VNumber(0.0),              // 找到 0 个
@@ -263,7 +263,7 @@ class FindTextModule : BaseModule() {
 
             return ExecutionResult.Success(outputs)
         } catch (e: Exception) {
-            return ExecutionResult.Failure("执行异常", e.localizedMessage ?: "发生了未知错误")
+            return ExecutionResult.Failure("Execution exception", e.localizedMessage ?: "Unknown error occurred")
         } finally {
             // 确保回收通过 rootInActiveWindow 获取的根节点
             rootNode.recycle()

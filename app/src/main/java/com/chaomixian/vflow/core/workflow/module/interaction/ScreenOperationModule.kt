@@ -49,8 +49,8 @@ class ScreenOperationModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_interaction_screen_operation_name,
         descriptionStringRes = R.string.module_vflow_interaction_screen_operation_desc,
-        name = "屏幕操作",
-        description = "在屏幕上执行点击、长按或滑动操作。",
+        name = "Screen Operations",
+        description = "Perform tap, long press, or swipe operations on screen",
         iconRes = R.drawable.rounded_ads_click_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -94,7 +94,7 @@ class ScreenOperationModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "operation_type",
-            "类型",
+            "Type",
             ParameterType.ENUM,
             OP_TAP,
             options = listOf(OP_TAP, OP_LONG_PRESS, OP_SWIPE),
@@ -110,12 +110,12 @@ class ScreenOperationModule : BaseModule() {
             nameStringRes = R.string.screen_op_type_label,
             acceptsMagicVariable = false
         ),
-        InputDefinition("target", "目标/起点", ParameterType.STRING, "", acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.SCREEN_ELEMENT.id, VTypeRegistry.COORDINATE.id, VTypeRegistry.STRING.id), nameStringRes = R.string.param_vflow_interaction_screen_operation_target_name),
-        InputDefinition("target_end", "滑动终点", ParameterType.STRING, "", acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.SCREEN_ELEMENT.id, VTypeRegistry.COORDINATE.id, VTypeRegistry.STRING.id), isHidden = false, nameStringRes = R.string.param_vflow_interaction_screen_operation_target_end_name),
-        InputDefinition("duration", "持续时间(ms)", ParameterType.NUMBER, 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), isHidden = false, nameStringRes = R.string.screen_op_duration_label),
+        InputDefinition("target", "Target/Start Point", ParameterType.STRING, "", acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.SCREEN_ELEMENT.id, VTypeRegistry.COORDINATE.id, VTypeRegistry.STRING.id), nameStringRes = R.string.param_vflow_interaction_screen_operation_target_name),
+        InputDefinition("target_end", "Swipe End Point", ParameterType.STRING, "", acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.SCREEN_ELEMENT.id, VTypeRegistry.COORDINATE.id, VTypeRegistry.STRING.id), isHidden = false, nameStringRes = R.string.param_vflow_interaction_screen_operation_target_end_name),
+        InputDefinition("duration", "Duration (ms)", ParameterType.NUMBER, 0.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), isHidden = false, nameStringRes = R.string.screen_op_duration_label),
         InputDefinition(
             "execution_mode",
-            "执行方式",
+            "Execution Mode",
             ParameterType.ENUM,
             MODE_AUTO,
             options = executionModeOptions,
@@ -135,11 +135,11 @@ class ScreenOperationModule : BaseModule() {
             acceptsMagicVariable = false,
             isHidden = false
         ),
-        InputDefinition("show_advanced", "显示高级选项", ParameterType.BOOLEAN, false, acceptsMagicVariable = false, isHidden = true, nameStringRes = R.string.param_vflow_interaction_screen_operation_show_advanced_name)
+        InputDefinition("show_advanced", "Show Advanced Options", ParameterType.BOOLEAN, false, acceptsMagicVariable = false, isHidden = true, nameStringRes = R.string.param_vflow_interaction_screen_operation_show_advanced_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_screen_operation_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_screen_operation_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -180,13 +180,13 @@ class ScreenOperationModule : BaseModule() {
         // 1. 解析坐标
         val targetObj = context.getVariable("target")
         val startPoint = resolveTargetToPoint(context, targetObj)
-            ?: return ExecutionResult.Failure("无效目标", "无法解析起点位置: $targetObj")
+            ?: return ExecutionResult.Failure("Invalid target", "Could not parse the start position: $targetObj")
 
         var endPoint: Point? = null
         if (opType == OP_SWIPE) {
             val endObj = context.getVariable("target_end")
             endPoint = resolveTargetToPoint(context, endObj)
-                ?: return ExecutionResult.Failure("无效目标", "无法解析终点位置: $endObj")
+                ?: return ExecutionResult.Failure("Invalid target", "Could not parse the end position: $endObj")
         }
 
         when (opType) {
@@ -211,7 +211,7 @@ class ScreenOperationModule : BaseModule() {
             )
         }
 
-        onProgress(ProgressUpdate("执行 $opType ($mode)..."))
+        onProgress(ProgressUpdate("Run $opType ($mode)..."))
 
         val accService = ServiceStateBus.getAccessibilityService()
         var success = false
@@ -227,7 +227,7 @@ class ScreenOperationModule : BaseModule() {
                 }
                 if (success) DebugLogger.d("ScreenOp", "无障碍执行成功")
             } else if (mode == MODE_ACCESSIBILITY) {
-                return ExecutionResult.Failure("服务未连接", "指定使用无障碍服务，但服务未运行。")
+                return ExecutionResult.Failure("Service Not Connected", "Accessibility service was requested but is not running.")
             }
         }
 
@@ -245,14 +245,14 @@ class ScreenOperationModule : BaseModule() {
                 if (success) DebugLogger.d("ScreenOp", "Shell 执行成功")
             } else if (mode == MODE_SHELL) {
                 // 如果命令生成失败但又指定了 Shell
-                return ExecutionResult.Failure("内部错误", "无法生成 Shell 命令")
+                return ExecutionResult.Failure("Internal Error", "Could not build the Shell command")
             }
         }
 
         return if (success) {
             ExecutionResult.Success(mapOf("success" to VBoolean(true)))
         } else {
-            ExecutionResult.Failure("执行失败", "操作无法执行，请检查相关权限或服务状态。")
+            ExecutionResult.Failure("Execution failed", "The action could not run, check the permissions or service status.")
         }
     }
 

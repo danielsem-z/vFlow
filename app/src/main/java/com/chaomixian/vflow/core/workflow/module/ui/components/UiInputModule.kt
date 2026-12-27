@@ -32,9 +32,9 @@ import com.chaomixian.vflow.ui.workflow_editor.PillUtil
 class UiInputModule : BaseUiComponentModule() {
     override val id = "vflow.ui.component.input"
     override val metadata = ActionMetadata(
-        name = "输入框",  // Fallback
+        name = "Input Field",  // Fallback
         nameStringRes = R.string.module_vflow_ui_component_input_name,
-        description = "文本输入框。",  // Fallback
+        description = "Text input field.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_component_input_desc,
         iconRes = R.drawable.rounded_keyboard_external_input_24,
         category = "UI 组件",
@@ -42,11 +42,11 @@ class UiInputModule : BaseUiComponentModule() {
     )
 
     override fun getInputs() = listOf(
-        InputDefinition("key", "ID (变量名)", ParameterType.STRING, "input1", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_component_input_key_name),
-        InputDefinition("label", "标签", ParameterType.STRING, "请输入", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_component_input_label_name),
-        InputDefinition("hint", "提示词", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_component_input_hint_name),
-        InputDefinition("default_value", "默认值", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_component_input_default_value_name),
-        InputDefinition("trigger_event", "输入时触发事件", ParameterType.BOOLEAN, true, nameStringRes = R.string.param_vflow_ui_component_input_trigger_event_name)
+        InputDefinition("key", "ID (Variable Name)", ParameterType.STRING, "input1", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_component_input_key_name),
+        InputDefinition("label", "Tags", ParameterType.STRING, "Enter Input", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_component_input_label_name),
+        InputDefinition("hint", "Instruction", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_component_input_hint_name),
+        InputDefinition("default_value", "Default Value", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_component_input_default_value_name),
+        InputDefinition("trigger_event", "Trigger Event on Input", ParameterType.BOOLEAN, true, nameStringRes = R.string.param_vflow_ui_component_input_trigger_event_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep) =

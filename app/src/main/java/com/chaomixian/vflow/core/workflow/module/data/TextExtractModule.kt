@@ -34,8 +34,8 @@ class TextExtractModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_text_extract_name,
         descriptionStringRes = R.string.module_vflow_data_text_extract_desc,
-        name = "提取文本",
-        description = "从文本中提取指定部分",
+        name = "Extract Text",
+        description = "Extract specified portion from text",
         iconRes = R.drawable.rounded_convert_to_text_24,
         category = "数据",
         categoryId = "data"
@@ -57,7 +57,7 @@ class TextExtractModule : BaseModule() {
         InputDefinition(
             id = "text",
             nameStringRes = R.string.param_vflow_data_text_extract_text_name,
-            name = "源文本",
+            name = "Source Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -66,7 +66,7 @@ class TextExtractModule : BaseModule() {
         InputDefinition(
             id = "mode",
             nameStringRes = R.string.param_vflow_data_text_extract_mode_name,
-            name = "提取方式",
+            name = "Extract Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_SUBSTRING,
             options = modeOptions,
@@ -83,7 +83,7 @@ class TextExtractModule : BaseModule() {
         InputDefinition(
             id = "start",
             nameStringRes = R.string.param_vflow_data_text_extract_start_name,
-            name = "起始位置",
+            name = "Start Position",
             staticType = ParameterType.NUMBER,
             defaultValue = 0.0,
             acceptsMagicVariable = true,
@@ -92,7 +92,7 @@ class TextExtractModule : BaseModule() {
         InputDefinition(
             id = "end",
             nameStringRes = R.string.param_vflow_data_text_extract_end_name,
-            name = "结束位置",
+            name = "End Position",
             staticType = ParameterType.NUMBER,
             defaultValue = 0.0,
             acceptsMagicVariable = true,
@@ -102,7 +102,7 @@ class TextExtractModule : BaseModule() {
         InputDefinition(
             id = "index",
             nameStringRes = R.string.param_vflow_data_text_extract_index_name,
-            name = "字符位置",
+            name = "Character Position",
             staticType = ParameterType.NUMBER,
             defaultValue = 0.0,
             acceptsMagicVariable = true,
@@ -112,7 +112,7 @@ class TextExtractModule : BaseModule() {
         InputDefinition(
             id = "count",
             nameStringRes = R.string.param_vflow_data_text_extract_count_name,
-            name = "字符数量",
+            name = "Character Count",
             staticType = ParameterType.NUMBER,
             defaultValue = 1.0,
             acceptsMagicVariable = true,
@@ -124,7 +124,7 @@ class TextExtractModule : BaseModule() {
         OutputDefinition(
             id = "result",
             nameStringRes = R.string.output_vflow_data_text_extract_result_name,
-            name = "结果文本",
+            name = "Result Text",
             typeName = VTypeRegistry.STRING.id
         )
     )
@@ -142,7 +142,7 @@ class TextExtractModule : BaseModule() {
         )
         return PillUtil.buildSpannable(
             context,
-            "提取: ",
+            "Extract: ",
             textPill,
             " (",
             modePill,
@@ -161,8 +161,8 @@ class TextExtractModule : BaseModule() {
 
         if (text.isEmpty()) {
             return ExecutionResult.Failure(
-                "参数错误",
-                "源文本不能为空"
+                "Parameter error",
+                "Source text cannot be empty"
             )
         }
 

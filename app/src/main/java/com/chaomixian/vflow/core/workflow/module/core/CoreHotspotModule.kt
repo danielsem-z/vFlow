@@ -29,9 +29,9 @@ class CoreHotspotModule : BaseModule() {
 
     override val id = "vflow.core.hotspot"
     override val metadata = ActionMetadata(
-        name = "热点控制",
+        name = "Hotspot Control",
         nameStringRes = R.string.module_vflow_core_hotspot_name,
-        description = "使用 vFlow Core 控制 Wi-Fi 热点开关状态（开启/关闭/切换）。",
+        description = "Control Wi-Fi hotspot state using vFlow Core (enable/disable/toggle).",
         descriptionStringRes = R.string.module_vflow_core_hotspot_desc,
         iconRes = R.drawable.rounded_wifi_tethering_24,
         category = "Core (Beta)",
@@ -70,8 +70,8 @@ class CoreHotspotModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_hotspot_success_name),
-        OutputDefinition("enabled", "切换后的状态", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_hotspot_enabled_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_hotspot_success_name),
+        OutputDefinition("enabled", "Resulting State", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_hotspot_enabled_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

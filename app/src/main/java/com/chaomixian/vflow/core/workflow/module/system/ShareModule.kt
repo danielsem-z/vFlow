@@ -26,8 +26,8 @@ class ShareModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_share_name,
         descriptionStringRes = R.string.module_vflow_system_share_desc,
-        name = "分享",  // Fallback
-        description = "调用系统分享功能来分享文本或图片。",  // Fallback
+        name = "Share",  // Fallback
+        description = "Use system share function to share text or images.",  // Fallback
         iconRes = R.drawable.rounded_ios_share_24, // 使用新图标
         category = "应用与系统",
         categoryId = "device"
@@ -48,7 +48,7 @@ class ShareModule : BaseModule() {
         InputDefinition(
             id = "content",
             nameStringRes = R.string.param_vflow_system_share_content_name,
-            name = "分享内容",  // Fallback
+            name = "Share Content",  // Fallback
             staticType = ParameterType.ANY,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -61,7 +61,7 @@ class ShareModule : BaseModule() {
      * 增加 success 输出以保持统一。
      */
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_share_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_share_success_name)
     )
 
 
@@ -83,7 +83,7 @@ class ShareModule : BaseModule() {
     ): ExecutionResult {
         // 获取UI服务
         val uiService = context.services.get(ExecutionUIService::class)
-            ?: return ExecutionResult.Failure("服务缺失", "无法获取UI服务来执行分享操作。")
+            ?: return ExecutionResult.Failure("Service missing", "UI service unavailable for sharing.")
 
         // 获取内容变量
         val rawContent = context.getVariable("content")
@@ -100,18 +100,18 @@ class ShareModule : BaseModule() {
         }
 
         if (content == null) {
-            return ExecutionResult.Failure("内容为空", "没有可分享的内容。")
+            return ExecutionResult.Failure("Content is empty", "Nothing to share.")
         }
 
-        onProgress(ProgressUpdate("正在准备分享..."))
+        onProgress(ProgressUpdate("Preparing to share..."))
 
         // 调用UI服务发起分享请求，并等待其完成
         val success = uiService.requestShare(content)
 
         if (success == true) {
-            onProgress(ProgressUpdate("分享窗口已弹出"))
+            onProgress(ProgressUpdate("Share sheet opened"))
         } else {
-            onProgress(ProgressUpdate("分享操作未能成功启动或被取消"))
+            onProgress(ProgressUpdate("Sharing did not start or was cancelled"))
         }
 
         // 无论成功与否，都通过 success 输出返回结果

@@ -19,7 +19,7 @@ class AppStartTriggerModule : BaseModule() {
         private val EVENT_OPTIONS = listOf(EVENT_OPENED, EVENT_CLOSED)
         private val EVENT_INPUT = InputDefinition(
             id = "event",
-            name = "事件",
+            name = "Event",
             nameStringRes = R.string.param_vflow_trigger_app_start_event_name,
             staticType = ParameterType.ENUM,
             defaultValue = EVENT_OPENED,
@@ -42,8 +42,8 @@ class AppStartTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_app_start_name,
         descriptionStringRes = R.string.module_vflow_trigger_app_start_desc,
-        name = "应用事件",  // Fallback
-        description = "当指定的应用程序打开或关闭时，触发此工作流",  // Fallback
+        name = "App Events",  // Fallback
+        description = "Trigger this workflow when specified app opens or closes",  // Fallback
         iconRes = R.drawable.rounded_activity_zone_24,
         category = "触发器",
         categoryId = "trigger"
@@ -70,7 +70,7 @@ class AppStartTriggerModule : BaseModule() {
         EVENT_INPUT,
         InputDefinition(
             id = "packageNames",
-            name = "应用包名列表",
+            name = "App Package List",
             nameStringRes = R.string.param_vflow_trigger_app_start_packageName_name,
             staticType = ParameterType.ANY,
             defaultValue = emptyList<String>(),
@@ -101,8 +101,8 @@ class AppStartTriggerModule : BaseModule() {
 
         val displayText = when (appNames.size) {
             1 -> appNames[0]
-            2 -> "${appNames[0]} 和 ${appNames[1]}"
-            else -> "${appNames[0]} 等 ${appNames.size} 个应用"
+            2 -> "${appNames[0]} and ${appNames[1]}"
+            else -> "${appNames[0]} and others, ${appNames.size} apps"
         }
 
         val eventPill = PillUtil.createPillFromParam(

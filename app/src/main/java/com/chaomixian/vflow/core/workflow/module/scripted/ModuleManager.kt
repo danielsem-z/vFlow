@@ -32,7 +32,7 @@ object ModuleManager {
     fun prepareInstall(context: Context, zipUri: Uri): Result<InstallSession> {
         return try {
             val inputStream = context.contentResolver.openInputStream(zipUri)
-                ?: return Result.failure(Exception("无法打开文件"))
+                ?: return Result.failure(Exception("Unable to open file"))
 
             // 使用临时目录
             val tempDir = File(StorageManager.tempDir, "install_${System.currentTimeMillis()}")
@@ -61,20 +61,20 @@ object ModuleManager {
 
             // 查找 manifest.json (处理可能的嵌套目录)
             val manifestFile = tempDir.walkTopDown().find { it.name == MANIFEST_NAME }
-                ?: return Result.failure(Exception("模块格式错误：未找到 manifest.json"))
+                ?: return Result.failure(Exception("Invalid module: manifest.json not found"))
 
             // 确定模块的真实根目录
             val moduleRoot = manifestFile.parentFile ?: tempDir
 
             // 校验 script.lua
             if (!File(moduleRoot, SCRIPT_NAME).exists()) {
-                return Result.failure(Exception("模块格式错误：未找到 script.lua"))
+                return Result.failure(Exception("Invalid module: script.lua not found"))
             }
 
             // 解析 Manifest
             val manifest = gson.fromJson(manifestFile.readText(), ModuleManifest::class.java)
             if (manifest.id.isBlank()) {
-                return Result.failure(Exception("模块 ID 不能为空"))
+                return Result.failure(Exception("Module ID cannot be empty"))
             }
 
             // 返回会话信息 (包含模块根目录)
@@ -109,7 +109,7 @@ object ModuleManager {
             // 立即加载
             loadSingleModule(targetDir)
 
-            Result.success("模块 '${session.manifest.name}' 安装成功")
+            Result.success("Module '${session.manifest.name}' installed")
         } catch (e: Exception) {
             DebugLogger.e(TAG, "提交安装失败", e)
             Result.failure(e)

@@ -29,8 +29,8 @@ class NotificationTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_notification_name,
         descriptionStringRes = R.string.module_vflow_trigger_notification_desc,
-        name = "通知触发",  // Fallback
-        description = "当收到符合条件的通知时触发工作流",  // Fallback
+        name = "Notification Trigger",  // Fallback
+        description = "Trigger workflow when notification matching criteria is received",  // Fallback
         iconRes = R.drawable.rounded_notifications_unread_24,
         category = "触发器",
         categoryId = "trigger"
@@ -42,7 +42,7 @@ class NotificationTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "app_filter_type",
-            name = "应用过滤方式",
+            name = "App Filter Mode",
             staticType = ParameterType.ENUM,
             defaultValue = APP_FILTER_EXCLUDE,
             options = APP_FILTER_OPTIONS,
@@ -56,7 +56,7 @@ class NotificationTriggerModule : BaseModule() {
         ),
         InputDefinition(
             id = "packageNames",
-            name = "应用列表",
+            name = "App List",
             nameStringRes = R.string.param_vflow_trigger_notification_app_filter_name,
             staticType = ParameterType.ANY,
             defaultValue = listOf(appContext.packageName),
@@ -64,7 +64,7 @@ class NotificationTriggerModule : BaseModule() {
         ),
         InputDefinition(
             id = "title_filter_type",
-            name = "标题过滤方式",
+            name = "Title Filter Mode",
             staticType = ParameterType.ENUM,
             defaultValue = TEXT_FILTER_INCLUDE,
             options = TEXT_FILTER_OPTIONS,
@@ -76,10 +76,10 @@ class NotificationTriggerModule : BaseModule() {
             inputStyle = InputStyle.CHIP_GROUP,
             acceptsMagicVariable = false
         ),
-        InputDefinition("title_filter", "标题关键词", ParameterType.STRING, nameStringRes = R.string.param_vflow_trigger_notification_title_filter_name),
+        InputDefinition("title_filter", "Title", ParameterType.STRING, nameStringRes = R.string.param_vflow_trigger_notification_title_filter_name),
         InputDefinition(
             id = "content_filter_type",
-            name = "内容过滤方式",
+            name = "Content Filter Mode",
             staticType = ParameterType.ENUM,
             defaultValue = TEXT_FILTER_INCLUDE,
             options = TEXT_FILTER_OPTIONS,
@@ -91,14 +91,14 @@ class NotificationTriggerModule : BaseModule() {
             inputStyle = InputStyle.CHIP_GROUP,
             acceptsMagicVariable = false
         ),
-        InputDefinition("content_filter", "内容关键词", ParameterType.STRING, nameStringRes = R.string.param_vflow_trigger_notification_content_filter_name)
+        InputDefinition("content_filter", "Content", ParameterType.STRING, nameStringRes = R.string.param_vflow_trigger_notification_content_filter_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("notification_object", "通知对象", VTypeRegistry.NOTIFICATION.id, nameStringRes = R.string.output_vflow_trigger_notification_notification_object_name),
-        OutputDefinition("package_name", "应用包名", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_notification_package_name_name),
-        OutputDefinition("title", "通知标题", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_notification_title_name),
-        OutputDefinition("content", "通知内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_notification_content_name)
+        OutputDefinition("notification_object", "Notification Object", VTypeRegistry.NOTIFICATION.id, nameStringRes = R.string.output_vflow_trigger_notification_notification_object_name),
+        OutputDefinition("package_name", "Package Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_notification_package_name_name),
+        OutputDefinition("title", "Notification Title", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_notification_title_name),
+        OutputDefinition("content", "Notification Content", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_notification_content_name)
     )
 
     /**
@@ -175,7 +175,7 @@ class NotificationTriggerModule : BaseModule() {
         return when (appNames.size) {
             1 -> appNames[0]
             2 -> "${appNames[0]}、${appNames[1]}"
-            else -> "${appNames[0]} 等 ${appNames.size} 个应用"
+            else -> "${appNames[0]} and others, ${appNames.size} apps"
         }
     }
 
@@ -184,7 +184,7 @@ class NotificationTriggerModule : BaseModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("通知已收到"))
+        onProgress(ProgressUpdate("Notification received"))
         val triggerData = context.triggerData as? VDictionary
         val id = (triggerData?.raw?.get("id") as? VString)?.raw ?: ""
         val packageName = (triggerData?.raw?.get("package_name") as? VString)?.raw ?: ""

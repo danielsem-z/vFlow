@@ -92,7 +92,7 @@ class SpeechToTextModule : BaseModule() {
 
         val ENGINE_INPUT_DEFINITION = InputDefinition(
             id = "engine",
-            name = "识别引擎",
+            name = "Recognition Engine",
             nameStringRes = R.string.param_vflow_device_speech_to_text_engine_name,
             staticType = ParameterType.ENUM,
             defaultValue = ENGINE_SYSTEM,
@@ -112,7 +112,7 @@ class SpeechToTextModule : BaseModule() {
         )
         val SYSTEM_LANGUAGE_INPUT_DEFINITION = InputDefinition(
             id = "language",
-            name = "语言",
+            name = "Language",
             nameStringRes = R.string.param_vflow_device_speech_to_text_language_name,
             staticType = ParameterType.ENUM,
             defaultValue = LANGUAGE_AUTO,
@@ -125,7 +125,7 @@ class SpeechToTextModule : BaseModule() {
         )
         val SHERPA_LANGUAGE_INPUT_DEFINITION = InputDefinition(
             id = SHERPA_LANGUAGE_INPUT_ID,
-            name = "语言",
+            name = "Language",
             nameStringRes = R.string.param_vflow_device_speech_to_text_language_name,
             staticType = ParameterType.ENUM,
             defaultValue = LANGUAGE_AUTO,
@@ -138,7 +138,7 @@ class SpeechToTextModule : BaseModule() {
         )
         val AUTO_START_INPUT_DEFINITION = InputDefinition(
             id = AUTO_START_INPUT_ID,
-            name = "自动开始",
+            name = "Auto Start",
             nameStringRes = R.string.param_vflow_device_speech_to_text_auto_start_name,
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
@@ -148,7 +148,7 @@ class SpeechToTextModule : BaseModule() {
         )
         val AUTO_SEND_INPUT_DEFINITION = InputDefinition(
             id = AUTO_SEND_INPUT_ID,
-            name = "自动发送",
+            name = "Auto Send",
             nameStringRes = R.string.param_vflow_device_speech_to_text_auto_send_name,
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
@@ -173,9 +173,9 @@ class SpeechToTextModule : BaseModule() {
     override val id = "vflow.device.speech_to_text"
 
     override val metadata = ActionMetadata(
-        name = "语音转文字",
+        name = "Speech to Text",
         nameStringRes = R.string.module_vflow_device_speech_to_text_name,
-        description = "弹出按住说话的悬浮输入界面，实时将语音转成文本。",
+        description = "Show a hold-to-talk overlay and transcribe speech to text in real time.",
         descriptionStringRes = R.string.module_vflow_device_speech_to_text_desc,
         iconRes = R.drawable.rounded_text_to_speech_24,
         category = "应用与系统",
@@ -220,7 +220,7 @@ class SpeechToTextModule : BaseModule() {
         ENGINE_INPUT_DEFINITION,
         InputDefinition(
             id = "prompt",
-            name = "提示信息",
+            name = "Prompt",
             nameStringRes = R.string.param_vflow_device_speech_to_text_prompt_name,
             staticType = ParameterType.STRING,
             defaultValue = appContext.getString(R.string.param_vflow_device_speech_to_text_prompt_default),
@@ -231,7 +231,7 @@ class SpeechToTextModule : BaseModule() {
         SHERPA_LANGUAGE_INPUT_DEFINITION,
         InputDefinition(
             id = "preferOffline",
-            name = "离线识别",
+            name = "Offline Recognition",
             nameStringRes = R.string.param_vflow_device_speech_to_text_prefer_offline_name,
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,

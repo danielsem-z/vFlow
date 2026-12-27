@@ -30,8 +30,8 @@ class WifiModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_wifi_name,
         descriptionStringRes = R.string.module_vflow_system_wifi_desc,
-        name = "Wi-Fi 设置",  // Fallback
-        description = "开启、关闭或切换Wi-Fi状态。",  // Fallback
+        name = "Wi-Fi Settings",  // Fallback
+        description = "Turn on, off, or toggle Wi-Fi state.",  // Fallback
         iconRes = R.drawable.rounded_android_wifi_3_bar_24,
         category = "应用与系统",
         categoryId = "device"
@@ -58,7 +58,7 @@ class WifiModule : BaseModule() {
         InputDefinition(
             id = "state",
             nameStringRes = R.string.param_vflow_system_wifi_state_name,
-            name = "状态",  // Fallback
+            name = "State",  // Fallback
             staticType = ParameterType.ENUM,
             defaultValue = STATE_TOGGLE,
             options = stateOptions,
@@ -80,7 +80,7 @@ class WifiModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_wifi_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_wifi_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -101,7 +101,7 @@ class WifiModule : BaseModule() {
         val stateInput = getInputs().first { it.id == "state" }
         val rawState = context.getVariableAsString("state", STATE_TOGGLE)
         val state = stateInput.normalizeEnumValue(rawState) ?: rawState
-        onProgress(ProgressUpdate("正在尝试 $state Wi-Fi..."))
+        onProgress(ProgressUpdate("Trying $state Wi-Fi..."))
 
         // 1. 优先尝试 Shell (Root 或 Shizuku)
         // 这样即使在 Android 10+ 也能静默操作
@@ -110,11 +110,11 @@ class WifiModule : BaseModule() {
             STATE_ON -> true
             STATE_OFF -> false
             STATE_TOGGLE -> !wifiManager.isWifiEnabled
-            else -> return ExecutionResult.Failure("参数错误", "无效的状态: $state")
+            else -> return ExecutionResult.Failure("Parameter error", "Invalid state: $state")
         }
         val command = if (targetState) "svc wifi enable" else "svc wifi disable"
 
-        onProgress(ProgressUpdate("尝试通过 Shell 执行..."))
+        onProgress(ProgressUpdate("Trying through Shell..."))
         val shellResult = ShellManager.execShellCommand(appContext, command, ShellManager.ShellMode.AUTO)
 
         if (!shellResult.startsWith("Error")) {
@@ -126,7 +126,7 @@ class WifiModule : BaseModule() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             // Android 10 及以上版本，打开设置面板
-            onProgress(ProgressUpdate("Shell 不可用，正在打开设置面板..."))
+            onProgress(ProgressUpdate("Shell unavailable, opening settings panel..."))
             val intent = Intent(Settings.Panel.ACTION_WIFI).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             appContext.startActivity(intent)
             return ExecutionResult.Success(mapOf("success" to VBoolean(true)))

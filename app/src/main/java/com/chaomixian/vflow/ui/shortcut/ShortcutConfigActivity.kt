@@ -157,10 +157,10 @@ class ShortcutConfigActivity : BaseActivity() {
             selectedIconRes = customImagePath
             iconAdapter.setCustomImage(customImagePath!!)
 
-            Toast.makeText(this, "图片已选择", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Image selected", Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             android.util.Log.w("ShortcutConfigActivity", "Failed to select shortcut image", e)
-            Toast.makeText(this, "图片选择失败: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Failed to choose image: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 

@@ -24,8 +24,8 @@ class SleepScreenModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_sleep_screen_name,
         descriptionStringRes = R.string.module_vflow_system_sleep_screen_desc,
-        name = "息屏",  // Fallback
-        description = "关闭屏幕，使设备进入息屏状态。需要 Shizuku 或 Root 权限。",  // Fallback
+        name = "Sleep Screen",  // Fallback
+        description = "Turn off screen to put device in sleep mode. Requires Shizuku or Root permission.",  // Fallback
         iconRes = R.drawable.rounded_brightness_5_24,
         category = "应用与系统",
         categoryId = "device"
@@ -45,13 +45,13 @@ class SleepScreenModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_sleep_screen_success_name
         ),
         OutputDefinition(
             id = "screen_off",
-            name = "屏幕是否关闭",  // Fallback
+            name = "Screen Off",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_sleep_screen_screen_off_name
         )
@@ -65,7 +65,7 @@ class SleepScreenModule : BaseModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("正在关闭屏幕..."))
+        onProgress(ProgressUpdate("Turning off screen..."))
 
         return try {
             val appContext = context.applicationContext
@@ -85,13 +85,13 @@ class SleepScreenModule : BaseModule() {
             } else {
                 ExecutionResult.Failure(
                     appContext.getString(R.string.error_vflow_system_sleep_screen_failed),
-                    "无法关闭屏幕，请检查 Shizuku 或 Root 权限。"
+                    "Could not turn the screen off, check Shizuku or root."
                 )
             }
         } catch (e: Exception) {
             ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_sleep_screen_exec_failed),
-                e.localizedMessage ?: "发生未知错误"
+                e.localizedMessage ?: "Unknown error occurred"
             )
         }
     }
@@ -112,7 +112,7 @@ class SleepScreenModule : BaseModule() {
             }
         }
 
-        onProgress(ProgressUpdate("屏幕已关闭"))
+        onProgress(ProgressUpdate("Screen turned off"))
         return true
     }
 }

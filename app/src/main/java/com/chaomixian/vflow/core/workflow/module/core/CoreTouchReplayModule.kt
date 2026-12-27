@@ -25,9 +25,9 @@ class CoreTouchReplayModule : BaseModule() {
 
     override val id = "vflow.core.touch_replay"
     override val metadata = ActionMetadata(
-        name = "触摸回放",  // Fallback
+        name = "Touch Replay",  // Fallback
         nameStringRes = R.string.module_vflow_core_touch_replay_name,
-        description = "回放录制的触摸操作序列，可调节回放速度",  // Fallback
+        description = "Replay recorded touch sequence, adjustable playback speed",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_touch_replay_desc,
         iconRes = R.drawable.rounded_all_out_24,
         category = "Core (Beta)",
@@ -43,7 +43,7 @@ class CoreTouchReplayModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "speed",
-            name = "回放速度",
+            name = "Playback Speed",
             staticType = ParameterType.NUMBER,
             defaultValue = 1.0,
             acceptsMagicVariable = false,
@@ -52,8 +52,8 @@ class CoreTouchReplayModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_touch_replay_success_name),
-        OutputDefinition("event_count", "事件数量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_touch_replay_event_count_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_touch_replay_success_name),
+        OutputDefinition("event_count", "Event Count", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_touch_replay_event_count_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

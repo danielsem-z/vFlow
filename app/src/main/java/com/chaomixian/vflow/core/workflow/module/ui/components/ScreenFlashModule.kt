@@ -23,8 +23,8 @@ class ScreenFlashModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_ui_screen_flash_name,
         descriptionStringRes = R.string.module_vflow_ui_screen_flash_desc,
-        name = "屏幕闪烁",
-        description = "在屏幕上显示一个全屏颜色闪烁效果，用于视觉提示。",
+        name = "Screen Flash",
+        description = "Show a fullscreen color flash on the screen as a visual cue.",
         iconRes = R.drawable.ic_screen_flash_24,
         category = "UI 组件",
         categoryId = "ui"
@@ -37,7 +37,7 @@ class ScreenFlashModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "color",
-            name = "颜色",
+            name = "Color",
             staticType = ParameterType.STRING,
             defaultValue = "#FFFF0000",
             acceptsMagicVariable = true,
@@ -47,7 +47,7 @@ class ScreenFlashModule : BaseModule() {
         ),
         InputDefinition(
             id = "fade_in_duration",
-            name = "淡入时长(ms)",
+            name = "Fade-in duration (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 300.0,
             isFolded = true,
@@ -55,7 +55,7 @@ class ScreenFlashModule : BaseModule() {
         ),
         InputDefinition(
             id = "hold_duration",
-            name = "持续时长(ms)",
+            name = "Hold duration (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 500.0,
             isFolded = true,
@@ -63,7 +63,7 @@ class ScreenFlashModule : BaseModule() {
         ),
         InputDefinition(
             id = "fade_out_duration",
-            name = "淡出时长(ms)",
+            name = "Fade-out duration (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 300.0,
             isFolded = true,
@@ -71,14 +71,14 @@ class ScreenFlashModule : BaseModule() {
         ),
         InputDefinition(
             id = "flash_count",
-            name = "闪烁次数",
+            name = "Flash count",
             staticType = ParameterType.NUMBER,
             defaultValue = 1.0,
             nameStringRes = R.string.param_vflow_ui_screen_flash_flash_count_name
         ),
         InputDefinition(
             id = "flash_interval",
-            name = "闪烁间隔(ms)",
+            name = "Flash interval (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 200.0,
             isFolded = true,
@@ -89,7 +89,7 @@ class ScreenFlashModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_ui_screen_flash_success_name
         )
@@ -100,7 +100,7 @@ class ScreenFlashModule : BaseModule() {
         val colorPill = PillUtil.createPillFromParam(color, getInputs().find { it.id == "color" })
         val count = (step.parameters["flash_count"] as? Number)?.toInt() ?: 1
         val countText = if (count > 1) " ×$count" else ""
-        return PillUtil.buildSpannable(context, "屏幕闪烁$countText: ", colorPill)
+        return PillUtil.buildSpannable(context, "Screen Flash$countText: ", colorPill)
     }
 
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
@@ -137,7 +137,7 @@ class ScreenFlashModule : BaseModule() {
         } catch (_: IllegalArgumentException) {
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_ui_screen_flash_invalid_color),
-                "无法解析颜色值: $colorStr"
+                "Could not parse the color: $colorStr"
             )
         }
 

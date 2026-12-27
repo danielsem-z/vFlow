@@ -61,10 +61,10 @@ data class GitHubRelease(
 
             when {
                 diffInDays == 0L -> "今天"
-                diffInDays == 1L -> "昨天"
-                diffInDays < 30L -> "${diffInDays}天前"
-                diffInDays < 365L -> "${diffInDays / 30}个月前"
-                else -> "${diffInDays / 365}年前"
+                diffInDays == 1L -> "Yesterday"
+                diffInDays < 30L -> "${diffInDays}days ago"
+                diffInDays < 365L -> "${diffInDays / 30}months ago"
+                else -> "${diffInDays / 365}years ago"
             }
         } catch (e: Exception) {
             publishedAt

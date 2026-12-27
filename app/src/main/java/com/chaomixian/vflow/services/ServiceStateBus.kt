@@ -60,7 +60,7 @@ object ServiceStateBus {
         _accessibilityConnection.value = AccessibilityConnection(isConnected = true)
         DebugLogger.d(
             "ServiceStateBus",
-            "无障碍服务状态更新: connected=true previous=${previousRef?.javaClass?.simpleName}@${previousRef?.let { Integer.toHexString(System.identityHashCode(it)) } ?: "null"} current=${service.javaClass.simpleName}@${Integer.toHexString(System.identityHashCode(service))}"
+            "Accessibility status: connected=true previous=${previousRef?.javaClass?.simpleName}@${previousRef?.let { Integer.toHexString(System.identityHashCode(it)) } ?: "null"} current=${service.javaClass.simpleName}@${Integer.toHexString(System.identityHashCode(service))}"
         )
         sendBroadcast(context, true)
     }
@@ -76,7 +76,7 @@ object ServiceStateBus {
         lastActivityPackageName = null
         DebugLogger.w(
             "ServiceStateBus",
-            "无障碍服务状态更新: connected=false previous=${previousRef?.javaClass?.simpleName}@${previousRef?.let { Integer.toHexString(System.identityHashCode(it)) } ?: "null"}"
+            "Accessibility status: connected=false previous=${previousRef?.javaClass?.simpleName}@${previousRef?.let { Integer.toHexString(System.identityHashCode(it)) } ?: "null"}"
         )
         sendBroadcast(context, false)
     }
@@ -86,7 +86,7 @@ object ServiceStateBus {
         if (currentService !== service) {
             DebugLogger.w(
                 "ServiceStateBus",
-                "忽略过期无障碍服务断开: stale=${service.javaClass?.simpleName}@${Integer.toHexString(System.identityHashCode(service))} current=${currentService?.javaClass?.simpleName}@${currentService?.let { Integer.toHexString(System.identityHashCode(it)) } ?: "null"}"
+                "Ignoring outdated accessibility disconnect: stale=${service.javaClass?.simpleName}@${Integer.toHexString(System.identityHashCode(service))} current=${currentService?.javaClass?.simpleName}@${currentService?.let { Integer.toHexString(System.identityHashCode(it)) } ?: "null"}"
             )
             return
         }

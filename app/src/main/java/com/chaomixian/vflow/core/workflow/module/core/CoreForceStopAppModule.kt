@@ -23,9 +23,9 @@ class CoreForceStopAppModule : BaseModule() {
 
     override val id = "vflow.core.force_stop_app"
     override val metadata = ActionMetadata(
-        name = "强制停止应用",  // Fallback
+        name = "Force Stop App",  // Fallback
         nameStringRes = R.string.module_vflow_core_force_stop_app_name,
-        description = "使用 vFlow Core 强制停止指定应用。",  // Fallback
+        description = "Use vFlow Core to force stop a specific app.",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_force_stop_app_desc,
         iconRes = R.drawable.rounded_stop_circle_24,
         category = "Core (Beta)",
@@ -45,7 +45,7 @@ class CoreForceStopAppModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "package_name",
-            name = "应用包名",  // Fallback
+            name = "Package Name",  // Fallback
             nameStringRes = R.string.param_vflow_core_force_stop_app_package_name_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -55,7 +55,7 @@ class CoreForceStopAppModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_force_stop_app_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_force_stop_app_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

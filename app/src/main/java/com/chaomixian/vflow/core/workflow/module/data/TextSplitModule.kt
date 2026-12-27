@@ -21,8 +21,8 @@ class TextSplitModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_text_split_name,
         descriptionStringRes = R.string.module_vflow_data_text_split_desc,
-        name = "文本分割",
-        description = "将文本按分隔符分割成列表。如果分隔符为空，则逐字符分割。",
+        name = "Text Split",
+        description = "Split text into a list using a delimiter. If delimiter is empty, split by character.",
         iconRes = R.drawable.rounded_convert_to_text_24,
         category = "数据",
         categoryId = "data"
@@ -45,7 +45,7 @@ class TextSplitModule : BaseModule() {
         InputDefinition(
             id = "text",
             nameStringRes = R.string.param_vflow_data_text_split_text_name,
-            name = "源文本",
+            name = "Source Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -54,7 +54,7 @@ class TextSplitModule : BaseModule() {
         InputDefinition(
             id = "delimiter",
             nameStringRes = R.string.param_vflow_data_text_split_delimiter_name,
-            name = "分隔符",
+            name = "Delimiter",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -66,7 +66,7 @@ class TextSplitModule : BaseModule() {
         OutputDefinition(
             id = "result",
             nameStringRes = R.string.output_vflow_data_text_split_result_name,
-            name = "结果列表",
+            name = "Result List",
             typeName = VTypeRegistry.LIST.id,
             listElementType = VTypeRegistry.STRING.id
         )
@@ -84,11 +84,11 @@ class TextSplitModule : BaseModule() {
         )
         return PillUtil.buildSpannable(
             context,
-            "分割: ",
+            "Split: ",
             textPill,
-            " 用 ",
+            "with",
             delimiterPill,
-            " 分隔"
+            " separator"
         )
     }
 
@@ -101,8 +101,8 @@ class TextSplitModule : BaseModule() {
 
         if (text.isEmpty()) {
             return ExecutionResult.Failure(
-                "参数错误",
-                "源文本不能为空"
+                "Parameter error",
+                "Source text cannot be empty"
             )
         }
 
@@ -113,7 +113,7 @@ class TextSplitModule : BaseModule() {
             text.split(delimiter).map { VString(it) }
         }
 
-        onProgress(ProgressUpdate("已将文本分割为 ${resultList.size} 项"))
+        onProgress(ProgressUpdate("Split the text into ${resultList.size} items"))
         return ExecutionResult.Success(mapOf("result" to VList(resultList)))
     }
 }

@@ -43,8 +43,8 @@ class WakeAndUnlockScreenModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_wake_and_unlock_screen_name,
         descriptionStringRes = R.string.module_vflow_system_wake_and_unlock_screen_desc,
-        name = "唤醒屏幕并解锁",
-        description = "点亮息屏状态的屏幕，并可选输入 PIN/密码完成解锁。图案和生物识别暂不支持，需要 Shizuku 或 Root 权限。",
+        name = "Wake Screen and Unlock",
+        description = "Wake up the screen and optionally enter a PIN or password to unlock. Pattern lock and biometrics are not supported. Requires Shizuku or Root permission.",
         iconRes = R.drawable.rounded_brightness_5_24,
         category = "应用与系统",
         categoryId = "device"
@@ -67,12 +67,12 @@ class WakeAndUnlockScreenModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = INPUT_UNLOCK_PASSWORD,
-            name = "锁屏密码",
+            name = "Lock Password / PIN",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = false,
             acceptsNamedVariable = false,
-            hint = "留空则仅尝试滑动解锁",
+            hint = "Leave empty to only try swipe unlock",
             nameStringRes = R.string.param_vflow_system_wake_and_unlock_screen_unlock_password_name,
             hintStringRes = R.string.hint_vflow_system_wake_and_unlock_screen_unlock_password
         )
@@ -81,13 +81,13 @@ class WakeAndUnlockScreenModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_wake_screen_success_name
         ),
         OutputDefinition(
             id = "screen_on",
-            name = "屏幕是否点亮",
+            name = "Screen On",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_wake_screen_screen_on_name
         )
@@ -158,7 +158,7 @@ class WakeAndUnlockScreenModule : BaseModule() {
         } catch (e: Exception) {
             ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_wake_and_unlock_screen_exec_failed),
-                e.localizedMessage ?: "发生未知错误"
+                e.localizedMessage ?: "Unknown error occurred"
             )
         }
     }

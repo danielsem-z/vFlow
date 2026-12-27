@@ -25,8 +25,8 @@ class ParseJsonModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_parse_json_name,
         descriptionStringRes = R.string.module_vflow_data_parse_json_desc,
-        name = "解析 JSON",
-        description = "从 JSON 文本中提取数据，支持路径语法（如 user.name、users.0.name）",
+        name = "Parse JSON",
+        description = "Extract data from JSON text, supports path syntax (e.g. user.name, users.0.name)",
         iconRes = R.drawable.rounded_file_json_24,
         category = "数据",
         categoryId = "data"
@@ -45,7 +45,7 @@ class ParseJsonModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "json",
-            name = "JSON 文本",
+            name = "JSON Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -55,7 +55,7 @@ class ParseJsonModule : BaseModule() {
         ),
         InputDefinition(
             id = "path",
-            name = "路径",
+            name = "Path",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -68,13 +68,13 @@ class ParseJsonModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "first_value",
-            name = "第一个匹配值",
+            name = "First Matched Value",
             typeName = VTypeRegistry.ANY.id,
             nameStringRes = R.string.output_vflow_data_parse_json_first_value_name
         ),
         OutputDefinition(
             id = "all_values",
-            name = "所有匹配值",
+            name = "All Matched Values",
             typeName = VTypeRegistry.LIST.id,
             nameStringRes = R.string.output_vflow_data_parse_json_all_values_name
         )
@@ -94,9 +94,9 @@ class ParseJsonModule : BaseModule() {
         if (VariableResolver.isComplex(rawJson)) {
             return PillUtil.buildSpannable(
                 context,
-                "使用",
+                "Use",
                 pathPill,
-                "解析 JSON",
+                "Parse JSON",
                 PillUtil.richTextPreview(rawJson)
             )
         }
@@ -109,9 +109,9 @@ class ParseJsonModule : BaseModule() {
 
         return PillUtil.buildSpannable(
             context,
-            "使用",
+            "Use",
             pathPill,
-            "解析 Json",
+            "Parse JSON",
             jsonPill
         )
     }
@@ -126,19 +126,19 @@ class ParseJsonModule : BaseModule() {
 
         if (json.isBlank()) {
             return ExecutionResult.Failure(
-                "参数错误",
-                "JSON 文本不能为空"
+                "Parameter error",
+                "JSON text cannot be empty"
             )
         }
 
         if (path.isBlank()) {
             return ExecutionResult.Failure(
-                "参数错误",
-                "路径不能为空"
+                "Parameter error",
+                "Path cannot be empty"
             )
         }
 
-        onProgress(ProgressUpdate("正在解析 JSON..."))
+        onProgress(ProgressUpdate("Parsing JSON..."))
 
         try {
             // 解析 JSON
@@ -147,8 +147,8 @@ class ParseJsonModule : BaseModule() {
                 json.trim().startsWith("[") -> JSONArray(json)
                 else -> {
                     return ExecutionResult.Failure(
-                        "解析失败",
-                        "JSON 格式错误：必须以 { 或 [ 开头"
+                        "Parse Failed",
+                        "Invalid JSON: must start with { or ["
                     )
                 }
             }
@@ -165,7 +165,7 @@ class ParseJsonModule : BaseModule() {
             val firstValue = VObjectFactory.from(firstRawValue)
             val allVObjects = allRawValues.map { VObjectFactory.from(it) }
 
-            onProgress(ProgressUpdate("解析完成，找到 ${allRawValues.size} 个匹配项"))
+            onProgress(ProgressUpdate("Parsing finished, found ${allRawValues.size} matches"))
 
             return ExecutionResult.Success(mapOf(
                 "first_value" to firstValue,
@@ -174,8 +174,8 @@ class ParseJsonModule : BaseModule() {
 
         } catch (e: Exception) {
             return ExecutionResult.Failure(
-                "解析失败",
-                "JSON 解析错误: ${e.message}"
+                "Parse Failed",
+                "JSON parse error: ${e.message}"
             )
         }
     }

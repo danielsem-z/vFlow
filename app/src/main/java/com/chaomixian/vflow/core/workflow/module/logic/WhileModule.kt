@@ -22,8 +22,8 @@ class WhileModule : BaseBlockModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_while_start_name,
         descriptionStringRes = R.string.module_vflow_logic_while_start_desc,
-        name = "条件循环",
-        description = "满足条件时重复执行循环体",
+        name = "Conditional Loop",
+        description = "Repeat the loop body while the condition is met",
         iconRes = R.drawable.rounded_repeat_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -130,14 +130,14 @@ class WhileModule : BaseBlockModule() {
 
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition(id = "input1", nameStringRes = R.string.param_vflow_logic_while_start_input1_name, name = "输入", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.BOOLEAN.id, VTypeRegistry.NUMBER.id, VTypeRegistry.STRING.id, VTypeRegistry.DICTIONARY.id, VTypeRegistry.LIST.id, VTypeRegistry.SCREEN_ELEMENT.id)),
+        InputDefinition(id = "input1", nameStringRes = R.string.param_vflow_logic_while_start_input1_name, name = "Input", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.BOOLEAN.id, VTypeRegistry.NUMBER.id, VTypeRegistry.STRING.id, VTypeRegistry.DICTIONARY.id, VTypeRegistry.LIST.id, VTypeRegistry.SCREEN_ELEMENT.id)),
         InputDefinition(id = "operator", nameStringRes = R.string.param_vflow_logic_while_start_operator_name, name = "条件", staticType = ParameterType.ENUM, defaultValue = OP_EXISTS, options = ALL_OPERATORS, acceptsMagicVariable = false, optionsStringRes = CONDITION_OPERATOR_OPTION_RES_IDS, legacyValueMap = CONDITION_OPERATOR_LEGACY_MAP),
-        InputDefinition(id = "value1", nameStringRes = R.string.param_vflow_logic_while_start_value1_name, name = "比较值 1", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.STRING.id, VTypeRegistry.NUMBER.id, VTypeRegistry.BOOLEAN.id)),
-        InputDefinition(id = "value2", nameStringRes = R.string.param_vflow_logic_while_start_value2_name, name = "比较值 2", staticType = ParameterType.NUMBER, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id))
+        InputDefinition(id = "value1", nameStringRes = R.string.param_vflow_logic_while_start_value1_name, name = "Compare Value 1", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.STRING.id, VTypeRegistry.NUMBER.id, VTypeRegistry.BOOLEAN.id)),
+        InputDefinition(id = "value2", nameStringRes = R.string.param_vflow_logic_while_start_value2_name, name = "Compare Value 2", staticType = ParameterType.NUMBER, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id))
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", nameStringRes = R.string.output_vflow_logic_while_start_result_name, name = "条件结果", typeName = VTypeRegistry.BOOLEAN.id)
+        OutputDefinition("result", nameStringRes = R.string.output_vflow_logic_while_start_result_name, name = "Condition Result", typeName = VTypeRegistry.BOOLEAN.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -201,13 +201,13 @@ class WhileModule : BaseBlockModule() {
 
         // 使用 ConditionEvaluator
         val result = ConditionEvaluator.evaluateCondition(input1, operator, value1, value2)
-        onProgress(ProgressUpdate("条件判断: $result (操作: $operator)"))
+        onProgress(ProgressUpdate("Condition: $result (action: $operator)"))
 
         if (result) {
-            onProgress(ProgressUpdate("条件为真，进入循环体。"))
+            onProgress(ProgressUpdate("Condition is true, entering the loop."))
             return ExecutionResult.Success(mapOf("result" to VBoolean(true)))
         } else {
-            onProgress(ProgressUpdate("条件为假，跳出循环。"))
+            onProgress(ProgressUpdate("Condition is false, leaving the loop."))
             // 使用 BlockNavigator
             val jumpTo = BlockNavigator.findNextBlockPosition(
                 context.allSteps,
@@ -219,7 +219,7 @@ class WhileModule : BaseBlockModule() {
                 return ExecutionResult.Signal(ExecutionSignal.Jump(jumpTo + 1))
             }
         }
-        return ExecutionResult.Failure("执行错误", "找不到配对的结束循环块")
+        return ExecutionResult.Failure("Execution Error", "Matching end-of-loop block not found")
     }
 
     /**
@@ -245,7 +245,7 @@ class EndWhileModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_while_end_name,
         descriptionStringRes = R.string.module_vflow_logic_while_end_desc,
-        name = "结束循环",
+        name = "End Loop",
         description = "",
         iconRes = R.drawable.ic_control_flow,
         category = "逻辑控制",
@@ -263,7 +263,7 @@ class EndWhileModule : BaseModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("循环体执行完毕，返回到循环起点。"))
+        onProgress(ProgressUpdate("Loop body finished, returning to the start of the loop."))
 
         // 使用 BlockNavigator
         val whilePc = BlockNavigator.findBlockStartPosition(context.allSteps, context.currentStepIndex, WHILE_START_ID)
@@ -273,7 +273,7 @@ class EndWhileModule : BaseModule() {
             ExecutionResult.Signal(ExecutionSignal.Jump(whilePc))
         } else {
             // 理论上不应发生，但作为保护
-            ExecutionResult.Failure("执行错误", "找不到配对的 '条件循环' 模块")
+            ExecutionResult.Failure("Execution Error", "Matching 'While loop' module not found")
         }
     }
 }

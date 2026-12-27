@@ -42,7 +42,7 @@ class CreateVariableModule : BaseModule() {
         val TYPE_INPUT_DEFINITION = InputDefinition(
             id = "type",
             nameStringRes = R.string.param_vflow_variable_create_type_name,
-            name = "变量类型",
+            name = "Variable Type",
             staticType = ParameterType.ENUM,
             defaultValue = TYPE_STRING,
             options = TYPE_OPTIONS,
@@ -95,8 +95,8 @@ class CreateVariableModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_variable_create_name,
         descriptionStringRes = R.string.module_vflow_variable_create_desc,
-        name = "创建变量",
-        description = "创建一个新的变量，可选择为其命名以便后续修改或读取。",
+        name = "Create Variable",
+        description = "Create a new variable, optionally name it for later modification or reading",
         iconRes = R.drawable.rounded_add_24,
         category = "数据",
         categoryId = "data"
@@ -117,12 +117,12 @@ class CreateVariableModule : BaseModule() {
     override val uiProvider: ModuleUIProvider? = VariableModuleUIProvider(TYPE_OPTIONS)
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition("variableName", "变量名称 (可选)", ParameterType.STRING, defaultValue = "", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_variable_create_variableName_name),
+        InputDefinition("variableName", "Variable Name (Optional)", ParameterType.STRING, defaultValue = "", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_variable_create_variableName_name),
         TYPE_INPUT_DEFINITION,
         InputDefinition(
             id = "value",
             nameStringRes = R.string.param_vflow_variable_create_value_name,
-            name = "值",
+            name = "Value",
             staticType = ParameterType.ANY,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -147,7 +147,7 @@ class CreateVariableModule : BaseModule() {
         return listOf(
             OutputDefinition(
                 id = "variable",
-                name = "变量值",
+                name = "Variable Value",
                 nameStringRes = R.string.output_vflow_variable_create_variable_name,
                 typeName = outputTypeName
             )
@@ -223,7 +223,7 @@ class CreateVariableModule : BaseModule() {
             val count = allSteps.count {
                 it.id != step.id && it.moduleId == this.id && (it.parameters["variableName"] as? String) == variableName
             }
-            if (count > 0) return ValidationResult(false, "变量名 '$variableName' 已存在，请使用其他名称。")
+            if (count > 0) return ValidationResult(false, "Variable name '$variableName' already exists, use another name.")
         }
         return ValidationResult(true)
     }
@@ -315,15 +315,15 @@ class CreateVariableModule : BaseModule() {
             }
 
             if (existingVar !is VNull) {
-                return ExecutionResult.Failure("命名冲突", "变量 '$variableName' 已存在。")
+                return ExecutionResult.Failure("Naming Conflict", "Variable '$variableName' already exists.")
             }
 
             if (globalVariableName != null) {
                 context.setGlobalVariable(globalVariableName, variable)
-                onProgress(ProgressUpdate("已创建全局变量 '$globalVariableName'"))
+                onProgress(ProgressUpdate("Created global variable '$globalVariableName'"))
             } else {
                 context.setVariable(variableName, variable)
-                onProgress(ProgressUpdate("已创建命名变量 '$variableName'"))
+                onProgress(ProgressUpdate("Created named variable '$variableName'"))
             }
         }
 

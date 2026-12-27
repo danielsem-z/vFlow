@@ -33,7 +33,7 @@ class AIModule : BaseModule() {
 
         val PROVIDER_INPUT_DEFINITION = InputDefinition(
             "provider",
-            "服务商",
+            "Provider",
             ParameterType.ENUM,
             PROVIDER_OPENAI,
             options = listOf(PROVIDER_OPENAI, PROVIDER_DEEPSEEK, PROVIDER_CUSTOM),
@@ -54,9 +54,9 @@ class AIModule : BaseModule() {
 
     override val id = "vflow.ai.completion"
     override val metadata = ActionMetadata(
-        name = "AI 对话",  // Fallback
+        name = "AI Chat",  // Fallback
         nameStringRes = R.string.module_vflow_ai_completion_name,
-        description = "调用大模型 API (OpenAI/DeepSeek) 进行智能对话。",  // Fallback
+        description = "Call LLM API (OpenAI/DeepSeek) for intelligent conversation.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ai_completion_desc,
         iconRes = R.drawable.rounded_hexagon_nodes_24,
         category = "网络",
@@ -71,17 +71,17 @@ class AIModule : BaseModule() {
         PROVIDER_INPUT_DEFINITION,
         InputDefinition("base_url", "Base URL", ParameterType.STRING, "https://api.openai.com/v1", nameStringRes = R.string.param_vflow_network_ai_base_url),
         InputDefinition("api_key", "API Key", ParameterType.STRING, "", nameStringRes = R.string.param_vflow_network_ai_api_key),
-        InputDefinition("model", "模型", ParameterType.STRING, "gpt-3.5-turbo", nameStringRes = R.string.param_vflow_network_ai_model),
-        InputDefinition("prompt", "提示词", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_network_ai_prompt),
-        InputDefinition("system_prompt", "系统提示词", ParameterType.STRING, "You are a helpful assistant.", nameStringRes = R.string.param_vflow_network_ai_system_prompt),
-        InputDefinition("temperature", "随机性", ParameterType.NUMBER, 0.7, nameStringRes = R.string.param_vflow_network_ai_temperature),
+        InputDefinition("model", "Models", ParameterType.STRING, "gpt-3.5-turbo", nameStringRes = R.string.param_vflow_network_ai_model),
+        InputDefinition("prompt", "Instruction", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_network_ai_prompt),
+        InputDefinition("system_prompt", "System prompt", ParameterType.STRING, "You are a helpful assistant.", nameStringRes = R.string.param_vflow_network_ai_system_prompt),
+        InputDefinition("temperature", "Temperature", ParameterType.NUMBER, 0.7, nameStringRes = R.string.param_vflow_network_ai_temperature),
     ) + moduleProxyInputDefinitions() + listOf(
-        InputDefinition("show_advanced", "显示高级", ParameterType.BOOLEAN, false, isHidden = true, nameStringRes = R.string.param_vflow_network_ai_show_advanced)
+        InputDefinition("show_advanced", "Show Advanced", ParameterType.BOOLEAN, false, isHidden = true, nameStringRes = R.string.param_vflow_network_ai_show_advanced)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", "回答内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_ai_completion_result_name),
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_ai_completion_success_name)
+        OutputDefinition("result", "Response Content", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_ai_completion_result_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_ai_completion_success_name)
     )
 
     // 摘要显示逻辑
@@ -123,8 +123,8 @@ class AIModule : BaseModule() {
             context
         )
 
-        if (apiKey.isBlank()) return ExecutionResult.Failure("配置错误", "API Key 不能为空")
-        if (prompt.isBlank()) return ExecutionResult.Failure("配置错误", "提示词不能为空")
+        if (apiKey.isBlank()) return ExecutionResult.Failure("Configuration Error", "API Key cannot be empty")
+        if (prompt.isBlank()) return ExecutionResult.Failure("Configuration Error", "Prompt cannot be empty")
 
         // 准备网络请求
         val client = applyProxyIfConfigured(
@@ -162,7 +162,7 @@ class AIModule : BaseModule() {
             .post(requestBody)
             .build()
 
-        onProgress(ProgressUpdate("正在思考 ($model)..."))
+        onProgress(ProgressUpdate("Thinking ($model)..."))
 
         return withContext(Dispatchers.IO) {
             try {
@@ -171,11 +171,11 @@ class AIModule : BaseModule() {
 
                 if (!response.isSuccessful) {
                     val errorMsg = "HTTP ${response.code}: $responseStr"
-                    return@withContext ExecutionResult.Failure("请求失败", errorMsg)
+                    return@withContext ExecutionResult.Failure("Request Failed", errorMsg)
                 }
 
                 if (responseStr.isNullOrBlank()) {
-                    return@withContext ExecutionResult.Failure("响应为空", "服务器返回了空内容")
+                    return@withContext ExecutionResult.Failure("Empty Response", "Server returned empty content")
                 }
 
                 // 5. 解析响应
@@ -192,14 +192,14 @@ class AIModule : BaseModule() {
                             "success" to VBoolean(true)
                         ))
                     } else {
-                        ExecutionResult.Failure("解析失败", "响应格式不符合预期: message.content 不存在")
+                        ExecutionResult.Failure("Parse Failed", "Unexpected response format: message.content is missing")
                     }
                 } else {
-                    ExecutionResult.Failure("解析失败", "无法从响应中提取回答: $responseStr")
+                    ExecutionResult.Failure("Parse Failed", "Could not extract the answer from the response: $responseStr")
                 }
 
             } catch (e: Exception) {
-                ExecutionResult.Failure("网络异常", e.message ?: "未知错误")
+                ExecutionResult.Failure("Network Error", e.message ?: "Unknown error")
             }
         }
     }

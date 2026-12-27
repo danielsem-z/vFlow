@@ -28,8 +28,8 @@ class FindTextUntilSnippet : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_snippet_find_until_name,
         descriptionStringRes = R.string.module_vflow_snippet_find_until_desc,
-        name = "查找直到",
-        description = "在屏幕上循环查找指定的文本，直到找到为止。",
+        name = "Find Until",
+        description = "Continuously find specified text on screen until found",
         iconRes = R.drawable.rounded_search_24,
         category = "模板",
         categoryId = "template"
@@ -39,7 +39,7 @@ class FindTextUntilSnippet : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "targetText",
-            name = "目标文本",
+            name = "Target Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -47,7 +47,7 @@ class FindTextUntilSnippet : BaseModule() {
         ),
         InputDefinition(
             id = "delay",
-            name = "延迟（毫秒）",
+            name = "Delay (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 1000L,
             acceptsMagicVariable = false
@@ -58,7 +58,7 @@ class FindTextUntilSnippet : BaseModule() {
         return listOf(
             OutputDefinition(
                 "result",
-                "找到的元素",
+                "Found Element",
                 VTypeRegistry.SCREEN_ELEMENT.id
             )
         )

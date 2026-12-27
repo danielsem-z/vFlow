@@ -22,9 +22,9 @@ class CoreScreenStatusModule : BaseModule() {
 
     override val id = "vflow.core.screen_status"
     override val metadata = ActionMetadata(
-        name = "读取屏幕状态",  // Fallback
+        name = "Read Screen Status",  // Fallback
         nameStringRes = R.string.module_vflow_core_screen_status_name,
-        description = "使用 vFlow Core 获取屏幕是否已唤醒，以及系统是否已解锁。",  // Fallback
+        description = "Read whether the screen is awake and whether the device is unlocked using vFlow Core",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_screen_status_desc,
         iconRes = R.drawable.rounded_fullscreen_portrait_24,
         category = "Core (Beta)",
@@ -43,9 +43,9 @@ class CoreScreenStatusModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = emptyList()
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("enabled", "屏幕状态", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_screen_status_enabled_name),
-        OutputDefinition("screen_on", "屏幕是否已唤醒", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_screen_status_screen_on_name),
-        OutputDefinition("unlocked", "系统是否已解锁", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_screen_status_unlocked_name)
+        OutputDefinition("enabled", "Screen Status", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_screen_status_enabled_name),
+        OutputDefinition("screen_on", "Screen Awake", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_screen_status_screen_on_name),
+        OutputDefinition("unlocked", "System Unlocked", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_screen_status_unlocked_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -62,8 +62,8 @@ class CoreScreenStatusModule : BaseModule() {
         }
         if (!connected) {
             return ExecutionResult.Failure(
-                "Core 未连接",
-                "vFlow Core 服务未运行。请确保已授予 Shizuku 或 Root 权限。"
+                "Core Not Connected",
+                "vFlow Core service not running. Please ensure Shizuku or Root permission is granted."
             )
         }
 

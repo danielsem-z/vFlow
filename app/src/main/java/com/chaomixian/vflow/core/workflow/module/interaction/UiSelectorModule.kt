@@ -46,9 +46,9 @@ class UiSelectorModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_interaction_ui_selector_name,
         descriptionStringRes = R.string.module_vflow_interaction_ui_selector_desc,
-        name = "UI选择器",
-        description = "使用 GKD selector 语法查找屏幕控件。" +
-                "支持复杂的选择器表达式，包括属性匹配、连接操作符、逻辑运算等",
+        name = "UI Selector",
+        description = "Finds screen widgets with the GKD selector syntax. " +
+                "Supports complex selectors with attribute matching, combinators and logical operators",
         iconRes = R.drawable.rounded_feature_search_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -57,12 +57,12 @@ class UiSelectorModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "selector",
-            "选择器表达式",
+            "Selector Expression",
             ParameterType.STRING,
             "",
             acceptsMagicVariable = true,
             supportsRichText = true,
-            hint = "如: @TextView[text='设置']",
+            hint = "e.g. @TextView[text='Settings']",
             nameStringRes = R.string.param_vflow_interaction_ui_selector_selector_name,
             hintStringRes = R.string.hint_vflow_interaction_ui_selector_selector
         ),
@@ -94,11 +94,11 @@ class UiSelectorModule : BaseModule() {
         ),
         InputDefinition(
             "depth_limit",
-            "最大深度",
+            "Depth Limit",
             ParameterType.NUMBER,
             50,
             acceptsMagicVariable = true,
-            hint = "默认 50，范围 1-200",
+            hint = "Default 50, range 1-200",
             isFolded = true,
             nameStringRes = R.string.param_vflow_interaction_ui_selector_depth_limit_name,
             hintStringRes = R.string.hint_vflow_interaction_ui_selector_depth_limit
@@ -106,12 +106,12 @@ class UiSelectorModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_success_name),
-        OutputDefinition("found", "是否找到", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_found_name),
-        OutputDefinition("count", "找到数量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_count_name),
-        OutputDefinition("element", "选中的控件", VTypeRegistry.SCREEN_ELEMENT.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_element_name),
-        OutputDefinition("all_elements", "所有控件", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.SCREEN_ELEMENT.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_all_elements_name),
-        OutputDefinition("all_text", "所有文本", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_all_text_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_success_name),
+        OutputDefinition("found", "Found", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_found_name),
+        OutputDefinition("count", "Count", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_count_name),
+        OutputDefinition("element", "Selected Element", VTypeRegistry.SCREEN_ELEMENT.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_element_name),
+        OutputDefinition("all_elements", "All Elements", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.SCREEN_ELEMENT.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_all_elements_name),
+        OutputDefinition("all_text", "All Text", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_ui_selector_all_text_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -145,7 +145,7 @@ class UiSelectorModule : BaseModule() {
     ): ExecutionResult {
         // 1. 获取服务
         val service = context.services.get(VFlowAccessibilityService::class)
-            ?: return ExecutionResult.Failure("服务不可用", "无障碍服务未启动")
+            ?: return ExecutionResult.Failure("Service Unavailable", "Accessibility service not started")
 
         // 2. 解析参数
         val inputsById = getInputs().associateBy { it.id }
@@ -157,7 +157,7 @@ class UiSelectorModule : BaseModule() {
 
         // 3. 验证参数
         if (selectorString.isNullOrBlank()) {
-            return ExecutionResult.Failure("参数错误", "选择器表达式不能为空")
+            return ExecutionResult.Failure("Parameter error", "Selector cannot be empty")
         }
 
         // 4. 解析选择器
@@ -169,14 +169,14 @@ class UiSelectorModule : BaseModule() {
             parsed
         } catch (e: Exception) {
             DebugLogger.e("UiSelectorModule", "选择器解析失败: ${e.message}", e)
-            return ExecutionResult.Failure("选择器语法错误", "无法解析: ${e.message}")
+            return ExecutionResult.Failure("Selector syntax error", "Could not parse: ${e.message}")
         }
 
-        onProgress(ProgressUpdate("正在查找控件..."))
+        onProgress(ProgressUpdate("Searching for elements..."))
 
         // 5. 获取根节点
         val rootNode = service.rootInActiveWindow
-            ?: return ExecutionResult.Failure("无法访问屏幕", "无法获取当前界面")
+            ?: return ExecutionResult.Failure("Could not access the screen", "Could not get the current screen")
 
         // 6. 查找匹配节点
         val transform = createTransform()
@@ -222,8 +222,8 @@ class UiSelectorModule : BaseModule() {
             // 7. 处理结果
             if (allElements.isEmpty()) {
                 return ExecutionResult.Failure(
-                    "未找到控件",
-                    "选择器 '$selectorString' 未匹配到任何控件 (总节点数: $totalNodes)",
+                    "Element Not Found",
+                    "Selector '$selectorString' matched no widgets (total nodes: $totalNodes)",
                     partialOutputs = mapOf(
                         "success" to VBoolean(false),
                         "found" to VBoolean(false),
@@ -240,7 +240,7 @@ class UiSelectorModule : BaseModule() {
                 element.text ?: element.contentDescription
             }
 
-            onProgress(ProgressUpdate("找到 ${allElements.size} 个控件"))
+            onProgress(ProgressUpdate("Found ${allElements.size} widgets"))
 
             return ExecutionResult.Success(mapOf(
                 "success" to VBoolean(true),
@@ -252,7 +252,7 @@ class UiSelectorModule : BaseModule() {
             ))
 
         } catch (e: Exception) {
-            return ExecutionResult.Failure("查找失败", e.localizedMessage ?: "发生了未知错误")
+            return ExecutionResult.Failure("Search Failed", e.localizedMessage ?: "Unknown error occurred")
         }
     }
 

@@ -55,9 +55,9 @@ import java.util.UUID
 class CreateFloatWindowModule : BaseBlockModule() {
     override val id = FLOAT_WIN_START_ID
     override val metadata = ActionMetadata(
-        name = "创建悬浮窗",  // Fallback
+        name = "Create Float Window",  // Fallback
         nameStringRes = R.string.module_vflow_ui_float_start_name,
-        description = "开始定义悬浮窗布局。",  // Fallback
+        description = "Start defining float window layout.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_float_start_desc,
         iconRes = R.drawable.rounded_activity_zone_24,
         category = "UI 组件",
@@ -67,11 +67,11 @@ class CreateFloatWindowModule : BaseBlockModule() {
     override val pairingId = FLOAT_WIN_PAIRING
 
     override fun getInputs() = listOf(
-        InputDefinition("title", "标题", ParameterType.STRING, "", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_float_start_title_name),
-        InputDefinition("width", "宽度 (dp)", ParameterType.NUMBER, 300, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_float_start_width_name),
-        InputDefinition("height", "高度 (dp)", ParameterType.NUMBER, 400, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_float_start_height_name),
-        InputDefinition("alpha", "透明度 (0.0-1.0)", ParameterType.NUMBER, 0.95, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_float_start_alpha_name),
-        InputDefinition("destroy_on_exit", "退出随即销毁页面", ParameterType.BOOLEAN, true, nameStringRes = R.string.param_vflow_ui_float_start_destroy_on_exit_name)
+        InputDefinition("title", "Title", ParameterType.STRING, "", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_float_start_title_name),
+        InputDefinition("width", "Width (dp)", ParameterType.NUMBER, 300, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_float_start_width_name),
+        InputDefinition("height", "Height (dp)", ParameterType.NUMBER, 400, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_float_start_height_name),
+        InputDefinition("alpha", "Opacity (0.0-1.0)", ParameterType.NUMBER, 0.95, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_ui_float_start_alpha_name),
+        InputDefinition("destroy_on_exit", "Destroy page on exit", ParameterType.BOOLEAN, true, nameStringRes = R.string.param_vflow_ui_float_start_destroy_on_exit_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep) =
@@ -115,9 +115,9 @@ class CreateFloatWindowModule : BaseBlockModule() {
 class ShowFloatWindowModule : BaseModule() {
     override val id = FLOAT_WIN_SHOW_ID
     override val metadata = ActionMetadata(
-        name = "显示悬浮窗 (事件循环)",  // Fallback
+        name = "Show Float Window (Event Loop)",  // Fallback
         nameStringRes = R.string.module_vflow_ui_float_show_name,
-        description = "悬浮窗定义结束，启动悬浮窗并开始监听事件。",  // Fallback
+        description = "Float window definition complete, launch float window and start listening for events.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_float_show_desc,
         iconRes = R.drawable.rounded_play_arrow_24,
         category = "UI 组件",
@@ -129,7 +129,7 @@ class ShowFloatWindowModule : BaseModule() {
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
         val sessionId = context.getVariableAsString(KEY_UI_SESSION_ID).ifEmpty {
-            return ExecutionResult.Failure("错误", appContext.getString(R.string.error_vflow_ui_session_missing))
+            return ExecutionResult.Failure("Error", appContext.getString(R.string.error_vflow_ui_session_missing))
         }
 
         // 获取 destroy_on_exit 参数
@@ -184,7 +184,7 @@ class ShowFloatWindowModule : BaseModule() {
             val elements = context.getVariableAsUiElementList(KEY_UI_ELEMENTS_LIST)
                 .takeIf { context.getVariableAsList(KEY_UI_ELEMENTS_LIST) != null }
                 ?: run {
-                return ExecutionResult.Failure("配置错误", appContext.getString(R.string.error_vflow_ui_empty_list))
+                return ExecutionResult.Failure("Configuration Error", appContext.getString(R.string.error_vflow_ui_empty_list))
             }
 
             val width = context.getVariableAsInt(KEY_FLOAT_WIDTH) ?: 300
@@ -248,9 +248,9 @@ class ShowFloatWindowModule : BaseModule() {
 class EndFloatWindowModule : BaseModule() {
     override val id = FLOAT_WIN_END_ID
     override val metadata = ActionMetadata(
-        name = "结束悬浮窗",  // Fallback
+        name = "End Float Window",  // Fallback
         nameStringRes = R.string.module_vflow_ui_float_end_name,
-        description = "悬浮窗生命周期结束。",  // Fallback
+        description = "Float window lifecycle end.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_float_end_desc,
         iconRes = R.drawable.rounded_stop_circle_24,
         category = "UI 组件",

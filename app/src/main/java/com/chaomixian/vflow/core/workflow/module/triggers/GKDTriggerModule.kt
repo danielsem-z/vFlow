@@ -28,8 +28,8 @@ class GKDTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_gkd_name,
         descriptionStringRes = R.string.module_vflow_trigger_gkd_desc,
-        name = "GKD订阅触发",  // Fallback
-        description = "解析 gkd 订阅规则并触发工作流",  // Fallback
+        name = "GKD Subscription Trigger",  // Fallback
+        description = "Parse GKD format subscription rules and trigger workflow",  // Fallback
         iconRes = R.drawable.rounded_ads_click_24,
         category = "触发器",
         categoryId = "trigger"
@@ -41,25 +41,25 @@ class GKDTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "subscriptionUrl",
-            "订阅链接",
+            "Subscription URL",
             ParameterType.STRING,
             "",
             acceptsMagicVariable = true,
             supportsRichText = false,
-            hint = "gkd 订阅规则的 URL"
+            hint = "URL of the gkd subscription rules"
         ),
         InputDefinition(
             "subscriptionFile",
-            "订阅规则文件路径",
+            "Subscription rules file path",
             ParameterType.STRING,
             "",
             acceptsMagicVariable = true,
             isFolded = true,
-            hint = "本地规则文件路径 (可选)"
+            hint = "Local rule file path (optional)"
         ),
         InputDefinition(
             "actionCd",
-            "冷却时间(ms)",
+            "Cooldown (ms)",
             ParameterType.NUMBER,
             1000,
             acceptsMagicVariable = true,
@@ -67,7 +67,7 @@ class GKDTriggerModule : BaseModule() {
         ),
         InputDefinition(
             "actionDelay",
-            "触发延迟(ms)",
+            "Trigger delay (ms)",
             ParameterType.NUMBER,
             0,
             acceptsMagicVariable = true,
@@ -75,7 +75,7 @@ class GKDTriggerModule : BaseModule() {
         ),
         InputDefinition(
             "matchTime",
-            "匹配窗口(ms)",
+            "Match window (ms)",
             ParameterType.NUMBER,
             0,
             acceptsMagicVariable = true,
@@ -83,7 +83,7 @@ class GKDTriggerModule : BaseModule() {
         ),
         InputDefinition(
             "matchDelay",
-            "匹配延迟(ms)",
+            "Match delay (ms)",
             ParameterType.NUMBER,
             0,
             acceptsMagicVariable = true,
@@ -91,7 +91,7 @@ class GKDTriggerModule : BaseModule() {
         ),
         InputDefinition(
             "actionMaximum",
-            "最大触发次数",
+            "Maximum triggers",
             ParameterType.NUMBER,
             null,
             acceptsMagicVariable = true,
@@ -100,14 +100,14 @@ class GKDTriggerModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("element", "匹配的控件", VTypeRegistry.SCREEN_ELEMENT.id),
-        OutputDefinition("all_elements", "所有匹配", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.SCREEN_ELEMENT.id),
-        OutputDefinition("ruleName", "触发规则名称", VTypeRegistry.STRING.id),
-        OutputDefinition("ruleGroup", "触发规则组", VTypeRegistry.STRING.id)
+        OutputDefinition("element", "Matched widgets", VTypeRegistry.SCREEN_ELEMENT.id),
+        OutputDefinition("all_elements", "All matches", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.SCREEN_ELEMENT.id),
+        OutputDefinition("ruleName", "Rule name", VTypeRegistry.STRING.id),
+        OutputDefinition("ruleGroup", "Rule group", VTypeRegistry.STRING.id)
     )
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
-        onProgress(ProgressUpdate("GKD订阅触发器已触发"))
+        onProgress(ProgressUpdate("GKD subscription trigger fired"))
 
         val triggerData = context.triggerData as? GKDTriggerData
         if (triggerData == null) {
@@ -169,7 +169,7 @@ class GKDTriggerModule : BaseModule() {
                 "subscriptionFile",
                 subscriptionFile
             )
-            else -> Triple("GKD订阅触发", "", null)
+            else -> Triple("GKD Subscription Trigger", "", null)
         }
 
         // 创建pill

@@ -35,7 +35,7 @@ internal fun parseFeishuMediaUploadResponse(responseBody: String): FeishuMediaUp
 
     val obj = root.asJsonObject
     val code = obj.get("code")?.takeIf { it.isJsonPrimitive }?.asInt ?: -1
-    val msg = obj.get("msg")?.takeIf { it.isJsonPrimitive }?.asString ?: "未知错误"
+    val msg = obj.get("msg")?.takeIf { it.isJsonPrimitive }?.asString ?: "Unknown error"
     val data = obj.get("data")?.takeIf { it.isJsonObject }?.asJsonObject
     val fileToken = data?.get("file_token")?.takeIf { it.isJsonPrimitive }?.asString ?: ""
 
@@ -55,8 +55,8 @@ class FeishuMediaUploadModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_network_feishu_upload_name,
         descriptionStringRes = R.string.module_vflow_network_feishu_upload_desc,
-        name = "飞书上传素材",
-        description = "上传文件到飞书云文档，支持自动获取飞书令牌",
+        name = "Feishu Upload Media",
+        description = "Upload files to Feishu cloud documents",
         iconRes = R.drawable.rounded_cloud_24,
         category = "飞书",
         categoryId = "feishu"
@@ -80,14 +80,14 @@ class FeishuMediaUploadModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "access_token",
-            name = "访问令牌",
+            name = "Access Tokens",
             nameStringRes = R.string.param_vflow_feishu_upload_access_token_name,
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             supportsRichText = true,
             defaultValue = "",
             isFolded = true,
-            hint = "留空则使用设置中的飞书访问令牌",
+            hint = "Leave empty to use the Feishu access token from settings",
             hintStringRes = R.string.hint_vflow_feishu_upload_access_token
         ),
         InputDefinition(
@@ -97,23 +97,23 @@ class FeishuMediaUploadModule : BaseModule() {
             staticType = ParameterType.ANY,
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(VTypeRegistry.IMAGE.id),
-            hint = "选择或引用要上传的图片文件",
+            hint = "Select or reference the image file to upload",
             hintStringRes = R.string.hint_vflow_feishu_upload_file
         ),
         InputDefinition(
             id = "file_name",
-            name = "文件名",
+            name = "File Name",
             nameStringRes = R.string.param_vflow_feishu_upload_file_name_name,
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             supportsRichText = true,
             defaultValue = "",
-            hint = "留空则使用原始文件名",
+            hint = "Leave empty to use the original filename",
             hintStringRes = R.string.hint_vflow_feishu_upload_file_name
         ),
         InputDefinition(
             id = "parent_type",
-            name = "上传点类型",
+            name = "Parent Type",
             nameStringRes = R.string.param_vflow_feishu_upload_parent_type_name,
             staticType = ParameterType.ENUM,
             defaultValue = "docx_image",
@@ -141,30 +141,30 @@ class FeishuMediaUploadModule : BaseModule() {
         ),
         InputDefinition(
             id = "parent_node",
-            name = "文档 Token",
+            name = "Document Token",
             nameStringRes = R.string.param_vflow_feishu_upload_parent_node_name,
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             supportsRichText = true,
-            hint = "要上传到的云文档 token",
+            hint = "The document token used as upload target",
             hintStringRes = R.string.hint_vflow_feishu_upload_parent_node
         ),
         InputDefinition(
             id = "extra",
-            name = "额外参数",
+            name = "Extra Parameters",
             nameStringRes = R.string.param_vflow_feishu_upload_extra_name,
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             supportsRichText = true,
             defaultValue = "",
             isFolded = true,
-            hint = "JSON 格式，如 {\"drive_route_token\":\"xxx\"}",
+            hint = "JSON format, for example {\"drive_route_token\":\"xxx\"}",
             hintStringRes = R.string.hint_vflow_feishu_upload_extra
         ),
     ) + moduleProxyInputDefinitions() + listOf(
         InputDefinition(
             id = "timeout",
-            name = "超时(秒)",
+            name = "Timeout (sec)",
             nameStringRes = R.string.param_vflow_feishu_upload_timeout_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 30.0,
@@ -177,19 +177,19 @@ class FeishuMediaUploadModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "file_token",
-            name = "文件 Token",
+            name = "File Token",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_feishu_upload_file_token_name
         ),
         OutputDefinition(
             id = "code",
-            name = "响应码",
+            name = "Response Code",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_feishu_upload_code_name
         ),
         OutputDefinition(
             id = "msg",
-            name = "响应消息",
+            name = "Response Message",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_feishu_upload_msg_name
         )
@@ -199,7 +199,7 @@ class FeishuMediaUploadModule : BaseModule() {
         val fileNamePill = PillUtil.createPillFromParam(step.parameters["file_name"], getInputs().find { it.id == "file_name" })
         val parentTypePill = PillUtil.createPillFromParam(step.parameters["parent_type"], getInputs().find { it.id == "parent_type" })
 
-        return PillUtil.buildSpannable(context,"飞书上传",  parentTypePill, "并命名为", fileNamePill)
+        return PillUtil.buildSpannable(context,"Feishu upload",  parentTypePill, "and named", fileNamePill)
     }
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
@@ -229,8 +229,8 @@ class FeishuMediaUploadModule : BaseModule() {
 
                 if (accessToken.isEmpty()) {
                     return@withContext ExecutionResult.Failure(
-                        "参数错误",
-                        "访问令牌不能为空，请在步骤中填写或在设置 -> 模块配置中填写飞书 App ID 和 App Secret"
+                        "Parameter error",
+                        "Access token cannot be empty; enter it in the step, or set the Feishu App ID and App Secret in Settings -> Module configuration"
                     )
                 }
 
@@ -238,8 +238,8 @@ class FeishuMediaUploadModule : BaseModule() {
                 val image = fileVar as? VImage
                 if (image == null) {
                     return@withContext ExecutionResult.Failure(
-                        "参数错误",
-                        "文件参数必须是图片类型"
+                        "Parameter error",
+                        "The file parameter must be an image"
                     )
                 }
 
@@ -252,8 +252,8 @@ class FeishuMediaUploadModule : BaseModule() {
 
                 if (fileName.length > 250) {
                     return@withContext ExecutionResult.Failure(
-                        "参数错误",
-                        "文件名长度不能超过 250 字符"
+                        "Parameter error",
+                        "File name cannot exceed 250 characters"
                     )
                 }
 
@@ -263,32 +263,32 @@ class FeishuMediaUploadModule : BaseModule() {
                 val parentNode = context.getVariableAsString("parent_node", "")
                 if (parentNode.isEmpty()) {
                     return@withContext ExecutionResult.Failure(
-                        "参数错误",
-                        "文档 Token 不能为空"
+                        "Parameter error",
+                        "Document token cannot be empty"
                     )
                 }
 
                 val extra = context.getVariableAsString("extra", "")
 
-                onProgress(ProgressUpdate("正在读取文件..."))
+                onProgress(ProgressUpdate("Reading file..."))
                 val uri = android.net.Uri.parse(image.uriString)
                 val resolver = context.applicationContext.contentResolver
                 val inputStream = resolver.openInputStream(uri)
-                    ?: return@withContext ExecutionResult.Failure("文件错误", "无法打开文件")
+                    ?: return@withContext ExecutionResult.Failure("File error", "Unable to open file")
 
                 val fileBytes = inputStream.use { it.readBytes() }
                 val fileSize = fileBytes.size
 
                 if (fileSize > 20971520) {
                     return@withContext ExecutionResult.Failure(
-                        "文件错误",
-                        "文件大小超过 20MB 限制 (当前: ${fileSize / 1024 / 1024}MB)"
+                        "File error",
+                        "File is larger than 20 MB (current: ${fileSize / 1024 / 1024}MB)"
                     )
                 }
 
                 val checksum = Adler32().apply { update(fileBytes) }.value.toString()
 
-                onProgress(ProgressUpdate("正在上传 (${fileSize / 1024}KB)..."))
+                onProgress(ProgressUpdate("Uploading (${fileSize / 1024}KB)..."))
 
                 val multipartBuilder = MultipartBody.Builder().setType(MultipartBody.FORM)
 
@@ -326,13 +326,13 @@ class FeishuMediaUploadModule : BaseModule() {
                 val response = client.newCall(request).execute()
                 val responseBody = response.body?.string() ?: ""
 
-                onProgress(ProgressUpdate("上传完成，正在解析响应..."))
+                onProgress(ProgressUpdate("Upload finished, reading the response..."))
 
                 val parsedResponse = parseFeishuMediaUploadResponse(responseBody)
                 if (parsedResponse == null) {
                     return@withContext ExecutionResult.Failure(
-                        "响应解析失败",
-                        "无法解析服务器响应: $responseBody"
+                        "Response Parse Error",
+                        "Could not read the server response: $responseBody"
                     )
                 }
 
@@ -341,14 +341,14 @@ class FeishuMediaUploadModule : BaseModule() {
 
                 if (code != 0) {
                     return@withContext ExecutionResult.Failure(
-                        "上传失败",
-                        "错误码: $code, 消息: $msg"
+                        "Upload failed",
+                        "Error code: $code, message: $msg"
                     )
                 }
 
                 val fileToken = parsedResponse.fileToken
 
-                onProgress(ProgressUpdate("上传成功！"))
+                onProgress(ProgressUpdate("Uploaded!"))
 
                 ExecutionResult.Success(mapOf(
                     "file_token" to VString(fileToken),
@@ -358,13 +358,13 @@ class FeishuMediaUploadModule : BaseModule() {
 
             } catch (e: IOException) {
                 ExecutionResult.Failure(
-                    "网络错误",
-                    e.message ?: "上传文件时发生网络错误"
+                    "Network Error",
+                    e.message ?: "Network error while uploading"
                 )
             } catch (e: Exception) {
                 ExecutionResult.Failure(
-                    "执行失败",
-                    e.localizedMessage ?: "上传文件时发生未知错误"
+                    "Execution failed",
+                    e.localizedMessage ?: "Unknown error while uploading"
                 )
             }
         }

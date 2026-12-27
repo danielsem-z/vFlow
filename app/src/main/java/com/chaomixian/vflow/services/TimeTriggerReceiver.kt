@@ -59,7 +59,7 @@ class TimeTriggerReceiver : BroadcastReceiver() {
                         if (outcome?.mode == AlarmTriggerScheduler.ScheduleMode.INEXACT_FALLBACK) {
                             DebugLogger.w(
                                 TAG,
-                                "工作流 '${resolvedTrigger.workflowName}' 触发后无法使用精确闹钟，已改用非精确闹钟继续调度。"
+                                "Workflow '${resolvedTrigger.workflowName}' can no longer use exact alarms, continuing with inexact ones."
                             )
                         }
                     }

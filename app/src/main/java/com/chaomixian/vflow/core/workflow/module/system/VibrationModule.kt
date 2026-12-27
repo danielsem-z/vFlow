@@ -26,9 +26,9 @@ class VibrationModule : BaseModule() {
     override val id = "vflow.device.vibration"
 
     override val metadata = ActionMetadata(
-        name = "振动",
+        name = "Vibration",
         nameStringRes = R.string.module_vflow_device_vibration_name,
-        description = "触发设备振动，支持设置持续时间和振动模式",
+        description = "Trigger device vibration with configurable duration and patterns",
         descriptionStringRes = R.string.module_vflow_device_vibration_desc,
         iconRes = R.drawable.rounded_mobile_vibrate_24,
         category = "应用与系统",
@@ -59,7 +59,7 @@ class VibrationModule : BaseModule() {
         // 振动模式
         InputDefinition(
             id = "mode",
-            name = "振动模式",
+            name = "Vibration Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_ONCE,
             options = listOf(MODE_ONCE, MODE_NOTIFICATION, MODE_RINGTONE, MODE_PATTERN),
@@ -77,7 +77,7 @@ class VibrationModule : BaseModule() {
         // 单次振动：持续时间
         InputDefinition(
             id = "duration",
-            name = "持续时间 (毫秒)",
+            name = "Duration (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 200,
             sliderConfig = slider(10f, 5000f, 10f),
@@ -88,7 +88,7 @@ class VibrationModule : BaseModule() {
         // 自定义模式：振动时长
         InputDefinition(
             id = "patternVibrate",
-            name = "振动时长 (毫秒)",
+            name = "Vibrate Duration (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 500,
             sliderConfig = slider(10f, 5000f, 10f),
@@ -100,7 +100,7 @@ class VibrationModule : BaseModule() {
         // 自定义模式：暂停时长
         InputDefinition(
             id = "patternPause",
-            name = "暂停时长 (毫秒)",
+            name = "Pause Duration (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 500,
             sliderConfig = slider(10f, 5000f, 10f),
@@ -112,7 +112,7 @@ class VibrationModule : BaseModule() {
         // 自定义模式：重复次数
         InputDefinition(
             id = "patternRepeat",
-            name = "重复次数",
+            name = "Repeat Count",
             staticType = ParameterType.NUMBER,
             defaultValue = 3,
             isHidden = true,
@@ -122,7 +122,7 @@ class VibrationModule : BaseModule() {
         // 振动强度 (仅部分设备支持)
         InputDefinition(
             id = "amplitude",
-            name = "振动强度",
+            name = "Amplitude",
             staticType = ParameterType.NUMBER,
             defaultValue = 128,
             sliderConfig = slider(1f, 255f, 1f),
@@ -149,7 +149,7 @@ class VibrationModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_vibration_success_name
         )

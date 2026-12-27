@@ -39,9 +39,9 @@ class IThomeCheckInModule : BaseModule() {
 
     override val id = "vflow.integration.ithome_check_in"
     override val metadata = ActionMetadata(
-        name = "IT之家签到",
+        name = "IT Home Check-in",
         nameStringRes = R.string.module_vflow_integration_ithome_check_in_name,
-        description = "打开 IT之家并完成每日签到。",
+        description = "Open IT Home and complete the daily check-in.",
         descriptionStringRes = R.string.module_vflow_integration_ithome_check_in_desc,
         iconRes = R.drawable.ic_ithome,
         category = "应用集成",
@@ -59,7 +59,7 @@ class IThomeCheckInModule : BaseModule() {
     }
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_integration_ithome_check_in_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_integration_ithome_check_in_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -74,9 +74,9 @@ class IThomeCheckInModule : BaseModule() {
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
         val service = context.services.get(VFlowAccessibilityService::class)
-            ?: return ExecutionResult.Failure("无障碍服务未运行", "IT之家签到需要无障碍服务点击页面控件。")
+            ?: return ExecutionResult.Failure("Accessibility service not running", "ITHome check-in needs the accessibility service to tap the page.")
 
-        onProgress(ProgressUpdate("正在启动 IT之家..."))
+        onProgress(ProgressUpdate("Starting ITHome..."))
         val launchResult = launchIThome(context.applicationContext)
         if (launchResult != null) return launchResult
 
@@ -91,13 +91,13 @@ class IThomeCheckInModule : BaseModule() {
         if (!checkInClicked) {
             val meClicked = waitAndClickByViewId(service, BOTTOM_ME_ID, "我的", onProgress = onProgress)
             if (!meClicked) {
-                return ExecutionResult.Failure("点击失败", "未找到 IT之家底部“我的”入口。")
+                return ExecutionResult.Failure("Tap failed", "ITHome profile tab not found.")
             }
             checkInClicked = waitAndClickByViewId(service, CHECK_IN_ID, "签到", onProgress = onProgress)
         }
 
         if (!checkInClicked) {
-            return ExecutionResult.Failure("点击失败", "未找到 IT之家签到入口。")
+            return ExecutionResult.Failure("Tap failed", "ITHome check-in button not found.")
         }
 
         return ExecutionResult.Success(mapOf("success" to VBoolean(true)))
@@ -113,7 +113,7 @@ class IThomeCheckInModule : BaseModule() {
             appContext.startActivity(intent)
             null
         } catch (e: Exception) {
-            ExecutionResult.Failure("启动 IT之家失败", e.localizedMessage ?: "无法启动 $MAIN_ACTIVITY")
+            ExecutionResult.Failure("Failed to start ITHome", e.localizedMessage ?: "Could not start $MAIN_ACTIVITY")
         }
     }
 
@@ -128,7 +128,7 @@ class IThomeCheckInModule : BaseModule() {
         while (System.currentTimeMillis() < deadline) {
             val node = findNodeByViewId(service, viewId)
             if (node != null) {
-                onProgress(ProgressUpdate("正在点击 IT之家$label"))
+                onProgress(ProgressUpdate("Tapping ITHome$label"))
                 val success = clickNode(service, node)
                 node.recycle()
                 if (success) return true

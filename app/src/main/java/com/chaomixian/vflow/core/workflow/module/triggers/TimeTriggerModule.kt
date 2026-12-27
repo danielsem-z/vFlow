@@ -15,8 +15,8 @@ class TimeTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_time_name,
         descriptionStringRes = R.string.module_vflow_trigger_time_desc,
-        name = "定时触发",  // Fallback
-        description = "在指定的时间和日期触发工作流，类似闹钟",  // Fallback
+        name = "Timed Trigger",  // Fallback
+        description = "Trigger workflow at specified time and date, like an alarm clock",  // Fallback
         iconRes = R.drawable.rounded_avg_time_24,  // 复用一个时间图标
         category = "触发器",
         categoryId = "trigger"
@@ -30,7 +30,7 @@ class TimeTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "time",
-            name = "触发时间",
+            name = "Trigger Time",
             nameStringRes = R.string.param_vflow_trigger_time_time_name,
             staticType = ParameterType.STRING,
             defaultValue = "09:00",
@@ -38,7 +38,7 @@ class TimeTriggerModule : BaseModule() {
         ),
         InputDefinition(
             id = "days",
-            name = "重复日期",
+            name = "Repeat Days",
             nameStringRes = R.string.param_vflow_trigger_time_days_name,
             staticType = ParameterType.ANY, // 存储为 List<Int>
             // 默认值为包含所有星期的列表
@@ -89,7 +89,7 @@ class TimeTriggerModule : BaseModule() {
         return PillUtil.buildSpannable(context, daysPill, " ", timePill, context.getString(R.string.summary_vflow_trigger_time_suffix))
     }
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
-        onProgress(ProgressUpdate("定时任务已触发"))
+        onProgress(ProgressUpdate("Timed task triggered"))
         return ExecutionResult.Success()
     }
 }

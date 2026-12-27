@@ -38,8 +38,8 @@ class WifiTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_wifi_name,
         descriptionStringRes = R.string.module_vflow_trigger_wifi_desc,
-        name = "Wi-Fi触发器",  // Fallback
-        description = "当Wi-Fi状态或网络连接变化时触发工作流",  // Fallback
+        name = "Wi-Fi Trigger",  // Fallback
+        description = "Trigger workflow when Wi-Fi state or network connection changes",  // Fallback
         iconRes = R.drawable.rounded_android_wifi_3_bar_24,
         category = "触发器",
         categoryId = "trigger"
@@ -55,7 +55,7 @@ class WifiTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "trigger_type",
-            "触发类型",
+            "Trigger Type",
             ParameterType.ENUM,
             TRIGGER_TYPE_CONNECTION,
             options = triggerTypeOptions,
@@ -69,7 +69,7 @@ class WifiTriggerModule : BaseModule() {
         // 网络连接
         InputDefinition(
             "connection_event",
-            "事件",
+            "Event",
             ParameterType.ENUM,
             CONNECTION_EVENT_CONNECTED,
             options = connectionEventOptions,
@@ -84,7 +84,7 @@ class WifiTriggerModule : BaseModule() {
         // Wi-Fi状态
         InputDefinition(
             "state_event",
-            "事件",
+            "Event",
             ParameterType.ENUM,
             STATE_EVENT_ON,
             options = stateEventOptions,
@@ -115,8 +115,8 @@ class WifiTriggerModule : BaseModule() {
 
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("ssid", "网络SSID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_wifi_ssid_name),
-        OutputDefinition("bssid", "网络BSSID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_wifi_bssid_name)
+        OutputDefinition("ssid", "Network SSID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_wifi_ssid_name),
+        OutputDefinition("bssid", "Network BSSID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_wifi_bssid_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

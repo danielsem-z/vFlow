@@ -25,9 +25,9 @@ class GetScreenStateModule : BaseModule() {
 
     override val id = "vflow.system.get_screen_state"
     override val metadata = ActionMetadata(
-        name = "获取屏幕状态",
+        name = "Get Screen State",
         nameStringRes = R.string.module_vflow_system_get_screen_state_name,
-        description = "读取屏幕是否已唤醒，以及系统是否已解锁。",
+        description = "Read whether the screen is awake and whether the device is unlocked.",
         descriptionStringRes = R.string.module_vflow_system_get_screen_state_desc,
         iconRes = R.drawable.rounded_fullscreen_portrait_24,
         category = "应用与系统",
@@ -44,19 +44,19 @@ class GetScreenStateModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "enabled",
-            name = "屏幕状态",
+            name = "Screen Status",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_get_screen_state_enabled_name
         ),
         OutputDefinition(
             id = "screen_on",
-            name = "屏幕是否已唤醒",
+            name = "Screen Awake",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_get_screen_state_screen_on_name
         ),
         OutputDefinition(
             id = "unlocked",
-            name = "系统是否已解锁",
+            name = "System Unlocked",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_get_screen_state_unlocked_name
         )

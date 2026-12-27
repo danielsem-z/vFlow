@@ -12,8 +12,8 @@ class PowerTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_power_name,
         descriptionStringRes = R.string.module_vflow_trigger_power_desc,
-        name = "电源触发",  // Fallback
-        description = "当电源连接或断开时触发工作流",  // Fallback
+        name = "Power Trigger",  // Fallback
+        description = "Trigger workflow when power is connected or disconnected",  // Fallback
         iconRes = R.drawable.rounded_mobile_charge_24,
         category = "触发器",
         categoryId = "trigger"
@@ -34,7 +34,7 @@ class PowerTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "power_state",
-            name = "触发条件",
+            name = "Trigger Condition",
             nameStringRes = R.string.param_vflow_trigger_power_state_name,
             staticType = ParameterType.ENUM,
             defaultValue = VALUE_CONNECTED,
@@ -66,7 +66,7 @@ class PowerTriggerModule : BaseModule() {
     }
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
-        onProgress(ProgressUpdate("电源触发已执行"))
+        onProgress(ProgressUpdate("Power trigger fired"))
         return ExecutionResult.Success()
     }
 }

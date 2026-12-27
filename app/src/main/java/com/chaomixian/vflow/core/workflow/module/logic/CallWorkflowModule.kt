@@ -17,8 +17,8 @@ class CallWorkflowModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_call_workflow_name,
         descriptionStringRes = R.string.module_vflow_logic_call_workflow_desc,
-        name = "调用工作流",
-        description = "执行另一个工作流作为子程序。",
+        name = "Call Workflow",
+        description = "Execute another workflow as subroutine",
         iconRes = R.drawable.rounded_swap_calls_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -30,7 +30,7 @@ class CallWorkflowModule : BaseModule() {
         InputDefinition(
             id = "workflow_id",
             nameStringRes = R.string.param_vflow_logic_call_workflow_workflow_id_name,
-            name = "工作流",
+            name = "Workflows",
             staticType = ParameterType.STRING,
             acceptsMagicVariable = false,
             acceptsNamedVariable = false
@@ -39,7 +39,7 @@ class CallWorkflowModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", nameStringRes = R.string.output_vflow_logic_call_workflow_result_name, name = "子工作流返回值", typeName = VTypeRegistry.ANY.id)
+        OutputDefinition("result", nameStringRes = R.string.output_vflow_logic_call_workflow_result_name, name = "Return Value", typeName = VTypeRegistry.ANY.id)
     )
 
     /**
@@ -59,7 +59,7 @@ class CallWorkflowModule : BaseModule() {
         // 1. 添加子工作流返回值
         outputs.add(OutputDefinition(
             id = "result",
-            name = "子工作流返回值",
+            name = "Return Value",
             typeName = VTypeRegistry.ANY.id
         ))
 
@@ -73,7 +73,7 @@ class CallWorkflowModule : BaseModule() {
                     val typeName = resolveNamedVariableType(subStep.parameters["type"] as? String)
                     outputs.add(OutputDefinition(
                         id = "var_$varName",
-                        name = "变量: $varName",
+                        name = "Variable: $varName",
                         typeName = typeName
                     ))
                 }
@@ -105,21 +105,21 @@ class CallWorkflowModule : BaseModule() {
         val workflowId = context.getVariableAsString("workflow_id", "")
 
         val workflowToCall = WorkflowManager(context.applicationContext).getWorkflow(workflowId)
-            ?: return ExecutionResult.Failure("执行错误", "找不到ID为 '$workflowId' 的工作流。")
+            ?: return ExecutionResult.Failure("Execution Error", "ID not found: '$workflowId' workflow.")
 
         // 防止无限递归
         if (context.workflowStack.contains(workflowId)) {
-            return ExecutionResult.Failure("递归错误", "检测到循环调用: ${context.workflowStack.joinToString(" -> ")} -> $workflowId")
+            return ExecutionResult.Failure("Recursion error", "Circular call detected: ${context.workflowStack.joinToString(" -> ")} -> $workflowId")
         }
 
-        onProgress(ProgressUpdate("正在调用: ${workflowToCall.name}"))
+        onProgress(ProgressUpdate("Calling: ${workflowToCall.name}"))
 
         val subResult = WorkflowExecutor.executeSubWorkflow(
             workflowToCall,
             context
         )
 
-        onProgress(ProgressUpdate("子工作流 '${workflowToCall.name}' 执行完毕。"))
+        onProgress(ProgressUpdate("Sub-workflow '${workflowToCall.name}' finished."))
 
         // 构建输出 map
         val outputs = mutableMapOf<String, Any?>()

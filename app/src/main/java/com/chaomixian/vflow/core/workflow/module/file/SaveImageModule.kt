@@ -33,8 +33,8 @@ class SaveImageModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_file_save_image_name,
         descriptionStringRes = R.string.module_vflow_file_save_image_desc,
-        name = "保存图片",  // Fallback
-        description = "将图片保存到相册",  // Fallback
+        name = "Save Image",  // Fallback
+        description = "Save image to gallery",  // Fallback
         iconRes = R.drawable.rounded_save_24,
         category = "文件",
         categoryId = "file"
@@ -60,12 +60,12 @@ class SaveImageModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id
         ),
         OutputDefinition(
             id = "file_path",
-            name = "文件路径",  // Fallback
+            name = "File Path",  // Fallback
             typeName = VTypeRegistry.STRING.id
         )
     )
@@ -101,7 +101,7 @@ class SaveImageModule : BaseModule() {
         val imageUri = Uri.parse(imageVar.uriString)
         val appContext = context.applicationContext
 
-        onProgress(ProgressUpdate("正在保存图片..."))
+        onProgress(ProgressUpdate("Saving image..."))
 
         try {
             val resolver = appContext.contentResolver
@@ -173,7 +173,7 @@ class SaveImageModule : BaseModule() {
             }
 
 
-            onProgress(ProgressUpdate("图片已保存至: $filePath"))
+            onProgress(ProgressUpdate("Image saved to: $filePath"))
             return ExecutionResult.Success(
                 mapOf(
                     "success" to VBoolean(true),

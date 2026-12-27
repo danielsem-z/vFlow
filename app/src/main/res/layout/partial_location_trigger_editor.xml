@@ -11,7 +11,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="触发事件"
+        android:text="Trigger event"
         android:textSize="14sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
@@ -27,14 +27,14 @@
             android:id="@+id/chip_enter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="进入时"
+            android:text="On enter"
             style="@style/Widget.Material3.Chip.Filter" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chip_exit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="离开时"
+            android:text="On exit"
             style="@style/Widget.Material3.Chip.Filter" />
     </com.google.android.material.chip.ChipGroup>
 
@@ -42,7 +42,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="位置坐标"
+        android:text="Location coordinates"
         android:textSize="14sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
-            android:hint="纬度">
+            android:hint="Latitude">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/input_latitude"
@@ -72,7 +72,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="经度">
+            android:hint="Longitude">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/input_longitude"
@@ -88,7 +88,7 @@
         android:id="@+id/button_get_current_location"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="使用当前位置"
+        android:text="Use current location"
         android:layout_marginBottom="16dp"
         style="@style/Widget.Material3.Button.OutlinedButton"
         app:icon="@android:drawable/ic_menu_mylocation" />
@@ -97,7 +97,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="触发半径"
+        android:text="Trigger radius"
         android:textSize="14sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
@@ -106,7 +106,7 @@
         android:id="@+id/text_radius"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="500 米"
+        android:text="500 m"
         android:textSize="12sp"
         android:layout_marginBottom="8dp"
         android:textColor="?android:attr/textColorSecondary" />
@@ -125,7 +125,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="位置名称（可选）"
+        android:text="Location name (optional)"
         android:textSize="14sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
@@ -134,7 +134,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:hint="例如：家、公司、学校">
+        android:hint="E.g. home, work, school">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/input_location_name"

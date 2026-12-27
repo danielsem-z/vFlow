@@ -278,7 +278,7 @@ class VariableModuleUIProvider(
         val valueView: View = when (type) {
             CreateVariableModule.TYPE_STRING -> {
                 val row = LayoutInflater.from(context).inflate(R.layout.row_editor_input, holder.valueContainer, false)
-                row.findViewById<TextView>(R.id.input_name).text = "值"
+                row.findViewById<TextView>(R.id.input_name).text = "Value"
 
                 val valueContainer = row.findViewById<ViewGroup>(R.id.input_value_container)
                 val magicButton = row.findViewById<ImageButton>(R.id.button_magic_variable)
@@ -383,7 +383,7 @@ class VariableModuleUIProvider(
 
                 // X 坐标输入框
                 val xRow = LayoutInflater.from(context).inflate(R.layout.row_editor_input, coordContainer, false)
-                xRow.findViewById<TextView>(R.id.input_name).text = "X 坐标"
+                xRow.findViewById<TextView>(R.id.input_name).text = "X coordinate"
 
                 val xValueContainer = xRow.findViewById<ViewGroup>(R.id.input_value_container)
                 val xMagicButton = xRow.findViewById<ImageButton>(R.id.button_magic_variable)
@@ -412,7 +412,7 @@ class VariableModuleUIProvider(
                         context = context,
                         isNumber = true,
                         currentValue = currentX,
-                        hint = "X 坐标"
+                        hint = "X coordinate"
                     )
                     (xInputLayout.editText as? TextInputEditText)?.inputType =
                         InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_SIGNED
@@ -424,7 +424,7 @@ class VariableModuleUIProvider(
 
                 // Y 坐标输入框
                 val yRow = LayoutInflater.from(context).inflate(R.layout.row_editor_input, coordContainer, false)
-                yRow.findViewById<TextView>(R.id.input_name).text = "Y 坐标"
+                yRow.findViewById<TextView>(R.id.input_name).text = "Y coordinate"
 
                 val yValueContainer = yRow.findViewById<ViewGroup>(R.id.input_value_container)
                 val yMagicButton = yRow.findViewById<ImageButton>(R.id.button_magic_variable)
@@ -453,7 +453,7 @@ class VariableModuleUIProvider(
                         context = context,
                         isNumber = true,
                         currentValue = currentY,
-                        hint = "Y 坐标"
+                        hint = "Y coordinate"
                     )
                     (yInputLayout.editText as? TextInputEditText)?.inputType =
                         InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_SIGNED
@@ -465,7 +465,7 @@ class VariableModuleUIProvider(
                 coordContainer
             }
             CreateVariableModule.TYPE_BOOLEAN -> StandardControlFactory.createSwitch(context, (currentValue as? Boolean) ?: false).apply {
-                text = "值"
+                text = "Value"
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -477,7 +477,7 @@ class VariableModuleUIProvider(
             CreateVariableModule.TYPE_NUMBER -> {
                 // 数字类型也使用 row_editor_input 布局，支持变量选择
                 val row = LayoutInflater.from(context).inflate(R.layout.row_editor_input, holder.valueContainer, false)
-                row.findViewById<TextView>(R.id.input_name).text = "值"
+                row.findViewById<TextView>(R.id.input_name).text = "Value"
 
                 val valueContainer = row.findViewById<ViewGroup>(R.id.input_value_container)
                 val magicButton = row.findViewById<ImageButton>(R.id.button_magic_variable)
@@ -492,7 +492,7 @@ class VariableModuleUIProvider(
                     context = context,
                     isNumber = true,
                     currentValue = currentValue,
-                    hint = "值"
+                    hint = "Value"
                 )
                 valueContainer.addView(inputLayout)
                 row

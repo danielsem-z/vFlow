@@ -111,7 +111,7 @@ object FeishuModuleConfig {
         return resolveAppScopedToken(
             context = context,
             timeoutSeconds = timeoutSeconds,
-            title = "获取飞书应用令牌失败"
+            title = "Failed to get the Feishu app token"
         ) { cachedTokens, nowMillis ->
             cachedTokens.getValidAppAccessToken(nowMillis)
         }
@@ -121,7 +121,7 @@ object FeishuModuleConfig {
         return resolveAppScopedToken(
             context = context,
             timeoutSeconds = timeoutSeconds,
-            title = "获取飞书租户令牌失败"
+            title = "Failed to get the Feishu tenant token"
         ) { cachedTokens, nowMillis ->
             cachedTokens.getValidTenantAccessToken(nowMillis)
         }
@@ -143,8 +143,8 @@ object FeishuModuleConfig {
             val appSecret = getAppSecret(appContext)
             if (appId.isBlank() || appSecret.isBlank()) {
                 return TokenResolution.Failure(
-                    title = "缺少飞书配置",
-                    message = "请先在设置 -> 模块配置中填写飞书 App ID 和 App Secret"
+                    title = "Missing Feishu settings",
+                    message = "Enter the Feishu App ID and App Secret in Settings -> Module configuration first"
                 )
             }
 
@@ -166,8 +166,8 @@ object FeishuModuleConfig {
                     return TokenResolution.Success(refreshedTokens.userAccessToken.token)
                 } catch (e: IOException) {
                     return TokenResolution.Failure(
-                        title = "网络错误",
-                        message = e.message ?: "刷新飞书用户令牌时发生网络错误"
+                        title = "Network Error",
+                        message = e.message ?: "Network error while refreshing the Feishu user token"
                     )
                 } catch (e: FeishuAuthException) {
                     if (shouldClearUserRefreshToken(e.code)) {
@@ -176,17 +176,17 @@ object FeishuModuleConfig {
                     refreshFailure = e
                 } catch (e: Exception) {
                     return TokenResolution.Failure(
-                        title = "获取飞书用户令牌失败",
-                        message = e.localizedMessage ?: "刷新飞书用户令牌失败"
+                        title = "Failed to get the Feishu user token",
+                        message = e.localizedMessage ?: "Failed to refresh the Feishu user token"
                     )
                 }
             }
 
             if (oauthConfig.authCode.isBlank()) {
                 return TokenResolution.Failure(
-                    title = if (refreshFailure != null) "获取飞书用户令牌失败" else "缺少飞书用户授权",
+                    title = if (refreshFailure != null) "Failed to get the Feishu user token" else "Missing Feishu user authorization",
                     message = refreshFailure?.message
-                        ?: "请先在设置 -> 模块配置中完成飞书用户认证。若需要自动刷新，请在飞书后台为应用开启 offline_access 权限，并打开刷新 user_access_token 开关"
+                        ?: "Sign in to Feishu in Settings -> Module configuration first. For automatic renewal, enable the offline_access permission in the Feishu console and turn on user_access_token refresh"
                 )
             }
 
@@ -203,21 +203,21 @@ object FeishuModuleConfig {
                 TokenResolution.Success(exchangedTokens.userAccessToken.token)
             } catch (e: IOException) {
                 TokenResolution.Failure(
-                    title = "网络错误",
-                    message = e.message ?: "获取飞书用户令牌时发生网络错误"
+                    title = "Network Error",
+                    message = e.message ?: "Network error while getting the Feishu user token"
                 )
             } catch (e: FeishuAuthException) {
                 if (shouldClearUserAuthorizationCode(e.code)) {
                     clearUserAuthorizationCode(prefs)
                 }
                 TokenResolution.Failure(
-                    title = "获取飞书用户令牌失败",
-                    message = e.message ?: "获取飞书用户令牌失败"
+                    title = "Failed to get the Feishu user token",
+                    message = e.message ?: "Failed to get the Feishu user token"
                 )
             } catch (e: Exception) {
                 TokenResolution.Failure(
-                    title = "获取飞书用户令牌失败",
-                    message = e.localizedMessage ?: "获取飞书用户令牌失败"
+                    title = "Failed to get the Feishu user token",
+                    message = e.localizedMessage ?: "Failed to get the Feishu user token"
                 )
             }
         }
@@ -255,15 +255,15 @@ object FeishuModuleConfig {
             val appSecret = getAppSecret(appContext)
             if (appId.isBlank() || appSecret.isBlank()) {
                 return UserAuthorizationResolution.Failure(
-                    title = "缺少飞书配置",
-                    message = "请先在设置 -> 模块配置中填写飞书 App ID 和 App Secret"
+                    title = "Missing Feishu settings",
+                    message = "Enter the Feishu App ID and App Secret in Settings -> Module configuration first"
                 )
             }
 
             if (trimmedAuthCode.isBlank()) {
                 return UserAuthorizationResolution.Failure(
-                    title = "获取飞书用户令牌失败",
-                    message = "飞书未返回有效的授权结果，请重新开始认证"
+                    title = "Failed to get the Feishu user token",
+                    message = "Feishu returned no valid authorization result, sign in again"
                 )
             }
 
@@ -295,21 +295,21 @@ object FeishuModuleConfig {
                 )
             } catch (e: IOException) {
                 UserAuthorizationResolution.Failure(
-                    title = "网络错误",
-                    message = e.message ?: "获取飞书用户令牌时发生网络错误"
+                    title = "Network Error",
+                    message = e.message ?: "Network error while getting the Feishu user token"
                 )
             } catch (e: FeishuAuthException) {
                 if (shouldClearUserAuthorizationCode(e.code)) {
                     clearUserAuthorizationCode(prefs)
                 }
                 UserAuthorizationResolution.Failure(
-                    title = "获取飞书用户令牌失败",
-                    message = e.message ?: "获取飞书用户令牌失败"
+                    title = "Failed to get the Feishu user token",
+                    message = e.message ?: "Failed to get the Feishu user token"
                 )
             } catch (e: Exception) {
                 UserAuthorizationResolution.Failure(
-                    title = "获取飞书用户令牌失败",
-                    message = e.localizedMessage ?: "获取飞书用户令牌失败"
+                    title = "Failed to get the Feishu user token",
+                    message = e.localizedMessage ?: "Failed to get the Feishu user token"
                 )
             }
         }
@@ -348,8 +348,8 @@ object FeishuModuleConfig {
             val appSecret = getAppSecret(appContext)
             if (appId.isBlank() || appSecret.isBlank()) {
                 return TokenResolution.Failure(
-                    title = "缺少飞书配置",
-                    message = "请先在设置 -> 模块配置中填写飞书 App ID 和 App Secret"
+                    title = "Missing Feishu settings",
+                    message = "Enter the Feishu App ID and App Secret in Settings -> Module configuration first"
                 )
             }
 
@@ -362,22 +362,22 @@ object FeishuModuleConfig {
                 )
                 saveCachedAppTokens(prefs, refreshedTokens)
                 val resolvedToken = tokenSelector(refreshedTokens, System.currentTimeMillis())
-                    ?: throw FeishuAuthException("飞书返回的访问令牌无效")
+                    ?: throw FeishuAuthException("Feishu returned an invalid access token")
                 TokenResolution.Success(resolvedToken)
             } catch (e: IOException) {
                 TokenResolution.Failure(
-                    title = "网络错误",
-                    message = e.message ?: "请求飞书访问令牌时发生网络错误"
+                    title = "Network Error",
+                    message = e.message ?: "Network error while requesting the Feishu access token"
                 )
             } catch (e: FeishuAuthException) {
                 TokenResolution.Failure(
                     title = title,
-                    message = e.message ?: "请求飞书访问令牌失败"
+                    message = e.message ?: "Failed to request the Feishu access token"
                 )
             } catch (e: Exception) {
                 TokenResolution.Failure(
                     title = title,
-                    message = e.localizedMessage ?: "请求飞书访问令牌失败"
+                    message = e.localizedMessage ?: "Failed to request the Feishu access token"
                 )
             }
         }
@@ -400,16 +400,16 @@ object FeishuModuleConfig {
         )
 
         val code = responseJson.get("code")?.asInt ?: -1
-        val msg = responseJson.get("msg")?.asString ?: "未知错误"
+        val msg = responseJson.get("msg")?.asString ?: "Unknown error"
         if (code != 0) {
-            throw FeishuAuthException("错误码: $code, 消息: $msg", code)
+            throw FeishuAuthException("Error code: $code, message: $msg", code)
         }
 
         val appAccessToken = responseJson.get("app_access_token")?.asString?.trim().orEmpty()
         val tenantAccessToken = responseJson.get("tenant_access_token")?.asString?.trim().orEmpty()
         val expireSeconds = responseJson.get("expire")?.asLong ?: 0L
         if (appAccessToken.isBlank() || tenantAccessToken.isBlank() || expireSeconds <= 0L) {
-            throw FeishuAuthException("飞书返回的 app_access_token 或 tenant_access_token 无效")
+            throw FeishuAuthException("Feishu returned an invalid app_access_token or tenant_access_token")
         }
 
         val expiresAtMillis = calculateExpiresAtMillis(
@@ -490,14 +490,14 @@ object FeishuModuleConfig {
         val errorDescription = responseJson.get("error_description")?.asString
         val error = responseJson.get("error")?.asString
         if (code != 0) {
-            val message = errorDescription ?: error ?: responseJson.get("msg")?.asString ?: "未知错误"
-            throw FeishuAuthException("错误码: $code, 消息: $message", code)
+            val message = errorDescription ?: error ?: responseJson.get("msg")?.asString ?: "Unknown error"
+            throw FeishuAuthException("Error code: $code, message: $message", code)
         }
 
         val userAccessToken = responseJson.get("access_token")?.asString?.trim().orEmpty()
         val expiresIn = responseJson.get("expires_in")?.asLong ?: 0L
         if (userAccessToken.isBlank() || expiresIn <= 0L) {
-            throw FeishuAuthException("飞书返回的 user_access_token 无效")
+            throw FeishuAuthException("Feishu returned an invalid user_access_token")
         }
 
         val nowMillis = System.currentTimeMillis()
@@ -544,13 +544,13 @@ object FeishuModuleConfig {
         client.newCall(request).execute().use { response ->
             val responseBody = response.body?.string().orEmpty()
             if (responseBody.isBlank()) {
-                throw FeishuAuthException("飞书返回了空响应")
+                throw FeishuAuthException("Feishu returned an empty response")
             }
 
             val responseJson = try {
                 JsonParser.parseString(responseBody).asJsonObject
             } catch (_: Exception) {
-                throw FeishuAuthException("飞书返回了无法解析的响应")
+                throw FeishuAuthException("Feishu returned an unreadable response")
             }
 
             if (!response.isSuccessful) {

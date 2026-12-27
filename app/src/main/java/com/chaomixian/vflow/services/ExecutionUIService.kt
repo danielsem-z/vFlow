@@ -37,7 +37,7 @@ class ExecutionUIService(private val context: Context) {
         private const val TAG = "ExecutionUIService"
         var inputCompletable: CompletableDeferred<Any?>? = null
         private const val INTERACTIVE_CHANNEL_ID = "vflow_interactive_notifications"
-        private const val INTERACTIVE_CHANNEL_NAME = "交互式请求"
+        private const val INTERACTIVE_CHANNEL_NAME = "Interactive request"
         private const val QUICK_VIEW_TEXT_LIMIT = 50_000
         private val notificationIdCounter = AtomicInteger(1000)
 
@@ -64,7 +64,7 @@ class ExecutionUIService(private val context: Context) {
                 INTERACTIVE_CHANNEL_NAME,
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "用于在工作流执行期间请求用户交互"
+                description = "Used to ask for user interaction while a workflow runs"
             }
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             manager.createNotificationChannel(channel)
@@ -126,7 +126,7 @@ class ExecutionUIService(private val context: Context) {
      *  从 Intent 构建 `am start` 命令，并处理 Serializable extra。
      */
     private fun buildAmStartCommand(intent: Intent): String {
-        val component = intent.component?.flattenToString() ?: throw IllegalArgumentException("Intent 必须有明确的组件")
+        val component = intent.component?.flattenToString() ?: throw IllegalArgumentException("The Intent needs an explicit component")
         val commandBuilder = StringBuilder("am start -n $component")
 
         val flags = intent.flags
@@ -192,7 +192,7 @@ class ExecutionUIService(private val context: Context) {
             putExtra("input_type", type)
             putExtra("title", title)
         }
-        return startActivityAndAwaitResult(intent, title, "点击这里输入 $type").await()
+        return startActivityAndAwaitResult(intent, title, "Tap here to enter $type").await()
     }
 
     suspend fun requestMenuChoice(title: String, choices: List<String>): Int? {
@@ -252,7 +252,7 @@ class ExecutionUIService(private val context: Context) {
             putExtra("title", title)
             putExtra("content", imageUri)
         }
-        startActivityAndAwaitResult(intent, title, "点击查看图片").await()
+        startActivityAndAwaitResult(intent, title, "Tap to view image").await()
     }
 
 
@@ -264,7 +264,7 @@ class ExecutionUIService(private val context: Context) {
         val intent = Intent(context, OverlayUIActivity::class.java).apply {
             putExtra("request_type", "pick_image")
         }
-        return startActivityAndAwaitResult(intent, "选择图片", "请点击以从相册中选择一张图片").await() as? String
+        return startActivityAndAwaitResult(intent, "Select an image", "Tap to choose an image from the gallery").await() as? String
     }
 
     /**
@@ -278,7 +278,7 @@ class ExecutionUIService(private val context: Context) {
             putExtra("request_type", "workflow_chooser")
             putExtra("workflow_list", workflowInfo as Serializable)
         }
-        return startActivityAndAwaitResult(intent, "选择工作流", "有多个工作流可处理此操作，请选择一个").await() as? String
+        return startActivityAndAwaitResult(intent, "Select Workflow", "Several workflows can handle this action, choose one").await() as? String
     }
 
     /**
@@ -305,7 +305,7 @@ class ExecutionUIService(private val context: Context) {
                 else -> return false
             }
         }
-        return startActivityAndAwaitResult(intent, "分享", "点击以打开系统分享菜单").await() as? Boolean
+        return startActivityAndAwaitResult(intent, "Share", "Tap to open the system share sheet").await() as? Boolean
     }
 
     /**
@@ -316,7 +316,7 @@ class ExecutionUIService(private val context: Context) {
         val intent = Intent(context, OverlayUIActivity::class.java).apply {
             putExtra("request_type", "media_projection")
         }
-        return startActivityAndAwaitResult(intent, "需要截图权限", "请点击以授予vFlow屏幕截图权限").await() as? Intent
+        return startActivityAndAwaitResult(intent, "Screenshot permission needed", "Tap to grant vFlow the screenshot permission").await() as? Intent
     }
 
     /**

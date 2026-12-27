@@ -27,9 +27,9 @@ import com.chaomixian.vflow.ui.workflow_editor.PillUtil
 class OnUiEventModule : BaseBlockModule() {
     override val id = ON_EVENT_START_ID
     override val metadata = ActionMetadata(
-        name = "当组件被操作",  // Fallback
+        name = "On Component Event",  // Fallback
         nameStringRes = R.string.module_vflow_ui_interaction_on_event_name,
-        description = "监听指定组件的点击或修改事件。",  // Fallback
+        description = "Listen for click or modification events on specified component.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_interaction_on_event_desc,
         iconRes = R.drawable.rounded_earbuds_24,
         category = "UI 组件",
@@ -40,7 +40,7 @@ class OnUiEventModule : BaseBlockModule() {
 
     override fun getInputs() = listOf(
         // 只接受 VUiComponent 对象本身（不接受属性）
-        InputDefinition("target_id", "目标组件", ParameterType.ANY, "",
+        InputDefinition("target_id", "Target Component", ParameterType.ANY, "",
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(VTypeRegistry.UI_COMPONENT.id)
         )
@@ -48,7 +48,7 @@ class OnUiEventModule : BaseBlockModule() {
 
     override fun getOutputs(step: ActionStep?) = listOf(
         // 输出事件携带的值 (例如开关的 true/false，输入框的文本)
-        OutputDefinition("value", "事件值", VTypeRegistry.ANY.id)
+        OutputDefinition("value", "Event Value", VTypeRegistry.ANY.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep) =
@@ -57,12 +57,12 @@ class OnUiEventModule : BaseBlockModule() {
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
         // 获取当前事件
         val event = context.getVariableAsEvent(KEY_CURRENT_EVENT)?.event ?: run {
-            return ExecutionResult.Failure("环境错误", appContext.getString(R.string.error_vflow_ui_wrong_place))
+            return ExecutionResult.Failure("Environment Error", appContext.getString(R.string.error_vflow_ui_wrong_place))
         }
 
         // 获取目标组件（必须是 VUiComponent 对象）
         val targetComponent = context.getVariableAsUiComponent("target_id")
-            ?: return ExecutionResult.Failure("参数错误", appContext.getString(R.string.error_vflow_ui_wrong_target))
+            ?: return ExecutionResult.Failure("Parameter error", appContext.getString(R.string.error_vflow_ui_wrong_target))
 
         // 判断事件是否匹配目标组件
         if (event.elementId == targetComponent.getId()) {
@@ -80,7 +80,7 @@ class OnUiEventModule : BaseBlockModule() {
 class EndOnUiEventModule : BaseModule() {
     override val id = ON_EVENT_END_ID
     override val metadata = ActionMetadata(
-        name = "结束监听",  // Fallback
+        name = "End listener",  // Fallback
         nameStringRes = R.string.module_vflow_ui_interaction_on_event_end_name,
         description = "",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_interaction_on_event_end_desc,
@@ -130,9 +130,9 @@ class UpdateUiComponentModule : BaseModule() {
     }
     override val id = "vflow.ui.interaction.update"
     override val metadata = ActionMetadata(
-        name = "更新组件",  // Fallback
+        name = "Update component",  // Fallback
         nameStringRes = R.string.module_vflow_ui_interaction_update_name,
-        description = "修改组件属性（如文本、可见性、布局）。",  // Fallback
+        description = "Modify component properties (such as text, visibility, layout).",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_interaction_update_desc,
         iconRes = R.drawable.rounded_dashboard_2_edit_24,
         category = "UI 组件",
@@ -140,11 +140,11 @@ class UpdateUiComponentModule : BaseModule() {
     )
 
     override fun getInputs() = listOf(
-        InputDefinition("target_id", "目标组件", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_target_component),
-        InputDefinition("text", "新文本", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_new_text),
+        InputDefinition("target_id", "Target Component", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_target_component),
+        InputDefinition("text", "New Text", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_new_text),
         InputDefinition(
             "visible",
-            "可见性",
+            "Visibility",
             ParameterType.ENUM,
             VISIBILITY_KEEP,
             options = listOf(VISIBILITY_KEEP, VISIBILITY_SHOW, VISIBILITY_HIDE),
@@ -163,14 +163,14 @@ class UpdateUiComponentModule : BaseModule() {
             ),
             nameStringRes = R.string.param_vflow_ui_visibility
         ),
-        InputDefinition("padding", "内边距", ParameterType.NUMBER, 0, nameStringRes = R.string.param_vflow_ui_padding),
-        InputDefinition("margin", "外边距", ParameterType.NUMBER, 0, nameStringRes = R.string.param_vflow_ui_margin),
-        InputDefinition("textSize", "文本大小(sp)", ParameterType.NUMBER, 0, nameStringRes = R.string.param_vflow_ui_text_size),
-        InputDefinition("background", "背景色", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_background)
+        InputDefinition("padding", "Padding", ParameterType.NUMBER, 0, nameStringRes = R.string.param_vflow_ui_padding),
+        InputDefinition("margin", "Margin", ParameterType.NUMBER, 0, nameStringRes = R.string.param_vflow_ui_margin),
+        InputDefinition("textSize", "Text size", ParameterType.NUMBER, 0, nameStringRes = R.string.param_vflow_ui_text_size),
+        InputDefinition("background", "Background Color", ParameterType.STRING, "", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_background)
     )
 
     override fun getOutputs(step: ActionStep?) = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep) =
@@ -178,7 +178,7 @@ class UpdateUiComponentModule : BaseModule() {
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
         val sessionId = context.getVariableAsString(KEY_UI_SESSION_ID).ifEmpty {
-            return ExecutionResult.Failure("错误", appContext.getString(R.string.error_vflow_ui_session_missing))
+            return ExecutionResult.Failure("Error", appContext.getString(R.string.error_vflow_ui_session_missing))
         }
 
         // 提取目标组件 ID（支持 VUiComponent 对象或字符串）
@@ -187,7 +187,7 @@ class UpdateUiComponentModule : BaseModule() {
 
         // 验证 targetId 不为空
         if (targetId.isEmpty()) {
-            return ExecutionResult.Failure("参数错误", appContext.getString(R.string.error_vflow_ui_empty_target_id))
+            return ExecutionResult.Failure("Parameter error", appContext.getString(R.string.error_vflow_ui_empty_target_id))
         }
 
         val payload = mutableMapOf<String, Any?>()
@@ -266,9 +266,9 @@ class UpdateUiComponentModule : BaseModule() {
 class GetComponentValueModule : BaseModule() {
     override val id = "vflow.ui.interaction.get_value"
     override val metadata = ActionMetadata(
-        name = "获取组件",  // Fallback
+        name = "Get Component",  // Fallback
         nameStringRes = R.string.module_vflow_ui_interaction_get_value_name,
-        description = "获取UI组件对象或其值。",  // Fallback
+        description = "Get UI component object or its value.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_interaction_get_value_desc,
         iconRes = R.drawable.rounded_earbuds_24,
         category = "UI 组件",
@@ -276,12 +276,12 @@ class GetComponentValueModule : BaseModule() {
     )
 
     override fun getInputs() = listOf(
-        InputDefinition("component_id", "组件 ID", ParameterType.STRING, "", acceptsMagicVariable = true)
+        InputDefinition("component_id", "Component ID", ParameterType.STRING, "", acceptsMagicVariable = true)
     )
 
     override fun getOutputs(step: ActionStep?) = listOf(
-        OutputDefinition("component", "组件对象", VTypeRegistry.UI_COMPONENT.id),
-        OutputDefinition("value", "组件值", VTypeRegistry.ANY.id)
+        OutputDefinition("component", "Component Object", VTypeRegistry.UI_COMPONENT.id),
+        OutputDefinition("value", "Component Value", VTypeRegistry.ANY.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep) =
@@ -317,7 +317,7 @@ class GetComponentValueModule : BaseModule() {
                 "value" to (currentValue ?: VObjectFactory.from(element.defaultValue))
             ))
         } else {
-            ExecutionResult.Failure("组件未找到", appContext.getString(R.string.error_vflow_ui_component_not_found, componentId))
+            ExecutionResult.Failure("Component not found", appContext.getString(R.string.error_vflow_ui_component_not_found, componentId))
         }
     }
 }
@@ -341,9 +341,9 @@ class GetComponentValueModule : BaseModule() {
 class ExitActivityModule : BaseModule() {
     override val id = "vflow.ui.interaction.exit"
     override val metadata = ActionMetadata(
-        name = "退出界面",  // Fallback
+        name = "Exit Activity",  // Fallback
         nameStringRes = R.string.module_vflow_ui_interaction_exit_name,
-        description = "主动退出并销毁当前界面。",  // Fallback
+        description = "Actively exit and destroy current activity.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_interaction_exit_desc,
         iconRes = R.drawable.rounded_close_small_24,
         category = "UI 组件",
@@ -354,13 +354,13 @@ class ExitActivityModule : BaseModule() {
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
         val sessionId = context.getVariableAsString(KEY_UI_SESSION_ID).ifEmpty {
-            return ExecutionResult.Failure("错误", appContext.getString(R.string.error_vflow_ui_session_missing))
+            return ExecutionResult.Failure("Error", appContext.getString(R.string.error_vflow_ui_session_missing))
         }
 
         // 检查是否在循环栈中
         val loopState = context.loopStack.peek() as? UiLoopState
         if (loopState?.sessionId != sessionId) {
-            return ExecutionResult.Failure("环境错误", appContext.getString(R.string.error_vflow_ui_wrong_place))
+            return ExecutionResult.Failure("Environment Error", appContext.getString(R.string.error_vflow_ui_wrong_place))
         }
 
         // 退出循环栈

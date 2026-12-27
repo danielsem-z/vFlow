@@ -19,7 +19,7 @@ class CallTriggerModule : BaseModule() {
         private val CALL_TYPE_OPTIONS = listOf(TYPE_ANY, TYPE_INCOMING, TYPE_ANSWERED, TYPE_ENDED)
         private val CALL_TYPE_INPUT = InputDefinition(
             id = "call_type",
-            name = "触发类型",
+            name = "Trigger Type",
             staticType = ParameterType.ENUM,
             defaultValue = TYPE_ANY,
             options = CALL_TYPE_OPTIONS,
@@ -47,8 +47,8 @@ class CallTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_call_name,
         descriptionStringRes = R.string.module_vflow_trigger_call_desc,
-        name = "电话触发",
-        description = "当有来电、通话接通或挂断时触发工作流",
+        name = "Call Trigger",
+        description = "Trigger workflow when there is an incoming call, call answered, or call ended",
         iconRes = R.drawable.rounded_call_24,
         category = "触发器",
         categoryId = "trigger"
@@ -58,7 +58,7 @@ class CallTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(CALL_TYPE_INPUT)
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("call_state", "通话状态", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_call_state_name)
+        OutputDefinition("call_state", "Call State", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_call_state_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

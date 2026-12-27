@@ -12,7 +12,7 @@ object CodeExtractor {
     private val sensitivePhrases = listOf(
         "code", "One[-\\s]Time[-\\s]Password", "کد", "رمز", "\\bOTP\\W", "\\b2FA\\W",
         "Einmalkennwort", "contraseña", "c[oó]digo", "clave", "\\bel siguiente PIN\\W",
-        "验证码", "校验码", "識別碼", "認證", "驗證", "动态码", "動態碼", "код", "סיסמ",
+        "Verification Code", "校验码", "識別碼", "認證", "驗證", "动态码", "動態碼", "код", "סיסמ",
         "\\bהקוד\\W", "\\bקוד\\W", "\\bKodu\\W", "\\bKodunuz\\W", "인증번호", "PIN"
     )
 

@@ -17,8 +17,8 @@ class Rc4CryptoModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_rc4_name,
         descriptionStringRes = R.string.module_vflow_data_rc4_desc,
-        name = "RC4 加解密",
-        description = "使用 RC4 对文本进行加密或解密",
+        name = "RC4 Encrypt/Decrypt",
+        description = "Encrypt or decrypt text using RC4",
         iconRes = R.drawable.rounded_chef_hat_24,
         category = "数据处理",
         categoryId = "data"

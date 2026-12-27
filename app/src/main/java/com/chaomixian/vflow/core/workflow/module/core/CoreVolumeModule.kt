@@ -46,9 +46,9 @@ class CoreVolumeModule : BaseModule() {
 
     override val id = "vflow.core.volume"
     override val metadata = ActionMetadata(
-        name = "音量控制",
+        name = "Volume Control",
         nameStringRes = R.string.module_vflow_core_volume_name,
-        description = "使用 vFlow Core 控制不同音频流的音量（音乐/通知/铃声等）。",
+        description = "Control volume for different audio streams using vFlow Core (music/notification/ring etc).",
         descriptionStringRes = R.string.module_vflow_core_volume_desc,
         iconRes = R.drawable.rounded_volume_up_24,
         category = "Core (Beta)",
@@ -137,22 +137,22 @@ class CoreVolumeModule : BaseModule() {
     }
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        actionInput("music_action", "音乐操作", R.string.param_vflow_core_volume_music_action_name),
-        valueInput("music_value", "音乐音量", R.string.param_vflow_core_volume_music_value_name),
-        actionInput("notification_action", "通知操作", R.string.param_vflow_core_volume_notification_action_name),
-        valueInput("notification_value", "通知音量", R.string.param_vflow_core_volume_notification_value_name),
-        actionInput("ring_action", "铃声操作", R.string.param_vflow_core_volume_ring_action_name),
-        valueInput("ring_value", "铃声音量", R.string.param_vflow_core_volume_ring_value_name),
-        actionInput("system_action", "系统操作", R.string.param_vflow_core_volume_system_action_name),
-        valueInput("system_value", "系统音量", R.string.param_vflow_core_volume_system_value_name),
-        actionInput("alarm_action", "闹钟操作", R.string.param_vflow_core_volume_alarm_action_name),
-        valueInput("alarm_value", "闹钟音量", R.string.param_vflow_core_volume_alarm_value_name)
+        actionInput("music_action", "Music Action", R.string.param_vflow_core_volume_music_action_name),
+        valueInput("music_value", "Music Volume", R.string.param_vflow_core_volume_music_value_name),
+        actionInput("notification_action", "Notification Action", R.string.param_vflow_core_volume_notification_action_name),
+        valueInput("notification_value", "Notification Volume", R.string.param_vflow_core_volume_notification_value_name),
+        actionInput("ring_action", "Ring Action", R.string.param_vflow_core_volume_ring_action_name),
+        valueInput("ring_value", "Ring Volume", R.string.param_vflow_core_volume_ring_value_name),
+        actionInput("system_action", "System Action", R.string.param_vflow_core_volume_system_action_name),
+        valueInput("system_value", "System Volume", R.string.param_vflow_core_volume_system_value_name),
+        actionInput("alarm_action", "Alarm Action", R.string.param_vflow_core_volume_alarm_action_name),
+        valueInput("alarm_value", "Alarm Volume", R.string.param_vflow_core_volume_alarm_value_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "success",
-            "是否成功",
+            "Success",
             VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_core_volume_success_name
         )
@@ -281,7 +281,7 @@ class CoreVolumeModule : BaseModule() {
         val streamName = getStreamName(context, stream)
         val pill = PillUtil.createPillFromParam(rawValue, inputDef)
         return when (action) {
-            ACTION_SET -> PillUtil.buildSpannable(context, "${streamName}设为", pill)
+            ACTION_SET -> PillUtil.buildSpannable(context, "${streamName}Set to", pill)
             ACTION_MUTE -> context.getString(R.string.summary_vflow_core_volume_action_mute, streamName)
             ACTION_UNMUTE -> context.getString(R.string.summary_vflow_core_volume_action_unmute, streamName)
             else -> null

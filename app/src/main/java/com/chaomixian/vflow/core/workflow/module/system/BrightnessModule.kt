@@ -21,8 +21,8 @@ class BrightnessModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_brightness_name,
         descriptionStringRes = R.string.module_vflow_system_brightness_desc,
-        name = "屏幕亮度设置",  // Fallback
-        description = "设置屏幕的亮度值",  // Fallback
+        name = "Screen Brightness",  // Fallback
+        description = "Set screen brightness value",  // Fallback
         iconRes = R.drawable.rounded_brightness_5_24,
         category = "应用与系统",
         categoryId = "device"
@@ -39,7 +39,7 @@ class BrightnessModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "brightness_level",
-            name = "亮度值 (0-255)",  // Fallback
+            name = "Brightness (0-255)",  // Fallback
             staticType = ParameterType.NUMBER,
             defaultValue = 128.0,
             acceptsMagicVariable = true,
@@ -50,7 +50,7 @@ class BrightnessModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id
         )
     )
@@ -76,13 +76,13 @@ class BrightnessModule : BaseModule() {
             val rawValue = context.getVariable("brightness_level")
             val rawValueStr = when (rawValue) {
                 is VString -> rawValue.raw
-                is VNull -> "空值"
+                is VNull -> "Empty value"
                 is VNumber -> rawValue.raw.toString()
-                else -> rawValue?.toString() ?: "未知"
+                else -> rawValue?.toString() ?: "Unknown"
             }
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_brightness_invalid_level),
-                "无法将 '$rawValueStr' 解析为有效的亮度值 (0-255)。"
+                "Could not parse '$rawValueStr' as a valid brightness value (0-255)."
             )
         }
 
@@ -93,7 +93,7 @@ class BrightnessModule : BaseModule() {
             )
         }
 
-        onProgress(ProgressUpdate("正在设置屏幕亮度为 $level..."))
+        onProgress(ProgressUpdate("Setting screen brightness to $level..."))
 
         return try {
             val resolver = context.applicationContext.contentResolver
@@ -105,7 +105,7 @@ class BrightnessModule : BaseModule() {
         } catch (e: Exception) {
             ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_brightness_set_failed),
-                e.localizedMessage ?: "发生未知错误"
+                e.localizedMessage ?: "Unknown error occurred"
             )
         }
     }

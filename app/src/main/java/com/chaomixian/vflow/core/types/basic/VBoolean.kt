@@ -33,7 +33,7 @@ data class VBoolean(override val raw: Boolean) : EnhancedBaseVObject(), Parcelab
 object VBooleanCompanion {
     // 属性注册表：所有 VBoolean 实例共享
     val registry: PropertyRegistry = PropertyRegistry().apply {
-        register("not", "非", "反转", "invert", returnType = VTypeRegistry.BOOLEAN, displayName = "反转", nameStringRes = R.string.vtype_boolean_not, getter = { host ->
+        register("not", "非", "反转", "invert", returnType = VTypeRegistry.BOOLEAN, displayName = "Reverse", nameStringRes = R.string.vtype_boolean_not, getter = { host ->
             VBoolean(!(host as VBoolean).raw)
         })
     }

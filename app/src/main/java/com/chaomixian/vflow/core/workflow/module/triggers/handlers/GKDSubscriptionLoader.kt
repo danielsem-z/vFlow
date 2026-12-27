@@ -58,10 +58,10 @@ internal object GKDSubscriptionLoader {
             val fresh = cache.isFile && System.currentTimeMillis() - cache.lastModified() < CACHE_TTL_MS
             if (fresh) readParsedFile(cache)?.let { return@withLock it }
 
-            val content = attempt("下载订阅失败") { download(url) }
+            val content = attempt("Failed to download subscription") { download(url) }
             val rules = content?.let { parseSubscriptionContent(it) }
             if (rules != null) {
-                attempt("写入订阅缓存失败: ${cache.absolutePath}") { replaceCache(cache, content) }
+                attempt("Failed to write the subscription cache: ${cache.absolutePath}") { replaceCache(cache, content) }
                 return@withLock rules
             }
 
@@ -76,19 +76,19 @@ internal object GKDSubscriptionLoader {
     suspend fun downloadToFile(url: String, file: File) = withContext(Dispatchers.IO) {
         cacheMutex.withLock {
             val content = download(url)
-            if (parseSubscriptionContent(content) == null) throw IOException("订阅格式无效")
+            if (parseSubscriptionContent(content) == null) throw IOException("Invalid subscription format")
             replaceCache(file, content)
         }
     }
 
     class HttpFailure(val statusCode: Int) : IOException("HTTP $statusCode")
 
-    class EmptyResponse : IOException("订阅响应体为空")
+    class EmptyResponse : IOException("Empty subscription response")
 
     private suspend fun readParsedFile(file: File): List<ResolvedGKDRule>? {
         if (!file.isFile) return null
         val context = currentCoroutineContext()
-        val content = attempt("读取规则文件失败: ${file.absolutePath}") {
+        val content = attempt("Failed to read the rules file: ${file.absolutePath}") {
             checkSize(file.length())
             file.source().buffer().use { source ->
                 source.readSubscriptionBytes { context.ensureActive() }.toString(Charsets.UTF_8)
@@ -134,7 +134,7 @@ internal object GKDSubscriptionLoader {
     }
 
     private fun checkSize(size: Long) {
-        if (size > MAX_SUBSCRIPTION_BYTES) throw IOException("订阅超过 $MAX_SUBSCRIPTION_BYTES 字节")
+        if (size > MAX_SUBSCRIPTION_BYTES) throw IOException("Subscription is larger than $MAX_SUBSCRIPTION_BYTES bytes")
     }
 
     private suspend fun replaceCache(cache: File, content: String) {
@@ -166,9 +166,9 @@ internal object GKDSubscriptionLoader {
     private suspend fun parseSubscriptionContent(content: String): List<ResolvedGKDRule>? {
         val context = currentCoroutineContext()
         context.ensureActive()
-        return attempt("解析订阅内容失败") {
+        return attempt("Failed to parse the subscription") {
             val root = Json5.parseToJson5Element(content.trim()) as? JsonObject
-                ?: throw IOException("订阅根元素不是对象")
+                ?: throw IOException("The subscription root is not an object")
             context.ensureActive()
             val apps = root["apps"]?.takeUnless { it == JsonNull }
             val globalGroups = root["globalGroups"]?.takeUnless { it == JsonNull }
@@ -177,7 +177,7 @@ internal object GKDSubscriptionLoader {
                 val hasMetadata = root["id"]?.jsonPrimitive?.intOrNull != null &&
                     root["version"]?.jsonPrimitive?.intOrNull != null
                 if (apps != null || globalGroups != null || !hasMetadata) {
-                    throw IOException("订阅缺少规则列表或标识")
+                    throw IOException("The subscription has no rules list or identifier")
                 }
             }
             parseJsonElement(root, context)
@@ -234,7 +234,7 @@ internal object GKDSubscriptionLoader {
                             return@forEachIndexed
                         }
 
-                        val groupName = groupObj["name"]?.jsonPrimitive?.content ?: "未命名"
+                        val groupName = groupObj["name"]?.jsonPrimitive?.content ?: "Unnamed"
 
                         val rulesElement = groupObj["rules"]
                         if (rulesElement is JsonArray) {
@@ -285,7 +285,7 @@ internal object GKDSubscriptionLoader {
                     return@forEachIndexed
                 }
 
-                val groupName = groupObj["name"]?.jsonPrimitive?.content ?: "全局"
+                val groupName = groupObj["name"]?.jsonPrimitive?.content ?: "Global"
 
                 val rulesElement = groupObj["rules"]
                 if (rulesElement is JsonArray) {
@@ -325,7 +325,7 @@ internal object GKDSubscriptionLoader {
         groupName: String,
         appId: String?
     ): ResolvedGKDRule? {
-        val ruleName = ruleObj["name"]?.jsonPrimitive?.content ?: "未命名规则"
+        val ruleName = ruleObj["name"]?.jsonPrimitive?.content ?: "Unnamed rule"
         val ruleKey = ruleObj["key"]?.jsonPrimitive?.int
 
         // 解析 preKeys（可能是单个数字或数组）

@@ -50,7 +50,7 @@ class KeyEventTriggerModule : BaseModule() {
         fun actionTypeInputDefinition(): InputDefinition {
             return InputDefinition(
                 id = "action_type",
-                name = "操作类型",
+                name = "Operation Type",
                 staticType = ParameterType.ENUM,
                 defaultValue = ACTION_SINGLE_CLICK,
                 options = ACTION_OPTIONS,
@@ -72,8 +72,8 @@ class KeyEventTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_key_event_name,
         descriptionStringRes = R.string.module_vflow_trigger_key_event_desc,
-        name = "按键触发",  // Fallback
-        description = "当指定的物理按键被按下时，触发此工作流（需要Shizuku或Root）",  // Fallback
+        name = "Key Event Trigger",  // Fallback
+        description = "Trigger this workflow when specified physical key is pressed (requires Shizuku or Root)",  // Fallback
         iconRes = R.drawable.rounded_horizontal_align_bottom_24,
         category = "触发器",
         categoryId = "trigger"
@@ -101,8 +101,8 @@ class KeyEventTriggerModule : BaseModule() {
     }
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition("device", "输入设备", ParameterType.STRING, "/dev/input/event0", nameStringRes = R.string.param_vflow_trigger_key_event_device_name),
-        InputDefinition("key_code", "按键码", ParameterType.STRING, "116", nameStringRes = R.string.param_vflow_trigger_key_event_key_code_name),
+        InputDefinition("device", "Input Device", ParameterType.STRING, "/dev/input/event0", nameStringRes = R.string.param_vflow_trigger_key_event_device_name),
+        InputDefinition("key_code", "Key Code", ParameterType.STRING, "116", nameStringRes = R.string.param_vflow_trigger_key_event_key_code_name),
         actionTypeInputDefinition()
     )
 

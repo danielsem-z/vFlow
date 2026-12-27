@@ -198,7 +198,7 @@ class CoreScreenOperationModuleUIProvider : ModuleUIProvider {
         } else {
             // 普通输入框
             val textInputLayout = TextInputLayout(context).apply {
-                hint = "输入坐标 x,y (例如: 500,1000)"
+                hint = "Enter coordinates x,y (e.g. 500,1000)"
                 boxBackgroundMode = TextInputLayout.BOX_BACKGROUND_OUTLINE
             }
             val editText = TextInputEditText(context).apply {

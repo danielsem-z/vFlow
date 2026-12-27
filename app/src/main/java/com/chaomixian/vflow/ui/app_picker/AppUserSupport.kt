@@ -19,7 +19,7 @@ object AppUserSupport {
 
     fun getUserLabel(context: Context, userId: Int): String {
         return if (Locale.getDefault().language.startsWith("zh")) {
-            "用户 $userId"
+            "User $userId"
         } else {
             "User $userId"
         }

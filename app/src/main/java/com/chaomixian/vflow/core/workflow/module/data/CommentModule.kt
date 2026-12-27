@@ -12,8 +12,8 @@ class CommentModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_comment_name,
         descriptionStringRes = R.string.module_vflow_data_comment_desc,
-        name = "注释",
-        description = "添加注释说明，用于记录工作流的设计思路和目的。执行时会被跳过。",
+        name = "Comment",
+        description = "Add comments to document your workflow design. Will be skipped during execution.",
         iconRes = R.drawable.rounded_add_comment_24,
         category = "数据",
         categoryId = "data"
@@ -22,7 +22,7 @@ class CommentModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "content",
-            name = "注释内容",
+            name = "Comment Content",
             nameStringRes = R.string.param_vflow_data_comment_content_name,
             staticType = ParameterType.STRING,
             defaultValue = "",

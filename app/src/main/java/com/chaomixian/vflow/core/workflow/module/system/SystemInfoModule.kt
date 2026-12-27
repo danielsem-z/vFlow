@@ -26,9 +26,9 @@ class SystemInfoModule : BaseModule() {
 
     // 模块的元数据，定义其在编辑器中的显示名称、描述、图标和分类
     override val metadata: ActionMetadata = ActionMetadata(
-        name = "获取系统信息",  // Fallback
+        name = "Get System Info",  // Fallback
         nameStringRes = R.string.module_vflow_system_systeminfo_name,
-        description = "获取当前系统的信息。",  // Fallback
+        description = "Get current system information.",  // Fallback
         descriptionStringRes = R.string.module_vflow_system_systeminfo_desc,
         iconRes = R.drawable.baseline_perm_device_information_24,
         category = "应用与系统",
@@ -47,7 +47,7 @@ class SystemInfoModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "infotype",
-            name = "信息类型",
+            name = "Info Type",
             nameStringRes = R.string.param_vflow_system_systeminfo_type_name,
             staticType = ParameterType.ENUM,
             options = listOf(INFO_MODEL, INFO_BRAND, INFO_ANDROID_VERSION, INFO_SDK, INFO_SECURITY_PATCH),
@@ -81,7 +81,7 @@ class SystemInfoModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "sysinfo",
-            name = "系统信息",
+            name = "System Info",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_system_systeminfo_value_name
         )
@@ -103,7 +103,7 @@ class SystemInfoModule : BaseModule() {
             INFO_ANDROID_VERSION -> Build.VERSION.RELEASE
             INFO_SDK -> Build.VERSION.SDK_INT.toString()
             INFO_SECURITY_PATCH -> Build.VERSION.SECURITY_PATCH
-            else -> return ExecutionResult.Failure("获取失败", "无效的值")
+            else -> return ExecutionResult.Failure("Fetch failed", "Invalid value")
         }
         return ExecutionResult.Success(mapOf("sysinfo" to VString(resultValue)))
     }

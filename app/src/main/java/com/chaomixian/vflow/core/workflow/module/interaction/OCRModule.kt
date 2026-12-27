@@ -43,8 +43,8 @@ class OCRModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_interaction_ocr_name,
         descriptionStringRes = R.string.module_vflow_interaction_ocr_desc,
-        name = "文字识别 (OCR)",
-        description = "识别图片中的文字，或查找指定文字的坐标。",
+        name = "OCR",
+        description = "Recognize text in image, or find coordinates of specified text",
         iconRes = R.drawable.rounded_feature_search_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -82,7 +82,7 @@ class OCRModule : BaseModule() {
 
         val ENGINE_INPUT_DEFINITION = InputDefinition(
             id = "engine",
-            name = "识别引擎",
+            name = "Recognition Engine",
             staticType = ParameterType.ENUM,
             defaultValue = ENGINE_ML_KIT,
             options = listOf(ENGINE_ML_KIT, ENGINE_PP_OCR_V5),
@@ -102,7 +102,7 @@ class OCRModule : BaseModule() {
         ENGINE_INPUT_DEFINITION,
         InputDefinition(
             id = "image",
-            name = "输入图片",
+            name = "Input Image",
             staticType = ParameterType.ANY,
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(VTypeRegistry.IMAGE.id),
@@ -110,7 +110,7 @@ class OCRModule : BaseModule() {
         ),
         InputDefinition(
             id = "mode",
-            name = "模式",
+            name = "Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_RECOGNIZE,
             options = listOf(MODE_RECOGNIZE, MODE_FIND),
@@ -128,7 +128,7 @@ class OCRModule : BaseModule() {
         ),
         InputDefinition(
             id = "target_text",
-            name = "查找内容",
+            name = "Target Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -140,7 +140,7 @@ class OCRModule : BaseModule() {
         // 折叠到"更多设置"的选项
         InputDefinition(
             id = "language",
-            name = "识别语言",
+            name = "Recognition Language",
             staticType = ParameterType.ENUM,
             defaultValue = LANGUAGE_MIXED,
             options = listOf(LANGUAGE_MIXED, LANGUAGE_CHINESE, LANGUAGE_ENGLISH),
@@ -160,7 +160,7 @@ class OCRModule : BaseModule() {
         ),
         InputDefinition(
             id = "search_strategy",
-            name = "查找策略",
+            name = "Search Strategy",
             staticType = ParameterType.ENUM,
             defaultValue = STRATEGY_DEFAULT,
             options = listOf(STRATEGY_DEFAULT, STRATEGY_CENTER, STRATEGY_CONFIDENCE),
@@ -181,7 +181,7 @@ class OCRModule : BaseModule() {
         ),
         InputDefinition(
             id = "region",
-            name = "识别区域（可选）",
+            name = "Recognition Region (Optional)",
             staticType = ParameterType.ANY,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -189,14 +189,14 @@ class OCRModule : BaseModule() {
             supportsRichText = true,
             pickerType = PickerType.SCREEN_REGION,
             isFolded = true,
-            hint = "留空则识别全屏",
+            hint = "Leave empty for full screen",
             nameStringRes = R.string.param_vflow_interaction_ocr_region_name,
             hintStringRes = R.string.param_vflow_interaction_ocr_region_hint
         ),
         // 用于保存"更多设置"展开状态的内部参数
         InputDefinition(
             id = "show_advanced",
-            name = "显示高级选项",
+            name = "Show Advanced Options",
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
             acceptsMagicVariable = false,
@@ -214,20 +214,20 @@ class OCRModule : BaseModule() {
         val mode = modeInput.normalizeEnumValue(rawMode) ?: rawMode
         return if (mode == MODE_RECOGNIZE) {
             listOf(
-                OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ocr_success_name),
-                OutputDefinition("full_text", "识别到的文字", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_ocr_full_text_name),
-                OutputDefinition("text_list", "文本列表", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_ocr_text_list_name),
-                OutputDefinition("structured_json", "结构化 JSON", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_ocr_structured_json_name)
+                OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ocr_success_name),
+                OutputDefinition("full_text", "Recognized Text", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_ocr_full_text_name),
+                OutputDefinition("text_list", "Text List", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_ocr_text_list_name),
+                OutputDefinition("structured_json", "Structured JSON", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_interaction_ocr_structured_json_name)
             )
         } else {
             listOf(
-                OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ocr_success_name),
-                OutputDefinition("found", "是否找到", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ocr_found_name),
-                OutputDefinition("count", "找到数量", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_interaction_ocr_count_name),
-                OutputDefinition("first_match", "第一个结果 (区域)", VTypeRegistry.COORDINATE_REGION.id, nameStringRes = R.string.output_vflow_interaction_ocr_first_match_name),
-                OutputDefinition("first_center", "第一个结果 (中心坐标)", VTypeRegistry.COORDINATE.id, nameStringRes = R.string.output_vflow_interaction_ocr_first_center_name),
-                OutputDefinition("all_matches", "所有结果 (区域列表)", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.COORDINATE_REGION.id, nameStringRes = R.string.output_vflow_interaction_ocr_all_matches_name),
-                OutputDefinition("all_centers", "所有结果 (中心坐标列表)", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.COORDINATE.id, nameStringRes = R.string.output_vflow_interaction_ocr_all_centers_name)
+                OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ocr_success_name),
+                OutputDefinition("found", "Found", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_interaction_ocr_found_name),
+                OutputDefinition("count", "Count", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_interaction_ocr_count_name),
+                OutputDefinition("first_match", "First Match (Region)", VTypeRegistry.COORDINATE_REGION.id, nameStringRes = R.string.output_vflow_interaction_ocr_first_match_name),
+                OutputDefinition("first_center", "First Match (Center)", VTypeRegistry.COORDINATE.id, nameStringRes = R.string.output_vflow_interaction_ocr_first_center_name),
+                OutputDefinition("all_matches", "All Matches (Region List)", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.COORDINATE_REGION.id, nameStringRes = R.string.output_vflow_interaction_ocr_all_matches_name),
+                OutputDefinition("all_centers", "All Matches (Center List)", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.COORDINATE.id, nameStringRes = R.string.output_vflow_interaction_ocr_all_centers_name)
             )
         }
     }
@@ -250,7 +250,7 @@ class OCRModule : BaseModule() {
     ): ExecutionResult {
         // 获取参数
         val imageVar = context.getVariableAsImage("image")
-            ?: return ExecutionResult.Failure("参数错误", "请提供一张有效的图片。")
+            ?: return ExecutionResult.Failure("Parameter error", "Provide a valid image.")
         val inputsById = getInputs().associateBy { it.id }
         val rawMode = context.getVariableAsString("mode", MODE_RECOGNIZE)
         val mode = inputsById["mode"]?.normalizeEnumValue(rawMode) ?: rawMode
@@ -270,11 +270,11 @@ class OCRModule : BaseModule() {
 
         // 验证区域参数
         if ((topLeft != null) != (bottomRight != null)) {
-            return ExecutionResult.Failure("参数错误", "识别区域需要同时设置左上和右下坐标。")
+            return ExecutionResult.Failure("Parameter error", "The region needs both top-left and bottom-right coordinates.")
         }
 
         if (mode == MODE_FIND && targetText.isEmpty()) {
-            return ExecutionResult.Failure("参数错误", "查找内容不能为空。")
+            return ExecutionResult.Failure("Parameter error", "Search text cannot be empty.")
         }
 
         val appContext = context.applicationContext
@@ -292,11 +292,11 @@ class OCRModule : BaseModule() {
         }
 
         try {
-            onProgress(ProgressUpdate("正在处理图片..."))
+            onProgress(ProgressUpdate("Processing image..."))
             val imageUri = Uri.parse(imageVar.uriString)
 
             if (engine == ENGINE_PP_OCR_V5) {
-                onProgress(ProgressUpdate("正在使用本地 PP-OCRv5 识别..."))
+                onProgress(ProgressUpdate("Recognizing with local PP-OCRv5..."))
                 val native = PpOcrV5Native(appContext)
                 val nativeResult = if (topLeft != null && bottomRight != null) {
                     native.recognizeUri(
@@ -308,8 +308,8 @@ class OCRModule : BaseModule() {
                 }
                 if (!nativeResult.success) {
                     return ExecutionResult.Failure(
-                        "PP-OCRv5 识别失败",
-                        nativeResult.error ?: "本地 PP-OCRv5 推理失败"
+                        "PP-OCRv5 recognition failed",
+                        nativeResult.error ?: "Local PP-OCRv5 inference failed"
                     )
                 }
 
@@ -324,7 +324,7 @@ class OCRModule : BaseModule() {
                         .filter { it.isNotEmpty() }
                     val fullText = textList.joinToString("\n")
                     val structuredJson = buildStructuredJsonFromNativeItems(nativeResult.items, topLeft)
-                    onProgress(ProgressUpdate("识别完成，文字长度: ${fullText.length}"))
+                    onProgress(ProgressUpdate("Recognition finished, text length: ${fullText.length}"))
                     return ExecutionResult.Success(mapOf(
                         "success" to VBoolean(true),
                         "full_text" to VString(fullText),
@@ -333,7 +333,7 @@ class OCRModule : BaseModule() {
                     ))
                 }
 
-                onProgress(ProgressUpdate("正在查找匹配项: $targetText"))
+                onProgress(ProgressUpdate("Looking for match: $targetText"))
                 val matches = adjustedItems
                     .filter { it.first.contains(targetText, ignoreCase = true) }
                     .map { it.second }
@@ -352,7 +352,7 @@ class OCRModule : BaseModule() {
             } else {
                 InputImage.fromFilePath(appContext, imageUri)
             }
-            onProgress(ProgressUpdate("正在识别文字..."))
+            onProgress(ProgressUpdate("Recognizing text..."))
             val result: Text = recognizer.process(inputImage).await()
 
             // 处理结果 - 识别全文模式
@@ -362,7 +362,7 @@ class OCRModule : BaseModule() {
                     .flatMap { block -> block.lines.map { it.text.trim() } }
                     .filter { it.isNotEmpty() }
                 val structuredJson = buildStructuredJsonFromMlKitResult(result, topLeft)
-                onProgress(ProgressUpdate("识别完成，文字长度: ${fullText.length}"))
+                onProgress(ProgressUpdate("Recognition finished, text length: ${fullText.length}"))
                 return ExecutionResult.Success(mapOf(
                     "success" to VBoolean(true),
                     "full_text" to VString(fullText),
@@ -372,7 +372,7 @@ class OCRModule : BaseModule() {
             }
 
             // 处理结果 - 查找文本模式（使用 VCoordinateRegion 类型）
-            onProgress(ProgressUpdate("正在查找匹配项: $targetText"))
+            onProgress(ProgressUpdate("Looking for match: $targetText"))
             val matches = mutableListOf<VCoordinateRegion>()
 
             for (block in result.textBlocks) {
@@ -399,9 +399,9 @@ class OCRModule : BaseModule() {
             return buildFindResult(matches, targetText, strategy, topLeft, bottomRight, inputImage, strategyDisplay, languageDisplay)
 
         } catch (e: IOException) {
-            return ExecutionResult.Failure("图片读取失败", e.message ?: "无法打开图片文件")
+            return ExecutionResult.Failure("Failed to read image", e.message ?: "Could not open the image file")
         } catch (e: Exception) {
-            return ExecutionResult.Failure("OCR 识别异常", e.message ?: "发生了未知错误")
+            return ExecutionResult.Failure("OCR error", e.message ?: "Unknown error occurred")
         }
     }
 
@@ -417,8 +417,8 @@ class OCRModule : BaseModule() {
     ): ExecutionResult {
         if (matches.isEmpty()) {
             return ExecutionResult.Failure(
-                "未找到文字",
-                "在图片中未找到指定文字: '$targetText'（语言: $languageDisplay, 策略: $strategyDisplay）",
+                "Text not found",
+                "Text not found in the image: '$targetText' (language: $languageDisplay, strategy: $strategyDisplay）",
                 partialOutputs = mapOf(
                     "success" to VBoolean(true),
                     "found" to VBoolean(false),
@@ -663,7 +663,7 @@ class OCRModule : BaseModule() {
             val bottom = bottomRight.second.coerceAtMost(bitmap.height)
 
             if (left >= right || top >= bottom) {
-                throw IllegalArgumentException("识别区域无效: ($left,$top)-($right,$bottom)")
+                throw IllegalArgumentException("Invalid region: ($left,$top)-($right,$bottom)")
             }
 
             val width = right - left

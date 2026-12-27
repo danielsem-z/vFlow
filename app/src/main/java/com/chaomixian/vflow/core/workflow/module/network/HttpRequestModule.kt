@@ -60,8 +60,8 @@ class HttpRequestModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_network_http_request_name,
         descriptionStringRes = R.string.module_vflow_network_http_request_desc,
-        name = "HTTP 请求",  // Fallback
-        description = "发送 HTTP 请求并获取响应",  // Fallback
+        name = "HTTP Request",  // Fallback
+        description = "Send HTTP request and get response",  // Fallback
         iconRes = R.drawable.rounded_public_24,
         category = "网络",
         categoryId = "network"
@@ -91,14 +91,14 @@ class HttpRequestModule : BaseModule() {
 
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition("url", "URL", ParameterType.STRING, acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_network_http_request_url_name),
-        InputDefinition("method", "方法", ParameterType.ENUM, "GET", options = methodOptions, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_network_http_request_method_name),
-        InputDefinition("headers", "请求头", ParameterType.ANY, defaultValue = emptyMap<String, String>(), acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_network_http_request_headers_name),
-        InputDefinition("query_params", "查询参数", ParameterType.ANY, defaultValue = emptyMap<String, String>(), acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_network_http_request_query_params_name),
+        InputDefinition("method", "Method", ParameterType.ENUM, "GET", options = methodOptions, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_network_http_request_method_name),
+        InputDefinition("headers", "Request Headers", ParameterType.ANY, defaultValue = emptyMap<String, String>(), acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_network_http_request_headers_name),
+        InputDefinition("query_params", "Query Parameters", ParameterType.ANY, defaultValue = emptyMap<String, String>(), acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_network_http_request_query_params_name),
         InputDefinition("body_type", "请求体类型", ParameterType.ENUM, BODY_TYPE_NONE, options = bodyTypeOptions, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_network_http_request_body_type_name, optionsStringRes = listOf(R.string.option_vflow_network_http_request_body_none, R.string.option_vflow_network_http_request_body_json, R.string.option_vflow_network_http_request_body_form, R.string.option_vflow_network_http_request_body_raw, R.string.option_vflow_network_http_request_body_file), legacyValueMap = LEGACY_BODY_TYPE_ALIASES),
-        InputDefinition("body", "请求体", ParameterType.ANY, acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_network_http_request_body_name),
+        InputDefinition("body", "Request Body", ParameterType.ANY, acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_network_http_request_body_name),
     ) + moduleProxyInputDefinitions() + listOf(
-        InputDefinition("timeout", "超时(秒)", ParameterType.NUMBER, 10.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_network_http_request_timeout_name),
-        InputDefinition("show_advanced", "显示高级", ParameterType.BOOLEAN, false, isHidden = true, nameStringRes = R.string.param_vflow_network_http_request_show_advanced_name)
+        InputDefinition("timeout", "Timeout (sec)", ParameterType.NUMBER, 10.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_network_http_request_timeout_name),
+        InputDefinition("show_advanced", "Show Advanced", ParameterType.BOOLEAN, false, isHidden = true, nameStringRes = R.string.param_vflow_network_http_request_show_advanced_name)
     )
 
     /**
@@ -127,10 +127,10 @@ class HttpRequestModule : BaseModule() {
     }
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("response_body", "响应内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_http_request_response_body_name),
-        OutputDefinition("status_code", "状态码", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_http_request_status_code_name),
-        OutputDefinition("response_headers", "响应头", VTypeRegistry.DICTIONARY.id, nameStringRes = R.string.output_vflow_network_http_request_response_headers_name),
-        OutputDefinition("error", "错误信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_http_request_error_name)
+        OutputDefinition("response_body", "Response Body", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_http_request_response_body_name),
+        OutputDefinition("status_code", "Status Code", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_http_request_status_code_name),
+        OutputDefinition("response_headers", "Response Headers", VTypeRegistry.DICTIONARY.id, nameStringRes = R.string.output_vflow_network_http_request_response_headers_name),
+        OutputDefinition("error", "Error Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_http_request_error_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -160,7 +160,7 @@ class HttpRequestModule : BaseModule() {
                 val rawUrl = context.getVariableAsString("url", "")
                 var urlString = VariableResolver.resolve(rawUrl, context)
 
-                if (urlString.isEmpty()) return@withContext ExecutionResult.Failure("参数错误", "URL不能为空")
+                if (urlString.isEmpty()) return@withContext ExecutionResult.Failure("Parameter error", "URL cannot be empty")
 
                 if (!urlString.startsWith("http://") && !urlString.startsWith("https://")) {
                     urlString = "https://$urlString"

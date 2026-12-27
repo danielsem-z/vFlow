@@ -15,7 +15,7 @@ data class ModuleManifest(
     val id: String,
     val name: String,
     val description: String,
-    val category: String = "用户脚本",
+    val category: String = "User script",
     val author: String = "Unknown",
     val version: String = "Unknown",
     val inputs: List<JsonInput>? = null,   // 改为可空

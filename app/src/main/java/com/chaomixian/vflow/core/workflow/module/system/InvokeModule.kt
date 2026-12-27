@@ -26,9 +26,9 @@ class InvokeModule : BaseModule() {
 
     override val id = "vflow.system.invoke"
     override val metadata = ActionMetadata(
-        name = "通用调用",  // Fallback
+        name = "General Invoke",  // Fallback
         nameStringRes = R.string.module_vflow_system_invoke_name,
-        description = "执行 Intent、打开链接、发送广播或启动服务。",  // Fallback
+        description = "Execute Intent, open links, send broadcasts or start services.",  // Fallback
         descriptionStringRes = R.string.module_vflow_system_invoke_desc,
         iconRes = R.drawable.rounded_call_to_action_24,
         category = "应用与系统",
@@ -65,7 +65,7 @@ class InvokeModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "mode",
-            "调用方式",
+            "Invoke Method",
             ParameterType.ENUM,
             MODE_URI,
             options = modes,
@@ -87,7 +87,7 @@ class InvokeModule : BaseModule() {
         ),
         InputDefinition(
             "uri",
-            "链接/Data",
+            "Link/Data",
             ParameterType.STRING,
             "",
             acceptsMagicVariable = true,
@@ -111,12 +111,12 @@ class InvokeModule : BaseModule() {
         InputDefinition("class", "Class", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, isFolded = true, nameStringRes = R.string.param_vflow_system_invoke_class_name, hintStringRes = R.string.hint_class_name_with_type),
         InputDefinition("type", "MIME Type", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, isFolded = true, nameStringRes = R.string.param_vflow_system_invoke_type_name, hintStringRes = R.string.hint_mime_type),
         InputDefinition("flags", "Flags (Int)", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, isFolded = true, nameStringRes = R.string.param_vflow_system_invoke_flags_name, hintStringRes = R.string.hint_flags_example),
-        InputDefinition("extras", "扩展参数", ParameterType.ANY, defaultValue = emptyMap<String, String>(), acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_system_invoke_extras_name),
-        InputDefinition("show_advanced", "显示高级", ParameterType.BOOLEAN, false, isHidden = true, nameStringRes = R.string.param_vflow_system_invoke_show_advanced_name)
+        InputDefinition("extras", "Extended Parameters", ParameterType.ANY, defaultValue = emptyMap<String, String>(), acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_system_invoke_extras_name),
+        InputDefinition("show_advanced", "Show Advanced", ParameterType.BOOLEAN, false, isHidden = true, nameStringRes = R.string.param_vflow_system_invoke_show_advanced_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_invoke_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_invoke_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -188,7 +188,7 @@ class InvokeModule : BaseModule() {
                     intent.data = uri
                 }
             } catch (_: Exception) {
-                return ExecutionResult.Failure("无效 URI", "无法解析 URI: $uriStr")
+                return ExecutionResult.Failure("Invalid URI", "Could not parse URI: $uriStr")
             }
         } else if (typeStr != null) {
             intent.type = typeStr
@@ -216,7 +216,7 @@ class InvokeModule : BaseModule() {
             putIntentExtra(intent, k, coerceIntentExtraValue(v))
         }
 
-        onProgress(ProgressUpdate("正在执行调用 ($mode)..."))
+        onProgress(ProgressUpdate("Running call ($mode)..."))
 
         try {
             val appContext = context.applicationContext
@@ -247,7 +247,7 @@ class InvokeModule : BaseModule() {
             }
             return ExecutionResult.Success(mapOf("success" to VBoolean(true)))
         } catch (e: Exception) {
-            return ExecutionResult.Failure("调用失败", "执行 Intent 失败: ${e.message}\nIntent: $intent")
+            return ExecutionResult.Failure("Invoke Failed", "Failed to run Intent: ${e.message}\nIntent: $intent")
         }
     }
 }

@@ -87,8 +87,8 @@ class AgentModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_ai_agent_name,
         descriptionStringRes = R.string.module_vflow_ai_agent_desc,
-        name = "AI 智能体",
-        description = "全自动 AI 助手。基于视觉和UI结构理解屏幕，自动完成任务。",
+        name = "AI Agent",
+        description = "Fully autonomous AI assistant. Understands screen content based on vision and UI structure to automatically complete tasks",
         iconRes = R.drawable.rounded_hexagon_nodes_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -111,7 +111,7 @@ class AgentModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "provider",
-            "服务商",
+            "Provider",
             ParameterType.ENUM,
             PROVIDER_BIGMODEL,
             options = listOf(PROVIDER_DASHSCOPE, PROVIDER_BIGMODEL, PROVIDER_CUSTOM),
@@ -132,12 +132,12 @@ class AgentModule : BaseModule() {
         ),
         InputDefinition("base_url", "Base URL", ParameterType.STRING, "https://dashscope.aliyuncs.com/compatible-mode/v1", nameStringRes = R.string.param_vflow_ai_agent_base_url_name),
         InputDefinition("api_key", "API Key", ParameterType.STRING, "", nameStringRes = R.string.param_vflow_ai_agent_api_key_name),
-        InputDefinition("model", "模型", ParameterType.STRING, "glm-4.6v-flash", nameStringRes = R.string.param_vflow_ai_agent_model_name),
-        InputDefinition("instruction", "指令", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.agent_instruction_label),
-        InputDefinition("max_steps", "最大步数", ParameterType.NUMBER, 15.0, nameStringRes = R.string.agent_max_steps_label),
+        InputDefinition("model", "Models", ParameterType.STRING, "glm-4.6v-flash", nameStringRes = R.string.param_vflow_ai_agent_model_name),
+        InputDefinition("instruction", "Instruction", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.agent_instruction_label),
+        InputDefinition("max_steps", "Max Steps", ParameterType.NUMBER, 15.0, nameStringRes = R.string.agent_max_steps_label),
         InputDefinition(
             "display_mode",
-            "执行环境",
+            "Execution Environment",
             ParameterType.ENUM,
             DISPLAY_MODE_MAIN,
             options = listOf(DISPLAY_MODE_MAIN, DISPLAY_MODE_VIRTUAL),
@@ -154,12 +154,12 @@ class AgentModule : BaseModule() {
             ),
             isHidden = false
         ),
-        InputDefinition("tools", "工具配置", ParameterType.ANY, isHidden = true, nameStringRes = R.string.param_vflow_ai_agent_tools_name)
+        InputDefinition("tools", "Tool Configuration", ParameterType.ANY, isHidden = true, nameStringRes = R.string.param_vflow_ai_agent_tools_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", "最终结果", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_ai_agent_result_name),
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_ai_agent_success_name)
+        OutputDefinition("result", "Final Result", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_ai_agent_result_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_ai_agent_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -211,18 +211,18 @@ class AgentModule : BaseModule() {
         val rawDisplayMode = context.getVariableAsString("display_mode", DISPLAY_MODE_MAIN)
         val displayMode = inputsById["display_mode"]?.normalizeEnumValue(rawDisplayMode) ?: rawDisplayMode
 
-        if (apiKey.isBlank()) return ExecutionResult.Failure("配置错误", "API Key 不能为空")
+        if (apiKey.isBlank()) return ExecutionResult.Failure("Configuration Error", "API Key cannot be empty")
 
         // 虚拟屏幕逻辑
         var targetDisplayId = 0
         if (displayMode == DISPLAY_MODE_VIRTUAL) {
             if (!ShellManager.isShizukuActive(context.applicationContext)) {
-                return ExecutionResult.Failure("权限不足", "使用虚拟屏幕需要 Shizuku 权限。")
+                return ExecutionResult.Failure("Insufficient Privileges", "Virtual screens need the Shizuku permission.")
             }
-            onProgress(ProgressUpdate("正在创建虚拟屏幕..."))
+            onProgress(ProgressUpdate("Creating virtual screen..."))
             targetDisplayId = VirtualDisplayManager.startHeadlessSession()
             if (targetDisplayId < 0) {
-                return ExecutionResult.Failure("环境错误", "虚拟屏幕创建失败。")
+                return ExecutionResult.Failure("Environment Error", "Failed to create the virtual screen.")
             }
             // 将 displayId 注入到变量中，供 AgentTools 和 AgentUtils 使用
             context.setVariable("_target_display_id", VObjectFactory.from(targetDisplayId))
@@ -387,11 +387,11 @@ class AgentModule : BaseModule() {
                     overlayManager.awaitState()
                 } catch (e: CancellationException) {
                     // 如果是用户点击悬浮窗的“结束”，会抛出异常
-                    return ExecutionResult.Failure("任务取消", "用户手动停止了任务。")
+                    return ExecutionResult.Failure("Task cancelled", "The user stopped the task.")
                 }
 
-                overlayManager.updateStatus("分析屏幕...", "准备截屏")
-                onProgress(ProgressUpdate("正在观察屏幕 (步骤 ${currentStep + 1}/$maxSteps)..."))
+                overlayManager.updateStatus("Analyzing screen...", "Preparing screenshot")
+                onProgress(ProgressUpdate("Looking at the screen (step ${currentStep + 1}/$maxSteps)..."))
 
                 // --- 感知 ---
 
@@ -447,8 +447,8 @@ class AgentModule : BaseModule() {
                 })
 
                 // --- 思考 ---
-                overlayManager.updateStatus("AI 思考中...", "生成计划")
-                onProgress(ProgressUpdate("思考中..."))
+                overlayManager.updateStatus("AI is thinking...", "Plan")
+                onProgress(ProgressUpdate("Thinking..."))
 
                 val requestBody = JSONObject().apply {
                     put("model", model)
@@ -458,12 +458,12 @@ class AgentModule : BaseModule() {
                 }
 
                 // 再次检查暂停状态（因为截图和思考可能耗时）
-                try { overlayManager.awaitState() } catch (e: CancellationException) { return ExecutionResult.Failure("任务取消", "用户手动停止了任务。") }
+                try { overlayManager.awaitState() } catch (e: CancellationException) { return ExecutionResult.Failure("Task cancelled", "The user stopped the task.") }
 
                 val responseJson = callLLM(client, baseUrl, apiKey, requestBody)
 
                 if (responseJson == null) {
-                    return ExecutionResult.Failure("API Error", "请求大模型失败，请检查网络或配置。")
+                    return ExecutionResult.Failure("API Error", "Model request failed, check the network or settings.")
                 }
 
                 val choice = responseJson.getJSONArray("choices").getJSONObject(0)
@@ -480,7 +480,7 @@ class AgentModule : BaseModule() {
                         content
                     }
                     // 悬浮窗显示想法
-                    overlayManager.updateStatus(thoughtDisplay, "决策中...")
+                    overlayManager.updateStatus(thoughtDisplay, "Deciding...")
                     onProgress(ProgressUpdate("AI: ${content.take(50)}..."))
                 }
 
@@ -512,17 +512,17 @@ class AgentModule : BaseModule() {
                             // 更新悬浮窗显示即将执行的操作
                             val actionDisplay = when(name) {
                                 "click_point" -> "点击坐标"
-                                "click_element" -> "点击元素"
-                                "input_text" -> "输入文本"
-                                "scroll" -> "滚动屏幕"
-                                "launch_app" -> "启动应用"
-                                "wait" -> "等待中..."
-                                "finish_task" -> "任务完成"
-                                else -> "执行: $name"
+                                "click_element" -> "Tap element"
+                                "input_text" -> "Input Text"
+                                "scroll" -> "Scroll screen"
+                                "launch_app" -> "Launch app"
+                                "wait" -> "Waiting..."
+                                "finish_task" -> "Task complete"
+                                else -> "Running: $name"
                             }
                             overlayManager.updateStatus(null, actionDisplay)
 
-                            try { overlayManager.awaitState() } catch (e: CancellationException) { return ExecutionResult.Failure("任务取消", "用户手动停止了任务。") }
+                            try { overlayManager.awaitState() } catch (e: CancellationException) { return ExecutionResult.Failure("Task cancelled", "The user stopped the task.") }
 
                             // 死循环检测
                             val currentAction = LastAction(name, argsStr)
@@ -536,9 +536,9 @@ class AgentModule : BaseModule() {
                             if (repeatCount >= threshold) {
                                 DebugLogger.w("AgentModule", "检测到死循环: $name")
                                 toolResult = "SYSTEM_INTERVENTION: Repeated action detected. STOP. Try 'scroll', 'press_key(back)', or 'finish_task(success=false)'."
-                                onProgress(ProgressUpdate("检测到操作卡死，强制AI换策略"))
+                                onProgress(ProgressUpdate("Action seems stuck, making the AI change strategy"))
                             } else {
-                                onProgress(ProgressUpdate("执行: $name"))
+                                onProgress(ProgressUpdate("Running: $name"))
                                 DebugLogger.d("AgentModule", "Calling tool: $name args: $args")
 
                                 if (name == "finish_task") {
@@ -587,10 +587,10 @@ class AgentModule : BaseModule() {
                 } else {
                     noToolCallCount++
                     val thoughtSnippet = if (content.length > 20) content.take(20) + "..." else content
-                    onProgress(ProgressUpdate("AI 未执行操作 ($noToolCallCount/3): $thoughtSnippet"))
+                    onProgress(ProgressUpdate("AI took no action ($noToolCallCount/3): $thoughtSnippet"))
 
                     if (noToolCallCount >= 3) {
-                        return ExecutionResult.Failure("AI 响应异常", "连续多次未操作。AI 回复: $content")
+                        return ExecutionResult.Failure("Invalid AI response", "No action several times in a row. AI reply: $content")
                     }
 
                     messages.put(JSONObject().apply {

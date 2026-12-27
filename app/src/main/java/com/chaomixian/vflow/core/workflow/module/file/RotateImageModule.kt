@@ -24,9 +24,9 @@ class RotateImageModule : BaseModule() {
 
     override val id = "vflow.file.rotate_image"
     override val metadata = ActionMetadata(
-        name = "旋转图片",  // Fallback
+        name = "Rotate Image",  // Fallback
         nameStringRes = R.string.module_vflow_file_rotate_image_name,
-        description = "将图片按指定角度旋转。",  // Fallback
+        description = "Rotate image by specified angle.",  // Fallback
         descriptionStringRes = R.string.module_vflow_file_rotate_image_desc,
         iconRes = R.drawable.rounded_rotate_90_degrees_cw_24,
         category = "文件",
@@ -36,7 +36,7 @@ class RotateImageModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "image",
-            name = "源图像",
+            name = "Source Image",
             staticType = ParameterType.ANY,
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(VTypeRegistry.IMAGE.id),
@@ -44,7 +44,7 @@ class RotateImageModule : BaseModule() {
         ),
         InputDefinition(
             id = "degrees",
-            name = "旋转角度",
+            name = "Rotation Angle",
             staticType = ParameterType.NUMBER,
             defaultValue = 90.0,
             acceptsMagicVariable = true,
@@ -54,7 +54,7 @@ class RotateImageModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("image", "旋转后的图像", VTypeRegistry.IMAGE.id)
+        OutputDefinition("image", "Rotated Image", VTypeRegistry.IMAGE.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -83,12 +83,12 @@ class RotateImageModule : BaseModule() {
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
         val imageVar = context.getVariableAsImage("image")
-            ?: return ExecutionResult.Failure("参数错误", "需要一个图像变量作为输入。")
+            ?: return ExecutionResult.Failure("Parameter error", "Need an image variable as input.")
 
         val degrees = context.getVariableAsNumber("degrees")?.toFloat() ?: 90.0f
 
         val appContext = context.applicationContext
-        onProgress(ProgressUpdate("正在加载图像..."))
+        onProgress(ProgressUpdate("Loading image..."))
 
         return try {
             val request = ImageRequest.Builder(appContext)
@@ -97,14 +97,14 @@ class RotateImageModule : BaseModule() {
                 .build()
             val result = Coil.imageLoader(appContext).execute(request)
             val originalBitmap = result.drawable?.toBitmap()
-                ?: return ExecutionResult.Failure("图像加载失败", "无法从 URI 加载位图: ${imageVar.uriString}")
+                ?: return ExecutionResult.Failure("Image Load Failed", "Could not load bitmap from URI: ${imageVar.uriString}")
 
-            onProgress(ProgressUpdate("正在旋转图像..."))
+            onProgress(ProgressUpdate("Rotating image..."))
 
             val matrix = Matrix().apply { postRotate(degrees) }
             val rotatedBitmap = Bitmap.createBitmap(originalBitmap, 0, 0, originalBitmap.width, originalBitmap.height, matrix, true)
 
-            onProgress(ProgressUpdate("正在保存处理后的图像..."))
+            onProgress(ProgressUpdate("Saving processed image..."))
             // 使用 workDir
             val outputFile = File(context.workDir, "rotated_${UUID.randomUUID()}.png")
             FileOutputStream(outputFile).use {
@@ -118,7 +118,7 @@ class RotateImageModule : BaseModule() {
             ExecutionResult.Success(mapOf("image" to VImage(outputUri)))
 
         } catch (e: Exception) {
-            ExecutionResult.Failure("图像处理异常", e.localizedMessage ?: "发生未知错误")
+            ExecutionResult.Failure("Image Processing Error", e.localizedMessage ?: "Unknown error occurred")
         }
     }
 }

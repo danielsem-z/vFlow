@@ -266,7 +266,7 @@ class PermissionActivity : BaseActivity() {
                 }
             } catch (e: Exception) {
                 DebugLogger.e(TAG, "一键授权出错", e)
-                toast(getString(R.string.permission_grant_all_error, e.message ?: "未知错误"))
+                toast(getString(R.string.permission_grant_all_error, e.message ?: "Unknown error"))
             }
         }
     }

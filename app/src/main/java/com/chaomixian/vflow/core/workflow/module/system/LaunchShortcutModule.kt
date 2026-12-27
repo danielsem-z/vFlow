@@ -46,8 +46,8 @@ class LaunchShortcutModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_launch_shortcut_name,
         descriptionStringRes = R.string.module_vflow_system_launch_shortcut_desc,
-        name = "启动快捷方式",
-        description = "通过 Shell 启动一个应用快捷方式。",
+        name = "Launch Shortcut",
+        description = "Launch an app shortcut through Shell.",
         iconRes = R.drawable.rounded_activity_zone_24,
         category = "应用与系统",
         categoryId = "device"
@@ -76,7 +76,7 @@ class LaunchShortcutModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "shortcutLabel",
-            name = "快捷方式名称",
+            name = "Shortcut name",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -85,7 +85,7 @@ class LaunchShortcutModule : BaseModule() {
         ),
         InputDefinition(
             id = "packageName",
-            name = "应用包名",
+            name = "Package Name",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -94,7 +94,7 @@ class LaunchShortcutModule : BaseModule() {
         ),
         InputDefinition(
             id = "launchCommand",
-            name = "启动命令",
+            name = "Launch Command",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -105,7 +105,7 @@ class LaunchShortcutModule : BaseModule() {
         ),
         InputDefinition(
             id = "mode",
-            name = "执行方式",
+            name = "Execution Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_AUTO,
             options = MODE_OPTIONS,
@@ -125,13 +125,13 @@ class LaunchShortcutModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_launch_shortcut_success_name
         ),
         OutputDefinition(
             id = "result",
-            name = "执行结果",
+            name = "Result",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_system_launch_shortcut_result_name
         )

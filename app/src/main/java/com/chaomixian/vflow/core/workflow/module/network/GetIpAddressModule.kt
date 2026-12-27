@@ -33,8 +33,8 @@ class GetIpAddressModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_network_get_ip_name,
         descriptionStringRes = R.string.module_vflow_network_get_ip_desc,
-        name = "获取IP地址",  // Fallback
-        description = "获取设备的本地或外部IP地址",  // Fallback
+        name = "Get IP Address",  // Fallback
+        description = "Get local or external IP address of the device",  // Fallback
         iconRes = R.drawable.rounded_public_24,
         category = "网络",
         categoryId = "network"
@@ -56,7 +56,7 @@ class GetIpAddressModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "type",
-            name = "类型",
+            name = "Type",
             nameStringRes = R.string.param_vflow_network_get_ip_type_name,
             staticType = ParameterType.ENUM,
             defaultValue = TYPE_LOCAL,
@@ -75,7 +75,7 @@ class GetIpAddressModule : BaseModule() {
         ),
         InputDefinition(
             id = "ip_version",
-            name = "IP版本",
+            name = "IP Version",
             nameStringRes = R.string.param_vflow_network_get_ip_ip_version_name,
             staticType = ParameterType.ENUM,
             defaultValue = VERSION_IPV4,
@@ -95,7 +95,7 @@ class GetIpAddressModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "ip_address",
-            "IP地址",
+            "IP Address",
             VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_network_get_ip_ip_address_name
         )
@@ -144,7 +144,7 @@ class GetIpAddressModule : BaseModule() {
         } catch (e: Exception) {
             ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_network_get_ip_exception),
-                e.localizedMessage ?: "发生了未知网络错误"
+                e.localizedMessage ?: "Unknown network error"
             )
         }
     }

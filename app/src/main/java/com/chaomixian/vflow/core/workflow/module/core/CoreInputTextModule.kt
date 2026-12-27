@@ -23,9 +23,9 @@ class CoreInputTextModule : BaseModule() {
 
     override val id = "vflow.core.input_text"
     override val metadata = ActionMetadata(
-        name = "输入文本",  // Fallback
+        name = "Input Text",  // Fallback
         nameStringRes = R.string.module_vflow_core_input_text_name,
-        description = "使用 vFlow Core 输入文本，比无障碍服务更快速稳定。",  // Fallback
+        description = "Use vFlow Core to input text, faster and more stable than accessibility service.",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_input_text_desc,
         iconRes = R.drawable.rounded_keyboard_24,
         category = "Core (Beta)",
@@ -48,7 +48,7 @@ class CoreInputTextModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "text",
-            name = "文本内容",  // Fallback
+            name = "Text Content",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -58,7 +58,7 @@ class CoreInputTextModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_input_text_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_input_text_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

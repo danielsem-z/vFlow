@@ -402,7 +402,7 @@ object ShellManager {
         return try {
             if (!VFlowCoreBridge.connect(context)) {
                 return ShellCommandResult(
-                    output = "Error: vFlow Core 未运行或连接失败",
+                    output = "Error: vFlow Core is not running or the connection failed",
                     exitCode = -1,
                     success = false
                 )
@@ -412,7 +412,7 @@ object ShellManager {
                 VFlowCoreBridge.privilegeMode != VFlowCoreBridge.PrivilegeMode.ROOT
             ) {
                 return ShellCommandResult(
-                    output = "Error: vFlow Core 未以 Root 权限运行",
+                    output = "Error: vFlow Core is not running as root",
                     exitCode = -1,
                     success = false
                 )
@@ -442,7 +442,7 @@ object ShellManager {
     private suspend fun executeShizukuCommand(context: Context, command: String): ShellCommandResult {
         val service = getService(context)
         if (service == null) {
-            val status = if (!isShizukuActive(context)) "Shizuku 未激活或未授权" else "服务连接失败"
+            val status = if (!isShizukuActive(context)) "Shizuku is not active or not authorized" else "Service connection failed"
             return ShellCommandResult(
                 output = "Error: $status",
                 exitCode = -1,
@@ -772,7 +772,7 @@ object ShellManager {
      */
     private suspend fun connect(context: Context): IShizukuUserService {
         if (!isShizukuActive(context)) {
-            throw RuntimeException("Shizuku 未激活或未授权。")
+            throw RuntimeException("Shizuku is not active or not authorized.")
         }
 
         return withTimeout(BIND_TIMEOUT_MS) {
@@ -795,7 +795,7 @@ object ShellManager {
                     override fun onServiceDisconnected(name: ComponentName?) {
                         shellService = null
                         if (continuation.isActive) {
-                            continuation.resumeWithException(RuntimeException("Shizuku 服务连接意外断开。"))
+                            continuation.resumeWithException(RuntimeException("Shizuku service disconnected unexpectedly."))
                         }
                     }
                 }

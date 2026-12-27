@@ -27,8 +27,8 @@ class GetClipboardModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_get_clipboard_name,
         descriptionStringRes = R.string.module_vflow_system_get_clipboard_desc,
-        name = "读取剪贴板",  // Fallback
-        description = "获取系统剪贴板的当前内容（文本或图片）",  // Fallback
+        name = "Get Clipboard",  // Fallback
+        description = "Get current content from system clipboard (text or image)",  // Fallback
         iconRes = R.drawable.rounded_content_paste_24,
         category = "应用与系统",
         categoryId = "device"
@@ -46,13 +46,13 @@ class GetClipboardModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "text_content",
-            name = "剪贴板文本",  // Fallback
+            name = "Clipboard Text",  // Fallback
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_system_get_clipboard_text_content_name
         ),
         OutputDefinition(
             id = "image_content",
-            name = "剪贴板图片",  // Fallback
+            name = "Clipboard Image",  // Fallback
             typeName = VTypeRegistry.IMAGE.id,
             nameStringRes = R.string.output_vflow_system_get_clipboard_image_content_name
         )

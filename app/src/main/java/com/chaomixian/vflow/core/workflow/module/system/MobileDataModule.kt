@@ -29,8 +29,8 @@ class MobileDataModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_mobile_data_name,
         descriptionStringRes = R.string.module_vflow_system_mobile_data_desc,
-        name = "移动数据",
-        description = "开启或关闭移动数据",
+        name = "Mobile Data",
+        description = "Control mobile data switch (enable/disable/toggle) via shell commands.",
         iconRes = R.drawable.rounded_signal_cellular_24,
         category = "应用与系统",
         categoryId = "device"
@@ -68,7 +68,7 @@ class MobileDataModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "success",
-            "是否成功",
+            "Success",
             VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_mobile_data_success_name
         )

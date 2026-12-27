@@ -28,10 +28,10 @@ data class VCoordinate(
     companion object {
         // 属性注册表：所有 VCoordinate 实例共享
         private val registry: PropertyRegistry = PropertyRegistry().apply {
-            register("x", returnType = VTypeRegistry.NUMBER, displayName = "X 坐标", nameStringRes = R.string.vtype_coordinate_x, getter = { host ->
+            register("x", returnType = VTypeRegistry.NUMBER, displayName = "X coordinate", nameStringRes = R.string.vtype_coordinate_x, getter = { host ->
                 VNumber((host as VCoordinate).x.toDouble())
             })
-            register("y", returnType = VTypeRegistry.NUMBER, displayName = "Y 坐标", nameStringRes = R.string.vtype_coordinate_y, getter = { host ->
+            register("y", returnType = VTypeRegistry.NUMBER, displayName = "Y coordinate", nameStringRes = R.string.vtype_coordinate_y, getter = { host ->
                 VNumber((host as VCoordinate).y.toDouble())
             })
         }

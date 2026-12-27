@@ -87,7 +87,7 @@ class LocationTriggerUIProvider : ModuleUIProvider {
 
         // 设置半径
         holder.radiusSlider.value = radius.toFloat()
-        holder.radiusText.text = "${radius.toInt()} 米"
+        holder.radiusText.text = "${radius.toInt()} meters"
 
         // 设置位置名称
         holder.locationNameInput.setText(locationName)
@@ -99,7 +99,7 @@ class LocationTriggerUIProvider : ModuleUIProvider {
 
         // 监听半径变化
         holder.radiusSlider.addOnChangeListener { _, value, _ ->
-            holder.radiusText.text = "${value.toInt()} 米"
+            holder.radiusText.text = "${value.toInt()} meters"
             onParametersChanged()
         }
 
@@ -145,18 +145,18 @@ class LocationTriggerUIProvider : ModuleUIProvider {
     }
 
     private fun showLocationOptionsDialog(context: Context, holder: EditorViewHolder, onParametersChanged: () -> Unit) {
-        val options = mutableListOf("使用当前位置")
+        val options = mutableListOf("Use current location")
 
         // 检查是否可以使用GPSProvider
         val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
         val hasGPS = locationManager.allProviders.contains(LocationManager.GPS_PROVIDER)
 
         if (hasGPS) {
-            options.add("使用 GPS 精确定位")
+            options.add("Use precise GPS location")
         }
 
         MaterialAlertDialogBuilder(context)
-            .setTitle("获取位置")
+            .setTitle("Get location")
             .setItems(options.toTypedArray()) { _, which ->
                 when (which) {
                     0 -> getCurrentLocation(context, holder, false, onParametersChanged)
@@ -170,9 +170,9 @@ class LocationTriggerUIProvider : ModuleUIProvider {
         // 检查权限
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             MaterialAlertDialogBuilder(context)
-                .setTitle("需要位置权限")
-                .setMessage("请先授予应用位置权限，然后重试。")
-                .setPositiveButton("确定", null)
+                .setTitle("Location permission needed")
+                .setMessage("Grant the location permission first, then try again.")
+                .setPositiveButton("Confirm", null)
                 .show()
             return
         }
@@ -187,9 +187,9 @@ class LocationTriggerUIProvider : ModuleUIProvider {
                 LocationManager.NETWORK_PROVIDER
             } else {
                 MaterialAlertDialogBuilder(context)
-                    .setTitle("无法获取位置")
-                    .setMessage("请确保已开启位置服务（GPS 或网络定位）")
-                    .setPositiveButton("确定", null)
+                    .setTitle("Could not get location")
+                    .setMessage("Make sure location is on (GPS or network)")
+                    .setPositiveButton("Confirm", null)
                     .show()
                 return
             }
@@ -201,28 +201,28 @@ class LocationTriggerUIProvider : ModuleUIProvider {
                 onParametersChanged()
 
                 MaterialAlertDialogBuilder(context)
-                    .setTitle("位置获取成功")
-                    .setMessage("已获取当前位置：\n纬度: ${String.format("%.6f", location.latitude)}\n经度: ${String.format("%.6f", location.longitude)}")
-                    .setPositiveButton("确定", null)
+                    .setTitle("Location obtained")
+                    .setMessage("Current location:\nLatitude: ${String.format("%.6f", location.latitude)}\nLongitude: ${String.format("%.6f", location.longitude)}")
+                    .setPositiveButton("Confirm", null)
                     .show()
             } else {
                 MaterialAlertDialogBuilder(context)
-                    .setTitle("无法获取位置")
-                    .setMessage("请稍后重试，或确保已开启定位服务")
-                    .setPositiveButton("确定", null)
+                    .setTitle("Could not get location")
+                    .setMessage("Try again later, or make sure location is on")
+                    .setPositiveButton("Confirm", null)
                     .show()
             }
         } catch (e: SecurityException) {
             MaterialAlertDialogBuilder(context)
-                .setTitle("权限错误")
-                .setMessage("缺少位置权限")
-                .setPositiveButton("确定", null)
+                .setTitle("Permission error")
+                .setMessage("Missing location permission")
+                .setPositiveButton("Confirm", null)
                 .show()
         } catch (e: Exception) {
             MaterialAlertDialogBuilder(context)
-                .setTitle("错误")
-                .setMessage("获取位置失败: ${e.message}")
-                .setPositiveButton("确定", null)
+                .setTitle("Error")
+                .setMessage("Failed to get location: ${e.message}")
+                .setPositiveButton("Confirm", null)
                 .show()
         }
     }

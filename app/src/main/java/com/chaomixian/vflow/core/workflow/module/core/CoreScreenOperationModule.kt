@@ -39,9 +39,9 @@ class CoreScreenOperationModule : BaseModule() {
 
     override val id = "vflow.core.screen_operation"
     override val metadata = ActionMetadata(
-        name = "屏幕操作",  // Fallback
+        name = "Screen Operations",  // Fallback
         nameStringRes = R.string.module_vflow_core_screen_operation_name,
-        description = "使用 vFlow Core 执行点击、长按或滑动操作，比无障碍服务更快速稳定。",  // Fallback
+        description = "Use vFlow Core to perform tap, long press, or swipe operations, faster and more stable than accessibility service.",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_screen_operation_desc,
         iconRes = R.drawable.rounded_ads_click_24,
         category = "Core (Beta)",
@@ -73,7 +73,7 @@ class CoreScreenOperationModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "operation_type",
-            name = "操作类型",  // Fallback
+            name = "Operation Type",  // Fallback
             staticType = ParameterType.ENUM,
             defaultValue = OP_CLICK,
             options = operationTypeOptions,
@@ -95,7 +95,7 @@ class CoreScreenOperationModule : BaseModule() {
         ),
         InputDefinition(
             id = "target",
-            name = "目标位置/起点",  // Fallback
+            name = "Target Position/Start Point",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "500,1000",
             acceptsMagicVariable = true,
@@ -104,7 +104,7 @@ class CoreScreenOperationModule : BaseModule() {
         ),
         InputDefinition(
             id = "target_end",
-            name = "滑动终点",  // Fallback
+            name = "Swipe End Point",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -113,7 +113,7 @@ class CoreScreenOperationModule : BaseModule() {
         ),
         InputDefinition(
             id = "duration",
-            name = "持续时间-毫秒",  // Fallback
+            name = "Duration (ms)",  // Fallback
             staticType = ParameterType.NUMBER,
             defaultValue = 0.0,
             acceptsMagicVariable = true,
@@ -123,7 +123,7 @@ class CoreScreenOperationModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_screen_operation_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_screen_operation_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

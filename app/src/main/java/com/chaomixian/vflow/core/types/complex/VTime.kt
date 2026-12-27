@@ -34,10 +34,10 @@ class VTime(val timeString: String) : EnhancedBaseVObject() {
     companion object {
         // 属性注册表：所有 VTime 实例共享
         private val registry: PropertyRegistry = PropertyRegistry().apply {
-            register("hour", "时", returnType = VTypeRegistry.NUMBER, displayName = "时", nameStringRes = R.string.vtype_time_hour, getter = { host ->
+            register("hour", "时", returnType = VTypeRegistry.NUMBER, displayName = "h", nameStringRes = R.string.vtype_time_hour, getter = { host ->
                 (host as VTime).parts?.first?.let { VNumber(it.toDouble()) } ?: VNull
             })
-            register("minute", "分", returnType = VTypeRegistry.NUMBER, displayName = "分", nameStringRes = R.string.vtype_time_minute, getter = { host ->
+            register("minute", "分", returnType = VTypeRegistry.NUMBER, displayName = "min", nameStringRes = R.string.vtype_time_minute, getter = { host ->
                 (host as VTime).parts?.second?.let { VNumber(it.toDouble()) } ?: VNull
             })
         }

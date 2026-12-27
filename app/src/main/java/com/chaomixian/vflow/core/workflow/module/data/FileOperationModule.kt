@@ -51,8 +51,8 @@ class FileOperationModule : BaseModule() {
     override val metadata = com.chaomixian.vflow.core.module.ActionMetadata(
         nameStringRes = R.string.module_vflow_data_file_operation_name,
         descriptionStringRes = R.string.module_vflow_data_file_operation_desc,
-        name = "文件操作",
-        description = "对文件进行读取、写入等操作",
+        name = "File Operation",
+        description = "Read, write, and manage files",
         iconRes = R.drawable.rounded_inbox_text_share_24,
         category = "数据",
         categoryId = "data"
@@ -70,7 +70,7 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "mode",
             nameStringRes = R.string.param_vflow_data_file_operation_mode_name,
-            name = "执行方式",
+            name = "Execution Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_LOCAL,
             options = listOf(MODE_LOCAL, MODE_ADB),
@@ -85,10 +85,10 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "file_path",
             nameStringRes = R.string.param_vflow_data_file_operation_file_path_name,
-            name = "文件路径",
+            name = "File Path",
             staticType = ParameterType.STRING,
             defaultValue = "",
-            hint = "输入文件路径 或 点击右侧按钮选择",
+            hint = "Enter file path or tap the button on the right",
             pickerType = PickerType.FILE,
             supportsRichText = true,
             acceptsMagicVariable = true,
@@ -130,10 +130,10 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "directory_path",
             nameStringRes = R.string.param_vflow_data_file_operation_directory_path_name,
-            name = "目录路径",
+            name = "Directory Path",
             staticType = ParameterType.STRING,
             defaultValue = "",
-            hint = "输入目录路径 或 点击选择",
+            hint = "Enter folder path or tap to choose",
             pickerType = PickerType.DIRECTORY,
             supportsRichText = true,
             acceptsMagicVariable = true,
@@ -145,10 +145,10 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "file_name",
             nameStringRes = R.string.param_vflow_data_file_operation_file_name_name,
-            name = "文件名",
+            name = "File Name",
             staticType = ParameterType.STRING,
             defaultValue = "",
-            hint = "输入文件名（含扩展名）",
+            hint = "Enter file name (with extension)",
             supportsRichText = true,
             acceptsMagicVariable = true,
             acceptsNamedVariable = true,
@@ -159,7 +159,7 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "encoding",
             nameStringRes = R.string.param_vflow_data_file_operation_encoding_name,
-            name = "编码格式",
+            name = "Encoding",
             staticType = ParameterType.ENUM,
             defaultValue = "UTF-8",
             options = listOf("UTF-8", "GBK", "GB2312", "ISO-8859-1"),
@@ -171,10 +171,10 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "content",
             nameStringRes = R.string.param_vflow_data_file_operation_content_name,
-            name = "写入内容",
+            name = "Content",
             staticType = ParameterType.STRING,
             defaultValue = "",
-            hint = "输入要写入的内容",
+            hint = "Enter the content to write",
             supportsRichText = true,
             visibility = InputVisibility.`in`("operation", listOf(OP_WRITE, OP_APPEND))
         ),
@@ -183,10 +183,10 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "create_content",
             nameStringRes = R.string.param_vflow_data_file_operation_create_content_name,
-            name = "文件内容",
+            name = "File Content",
             staticType = ParameterType.STRING,
             defaultValue = "",
-            hint = "输入文件内容（可选）",
+            hint = "Enter file content (optional)",
             supportsRichText = true,
             visibility = InputVisibility.whenEquals("operation", OP_CREATE)
         ),
@@ -195,7 +195,7 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "encoding_read",
             nameStringRes = R.string.param_vflow_data_file_operation_encoding_name,
-            name = "编码格式",
+            name = "Encoding",
             staticType = ParameterType.ENUM,
             defaultValue = "UTF-8",
             options = listOf("UTF-8", "GBK", "GB2312", "ISO-8859-1"),
@@ -207,7 +207,7 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "overwrite",
             nameStringRes = R.string.param_vflow_data_file_operation_overwrite_name,
-            name = "覆盖写入",
+            name = "Overwrite",
             staticType = ParameterType.BOOLEAN,
             defaultValue = true,
             inputStyle = InputStyle.SWITCH,
@@ -218,10 +218,10 @@ class FileOperationModule : BaseModule() {
         InputDefinition(
             id = "buffer_size",
             nameStringRes = R.string.param_vflow_data_file_operation_buffer_size_name,
-            name = "缓冲区大小",
+            name = "Buffer Size",
             staticType = ParameterType.NUMBER,
             defaultValue = 8192,
-            hint = "字节数",
+            hint = "Byte count",
             sliderConfig = InputDefinition.Companion.slider(1024f, 65536f, 1024f),
             isFolded = true,
             visibility = InputVisibility.`in`("operation", listOf(OP_READ, OP_WRITE, OP_APPEND))
@@ -235,26 +235,26 @@ class FileOperationModule : BaseModule() {
 
         return when (operation) {
             OP_READ -> listOf(
-                OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_success_name),
-                OutputDefinition("exists", "文件是否存在", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_exists_name),
-                OutputDefinition("content", "文件内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_content_name),
+                OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_success_name),
+                OutputDefinition("exists", "File Exists", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_exists_name),
+                OutputDefinition("content", "File Content", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_content_name),
                 OutputDefinition("file", "文件", VTypeRegistry.FILE.id, nameStringRes = R.string.output_vflow_data_file_operation_file_name),
-                OutputDefinition("file_name", "文件名", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_file_name_name),
-                OutputDefinition("mime_type", "MIME类型", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_mime_type_name),
-                OutputDefinition("size", "文件大小", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_data_file_operation_size_name)
+                OutputDefinition("file_name", "File Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_file_name_name),
+                OutputDefinition("mime_type", "MIME Type", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_mime_type_name),
+                OutputDefinition("size", "File Size", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_data_file_operation_size_name)
             )
             OP_CREATE -> listOf(
-                OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_success_name),
-                OutputDefinition("exists", "文件是否存在", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_exists_name),
-                OutputDefinition("message", "操作信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_message_name),
+                OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_success_name),
+                OutputDefinition("exists", "File Exists", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_exists_name),
+                OutputDefinition("message", "Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_message_name),
                 OutputDefinition("file", "文件", VTypeRegistry.FILE.id, nameStringRes = R.string.output_vflow_data_file_operation_file_name),
-                OutputDefinition("file_path", "文件路径", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_file_path_name),
-                OutputDefinition("file_name", "文件名", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_file_name_name)
+                OutputDefinition("file_path", "File Path", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_file_path_name),
+                OutputDefinition("file_name", "File Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_file_name_name)
             )
             else -> listOf(
-                OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_success_name),
-                OutputDefinition("exists", "文件是否存在", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_exists_name),
-                OutputDefinition("message", "操作信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_message_name),
+                OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_success_name),
+                OutputDefinition("exists", "File Exists", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_data_file_operation_exists_name),
+                OutputDefinition("message", "Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_data_file_operation_message_name),
                 OutputDefinition("file", "文件", VTypeRegistry.FILE.id, nameStringRes = R.string.output_vflow_data_file_operation_file_name)
             )
         }
@@ -272,7 +272,7 @@ class FileOperationModule : BaseModule() {
             OP_CREATE -> {
                 val fileName = step.parameters["file_name"] as? String ?: context.getString(R.string.summary_vflow_data_file_operation_unspecified_file_name)
                 val fileNamePill = PillUtil.createPillFromParam(fileName, getInputs().find { it.id == "file_name" })
-                PillUtil.buildSpannable(context, "使用 ", modePill, " 创建 ", fileNamePill)
+                PillUtil.buildSpannable(context, "Capture screen using ", modePill, " Create ", fileNamePill)
             }
             else -> {
                 val filePath = step.parameters["file_path"] as? String ?: context.getString(R.string.summary_vflow_data_file_operation_no_file_selected)
@@ -283,7 +283,7 @@ class FileOperationModule : BaseModule() {
                 }
                 val fileName = File(normalizedPath).name.takeIf { it.isNotEmpty() } ?: filePath
                 val filePathPill = PillUtil.createPillFromParam(fileName, getInputs().find { it.id == "file_path" })
-                PillUtil.buildSpannable(context, "使用 ", modePill, " ", getOperationDisplayName(context, operation), " ", filePathPill)
+                PillUtil.buildSpannable(context, "Capture screen using ", modePill, " ", getOperationDisplayName(context, operation), " ", filePathPill)
             }
         }
     }

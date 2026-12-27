@@ -20,7 +20,7 @@ class AppPackageTriggerModule : BaseModule() {
         private val EVENT_OPTIONS = listOf(EVENT_INSTALLED, EVENT_REMOVED, EVENT_UPDATED)
         private val EVENT_INPUT = InputDefinition(
             id = "event",
-            name = "事件",
+            name = "Event",
             nameStringRes = R.string.param_vflow_trigger_app_package_event_name,
             staticType = ParameterType.ENUM,
             defaultValue = EVENT_INSTALLED,
@@ -38,8 +38,8 @@ class AppPackageTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_app_package_name,
         descriptionStringRes = R.string.module_vflow_trigger_app_package_desc,
-        name = "应用安装卸载更新",
-        description = "当应用被安装、卸载或更新时触发工作流",
+        name = "App Install/Remove/Update",
+        description = "Trigger workflow when an app is installed, removed, or updated",
         iconRes = R.drawable.rounded_extension_24,
         category = "触发器",
         categoryId = "trigger"
@@ -51,7 +51,7 @@ class AppPackageTriggerModule : BaseModule() {
         EVENT_INPUT,
         InputDefinition(
             id = "packageNames",
-            name = "应用包名列表",
+            name = "App Package List",
             nameStringRes = R.string.param_vflow_trigger_app_package_package_name_name,
             staticType = ParameterType.ANY,
             defaultValue = emptyList<String>(),
@@ -60,9 +60,9 @@ class AppPackageTriggerModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("package_name", "应用包名", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_package_package_name_name),
-        OutputDefinition("app_name", "应用名称", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_package_app_name_name),
-        OutputDefinition("event", "事件", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_package_event_name)
+        OutputDefinition("package_name", "Package Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_package_package_name_name),
+        OutputDefinition("app_name", "App Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_package_app_name_name),
+        OutputDefinition("event", "Event", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_package_event_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -83,8 +83,8 @@ class AppPackageTriggerModule : BaseModule() {
             }
             when (appNames.size) {
                 1 -> appNames[0]
-                2 -> "${appNames[0]} 和 ${appNames[1]}"
-                else -> "${appNames[0]} 等 ${appNames.size} 个应用"
+                2 -> "${appNames[0]} and ${appNames[1]}"
+                else -> "${appNames[0]} and others, ${appNames.size} apps"
             }
         }
 

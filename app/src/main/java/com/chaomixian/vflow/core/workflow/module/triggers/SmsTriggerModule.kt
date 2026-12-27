@@ -42,8 +42,8 @@ class SmsTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_sms_name,
         descriptionStringRes = R.string.module_vflow_trigger_sms_desc,
-        name = "短信触发",  // Fallback
-        description = "当收到满足特定条件的短信时触发工作流",  // Fallback
+        name = "SMS Trigger",  // Fallback
+        description = "Trigger workflow when SMS meeting specific criteria is received",  // Fallback
         iconRes = R.drawable.rounded_sms_24,
         category = "触发器",
         categoryId = "trigger"
@@ -57,7 +57,7 @@ class SmsTriggerModule : BaseModule() {
     private val contentFilterOptions by lazy { listOf(CONTENT_ANY, CONTENT_CODE, CONTENT_CONTAINS, CONTENT_NOT_CONTAINS, CONTENT_REGEX) }
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition("sender_filter_type", "发件人条件", ParameterType.ENUM,
+        InputDefinition("sender_filter_type", "Sender Condition", ParameterType.ENUM,
             defaultValue = SENDER_ANY,
             options = senderFilterOptions,
             optionsStringRes = listOf(
@@ -71,12 +71,12 @@ class SmsTriggerModule : BaseModule() {
             inputStyle = InputStyle.CHIP_GROUP
         ),
         // 发件人值 - 当 sender_filter_type 不等于 "任意" 时显示
-        InputDefinition("sender_filter_value", "发件人值", ParameterType.STRING,
+        InputDefinition("sender_filter_value", "Sender Value", ParameterType.STRING,
             defaultValue = "",
             nameStringRes = R.string.param_vflow_trigger_sms_sender_filter_value_name,
             visibility = InputVisibility.notEquals("sender_filter_type", SENDER_ANY)
         ),
-        InputDefinition("content_filter_type", "内容条件", ParameterType.ENUM,
+        InputDefinition("content_filter_type", "Content Condition", ParameterType.ENUM,
             defaultValue = CONTENT_ANY,
             options = contentFilterOptions,
             optionsStringRes = listOf(
@@ -91,7 +91,7 @@ class SmsTriggerModule : BaseModule() {
             inputStyle = InputStyle.CHIP_GROUP
         ),
         // 内容值 - 当 content_filter_type 既不等于 "任意" 也不等于 "识别验证码" 时显示
-        InputDefinition("content_filter_value", "内容值", ParameterType.STRING,
+        InputDefinition("content_filter_value", "Content Value", ParameterType.STRING,
             defaultValue = "",
             nameStringRes = R.string.param_vflow_trigger_sms_content_filter_value_name,
             visibility = InputVisibility.notIn("content_filter_type", listOf(CONTENT_ANY, CONTENT_CODE))
@@ -124,13 +124,13 @@ class SmsTriggerModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> {
         val contentInput = getInputs().first { it.id == "content_filter_type" }
         val outputs = mutableListOf(
-            OutputDefinition("sender_number", "发件人号码", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_sms_sender_number_name),
-            OutputDefinition("message_content", "短信内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_sms_message_content_name)
+            OutputDefinition("sender_number", "Sender Number", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_sms_sender_number_name),
+            OutputDefinition("message_content", "Message Content", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_sms_message_content_name)
         )
         val rawContentType = step?.parameters?.get("content_filter_type") as? String ?: CONTENT_ANY
         val contentType = contentInput.normalizeEnumValue(rawContentType) ?: rawContentType
         if (contentType == CONTENT_CODE) {
-            outputs.add(OutputDefinition("verification_code", "验证码", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_sms_verification_code_name))
+            outputs.add(OutputDefinition("verification_code", "Verification Code", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_sms_verification_code_name))
         }
         return outputs
     }

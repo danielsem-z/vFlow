@@ -48,8 +48,8 @@ class TelegramPushModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_network_telegram_push_name,
         descriptionStringRes = R.string.module_vflow_network_telegram_push_desc,
-        name = "Telegram 推送",
-        description = "通过 Telegram Bot API 发送消息",
+        name = "Telegram Push",
+        description = "Send messages through the Telegram Bot API",
         iconRes = R.drawable.rounded_sms_24,
         category = "网络",
         categoryId = "network"
@@ -72,14 +72,14 @@ class TelegramPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "text",
-            name = "消息内容",
+            name = "Message",
             nameStringRes = R.string.param_vflow_network_telegram_push_text_name,
             staticType = ParameterType.STRING,
             supportsRichText = true
         ),
         InputDefinition(
             id = "parse_mode",
-            name = "解析模式",
+            name = "Parse Mode",
             nameStringRes = R.string.param_vflow_network_telegram_push_parse_mode_name,
             staticType = ParameterType.ENUM,
             defaultValue = PARSE_MODE_NONE,
@@ -100,7 +100,7 @@ class TelegramPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "disable_web_page_preview",
-            name = "禁用网页预览",
+            name = "Disable Link Preview",
             nameStringRes = R.string.param_vflow_network_telegram_push_disable_preview_name,
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
@@ -109,7 +109,7 @@ class TelegramPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "message_thread_id",
-            name = "话题 ID",
+            name = "Thread ID",
             nameStringRes = R.string.param_vflow_network_telegram_push_thread_id_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -120,7 +120,7 @@ class TelegramPushModule : BaseModule() {
     ) + moduleProxyInputDefinitions() + listOf(
         InputDefinition(
             id = "timeout",
-            name = "超时(秒)",
+            name = "Timeout (sec)",
             nameStringRes = R.string.param_vflow_network_telegram_push_timeout_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 15,
@@ -129,32 +129,32 @@ class TelegramPushModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("ok", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_network_telegram_push_ok_name),
-        OutputDefinition("message_id", "消息 ID", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_telegram_push_message_id_name),
+        OutputDefinition("ok", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_network_telegram_push_ok_name),
+        OutputDefinition("message_id", "Message ID", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_telegram_push_message_id_name),
         OutputDefinition("chat_id", "Chat ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_telegram_push_chat_id_name),
-        OutputDefinition("description", "响应消息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_telegram_push_description_name),
-        OutputDefinition("response_json", "响应 JSON", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_telegram_push_response_json_name),
-        OutputDefinition("error", "错误信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_telegram_push_error_name)
+        OutputDefinition("description", "Response Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_telegram_push_description_name),
+        OutputDefinition("response_json", "Response JSON", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_telegram_push_response_json_name),
+        OutputDefinition("error", "Error Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_telegram_push_error_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
         val inputs = getInputs()
         val chatIdPill = PillUtil.createPillFromParam(step.parameters["chat_id"], inputs.find { it.id == "chat_id" })
-        return PillUtil.buildSpannable(context, "Telegram 推送", chatIdPill)
+        return PillUtil.buildSpannable(context, "Telegram Push", chatIdPill)
     }
 
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
         val botToken = step.parameters["bot_token"]?.toString()?.trim().orEmpty()
         if (botToken.isEmpty()) {
-            return ValidationResult(false, "Bot Token 不能为空")
+            return ValidationResult(false, "Bot token cannot be empty")
         }
         val chatId = step.parameters["chat_id"]?.toString()?.trim().orEmpty()
         if (chatId.isEmpty()) {
-            return ValidationResult(false, "Chat ID 不能为空")
+            return ValidationResult(false, "Chat ID cannot be empty")
         }
         val text = step.parameters["text"]?.toString()?.trim().orEmpty()
         if (text.isEmpty()) {
-            return ValidationResult(false, "消息内容不能为空")
+            return ValidationResult(false, "Message cannot be empty")
         }
         return ValidationResult(true)
     }

@@ -67,7 +67,7 @@ class WorkflowJsonImportParser(
 
     private fun parseWorkflow(rawValue: JsonElement): Workflow {
         val workflowObject = rawValue.asJsonObjectOrNull()
-            ?: return sanitizeWorkflow(Workflow(id = UUID.randomUUID().toString(), name = "未命名工作流"))
+            ?: return sanitizeWorkflow(Workflow(id = UUID.randomUUID().toString(), name = "Untitled Workflow"))
         return parseWorkflowObject(workflowObject)
     }
 
@@ -95,7 +95,7 @@ class WorkflowJsonImportParser(
                 ?.takeIf { it.isNotBlank() }
                 ?: meta?.getString("name")
                 ?.takeIf { it.isNotBlank() }
-                ?: "未命名工作流",
+                ?: "Untitled Workflow",
             triggers = normalizedContent.triggers,
             steps = normalizedContent.steps,
             isEnabled = data.getBoolean("isEnabled") ?: true,
@@ -150,7 +150,7 @@ class WorkflowJsonImportParser(
 
         return workflow.copy(
             id = workflow.id.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString(),
-            name = workflow.name.takeIf { it.isNotBlank() } ?: "未命名工作流",
+            name = workflow.name.takeIf { it.isNotBlank() } ?: "Untitled Workflow",
             triggers = triggers ?: emptyList(),
             steps = steps ?: emptyList(),
             folderId = workflow.folderId?.takeIf { it.isNotBlank() },

@@ -30,9 +30,9 @@ class GetCurrentTimeModule : BaseModule() {
     override val id = "vflow.data.get_current_time"
 
     override val metadata: ActionMetadata = ActionMetadata(
-        name = "获取当前时间",
+        name = "Get Current Time",
         nameStringRes = R.string.module_vflow_data_get_current_time_name,
-        description = "获取当前时间，支持多种格式输出",
+        description = "Get current time with multiple format outputs (timestamp, ISO 8601, custom format, etc.)",
         descriptionStringRes = R.string.module_vflow_data_get_current_time_desc,
         iconRes = R.drawable.rounded_avg_time_24,
         category = "数据",
@@ -65,7 +65,7 @@ class GetCurrentTimeModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "format",
-            name = "时间格式",
+            name = "Time format",
             staticType = ParameterType.ENUM,
             options = formatOptions,
             defaultValue = FORMAT_DATETIME,
@@ -96,67 +96,67 @@ class GetCurrentTimeModule : BaseModule() {
         ),
         InputDefinition(
             id = "timezone",
-            name = "时区 (可选)",
+            name = "Time zone (optional)",
             staticType = ParameterType.STRING,
             defaultValue = "",
-            hint = "例如: Asia/Shanghai, 留空使用系统默认时区"
+            hint = "E.g. Asia/Shanghai; leave empty for the system time zone"
         )
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "time",
-            name = "时间",
+            name = "Time",
             typeName = VTypeRegistry.STRING.id
         ),
         OutputDefinition(
             id = "timestamp",
-            name = "时间戳 (毫秒)",
+            name = "Timestamp (ms)",
             typeName = VTypeRegistry.NUMBER.id
         ),
         OutputDefinition(
             id = "timestamp_seconds",
-            name = "时间戳 (秒)",
+            name = "Timestamp (s)",
             typeName = VTypeRegistry.NUMBER.id
         ),
         OutputDefinition(
             id = "year",
-            name = "年份",
+            name = "Year",
             typeName = VTypeRegistry.NUMBER.id
         ),
         OutputDefinition(
             id = "month",
-            name = "月份",
+            name = "Month",
             typeName = VTypeRegistry.NUMBER.id
         ),
         OutputDefinition(
             id = "day",
-            name = "日期",
+            name = "Day",
             typeName = VTypeRegistry.NUMBER.id
         ),
         OutputDefinition(
             id = "hour",
-            name = "小时",
+            name = "hour",
             typeName = VTypeRegistry.NUMBER.id
         ),
         OutputDefinition(
             id = "minute",
-            name = "分钟",
+            name = "minute",
             typeName = VTypeRegistry.NUMBER.id
         ),
         OutputDefinition(
             id = "second",
-            name = "秒",
+            name = "second",
             typeName = VTypeRegistry.NUMBER.id
         ),
         OutputDefinition(
             id = "weekday",
-            name = "星期",
+            name = "Weekday",
             typeName = VTypeRegistry.STRING.id
         ),
         OutputDefinition(
             id = "weekday_number",
-            name = "星期数字",
+            name = "Weekday number",
             typeName = VTypeRegistry.NUMBER.id
         )
     )
@@ -253,7 +253,7 @@ class GetCurrentTimeModule : BaseModule() {
             ))
 
         } catch (e: Exception) {
-            return ExecutionResult.Failure("获取时间失败", e.message ?: "未知错误")
+            return ExecutionResult.Failure("Failed to get time", e.message ?: "Unknown error")
         }
     }
 
@@ -263,7 +263,7 @@ class GetCurrentTimeModule : BaseModule() {
             try {
                 TimeZone.getTimeZone(timezone)
             } catch (e: Exception) {
-                return ValidationResult(false, "无效的时区: $timezone")
+                return ValidationResult(false, "Invalid time zone: $timezone")
             }
         }
         return ValidationResult(true)
@@ -275,10 +275,10 @@ class GetCurrentTimeModule : BaseModule() {
 
         val timezone = step.parameters["timezone"] as? String
         return if (timezone.isNullOrBlank()) {
-            PillUtil.buildSpannable(context, "获取时间: ", formatPill)
+            PillUtil.buildSpannable(context, "Got time: ", formatPill)
         } else {
             val timezonePill = PillUtil.Pill(timezone, "timezone")
-            PillUtil.buildSpannable(context, "获取时间: ", formatPill, " (", timezonePill, ")")
+            PillUtil.buildSpannable(context, "Got time: ", formatPill, " (", timezonePill, ")")
         }
     }
 

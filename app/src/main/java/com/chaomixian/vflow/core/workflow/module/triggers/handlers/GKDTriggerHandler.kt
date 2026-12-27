@@ -153,9 +153,9 @@ class GKDTriggerHandler : BaseTriggerHandler() {
         // 1. 从订阅 URL 下载
         val subscriptionUrl = config["subscriptionUrl"] as? String
         if (!subscriptionUrl.isNullOrBlank()) {
-            DebugLogger.d(TAG, "工作流 '${trigger.workflowName}' 从订阅 URL 加载: $subscriptionUrl")
+            DebugLogger.d(TAG, "Workflow '${trigger.workflowName}' 从订阅 URL 加载: $subscriptionUrl")
             val parsedRules = GKDSubscriptionLoader.loadRemote(subscriptionUrl, GKDSubscriptionLoader.rulesDirectory)
-            DebugLogger.d(TAG, "工作流 '${trigger.workflowName}' 解析到 ${parsedRules.size} 条规则")
+            DebugLogger.d(TAG, "Workflow '${trigger.workflowName}' 解析到 ${parsedRules.size} 条规则")
             rules.addAll(parsedRules)
         }
 
@@ -173,7 +173,7 @@ class GKDTriggerHandler : BaseTriggerHandler() {
         }
 
         if (rules.isEmpty()) {
-            DebugLogger.w(TAG, "工作流 '${trigger.workflowName}' 没有有效的 GKD 规则")
+            DebugLogger.w(TAG, "Workflow '${trigger.workflowName}' 没有有效的 GKD 规则")
             return null
         }
 
@@ -422,7 +422,7 @@ class GKDTriggerHandler : BaseTriggerHandler() {
 
         DebugLogger.d(
             TAG,
-            "GKD订阅触发: 规则=${rule.name}, " +
+            "GKD subscription trigger: rule=${rule.name}, " +
                     "element=${element.asString()}, " +
                     "key=${rule.key}, " +
                     "actionCount=${ruleState.actionCount}"

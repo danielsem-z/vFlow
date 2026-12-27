@@ -19,8 +19,8 @@ class GetVariableModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_variable_get_name,
         descriptionStringRes = R.string.module_vflow_variable_get_desc,
-        name = "读取变量",  // Fallback
-        description = "读取一个命名变量或魔法变量的值，使其可用于后续步骤",  // Fallback
+        name = "Get Variable",  // Fallback
+        description = "Read value from a named variable or magic variable for use in subsequent steps",  // Fallback
         iconRes = R.drawable.rounded_dataset_24,
         category = "数据",
         categoryId = "data"
@@ -39,7 +39,7 @@ class GetVariableModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "source",
-            name = "来源变量",
+            name = "Source Variable",
             nameStringRes = R.string.param_vflow_variable_get_source_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -51,7 +51,7 @@ class GetVariableModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "value",
-            "变量值",
+            "Variable Value",
             VTypeRegistry.ANY.id,
             nameStringRes = R.string.output_vflow_variable_get_value_name
         )
@@ -97,11 +97,11 @@ class GetVariableModule : BaseModule() {
         if (variableValue is VNull) {
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_variable_get_not_exist),
-                "找不到变量 '$rawSource' 的值"
+                "Variable not found: '$rawSource' value"
             )
         }
 
-        onProgress(ProgressUpdate("已读取变量的值"))
+        onProgress(ProgressUpdate("Variable value read"))
         return ExecutionResult.Success(mapOf("value" to variableValue))
     }
 }

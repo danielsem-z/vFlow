@@ -21,9 +21,9 @@ class CoreSleepScreenModule : BaseModule() {
 
     override val id = "vflow.core.sleep_screen"
     override val metadata = ActionMetadata(
-        name = "关闭屏幕",  // Fallback
+        name = "Turn off screen",  // Fallback
         nameStringRes = R.string.module_vflow_core_sleep_screen_name,
-        description = "使用 vFlow Core 关闭设备屏幕。",  // Fallback
+        description = "Turn off screen using vFlow Core",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_sleep_screen_desc,
         iconRes = R.drawable.rounded_brightness_5_24,
         category = "Core (Beta)",
@@ -42,7 +42,7 @@ class CoreSleepScreenModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = emptyList()
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_sleep_screen_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_sleep_screen_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -59,21 +59,21 @@ class CoreSleepScreenModule : BaseModule() {
         }
         if (!connected) {
             return ExecutionResult.Failure(
-                "Core 未连接",
-                "vFlow Core 服务未运行。请确保已授予 Shizuku 或 Root 权限。"
+                "Core Not Connected",
+                "vFlow Core service not running. Please ensure Shizuku or Root permission is granted."
             )
         }
 
-        onProgress(ProgressUpdate("正在使用 vFlow Core 关闭屏幕..."))
+        onProgress(ProgressUpdate("Turning off screen via vFlow Core..."))
 
         // 2. 执行操作
         val success = VFlowCoreBridge.goToSleep()
 
         return if (success) {
-            onProgress(ProgressUpdate("屏幕关闭成功"))
+            onProgress(ProgressUpdate("Screen turned off successfully"))
             ExecutionResult.Success(mapOf("success" to VBoolean(true)))
         } else {
-            ExecutionResult.Failure("执行失败", "vFlow Core 屏幕关闭失败")
+            ExecutionResult.Failure("Execution failed", "vFlow Core failed to turn the screen off")
         }
     }
 }

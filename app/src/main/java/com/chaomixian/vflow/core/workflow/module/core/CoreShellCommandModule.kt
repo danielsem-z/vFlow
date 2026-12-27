@@ -29,9 +29,9 @@ class CoreShellCommandModule : BaseModule() {
 
     override val id = "vflow.core.shell_command"
     override val metadata = ActionMetadata(
-        name = "执行Shell命令",  // Fallback
+        name = "Execute Shell Command",  // Fallback
         nameStringRes = R.string.module_vflow_core_shell_command_name,
-        description = "通过 vFlow Core 执行Shell命令（支持Shell/Root权限）。",  // Fallback
+        description = "Execute Shell commands via vFlow Core (supports Shell/Root permissions)",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_shell_command_desc,
         iconRes = R.drawable.rounded_terminal_24,
         category = "Core (Beta)",
@@ -70,7 +70,7 @@ class CoreShellCommandModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "mode",
-            name = "执行方式",
+            name = "Execution Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_AUTO,
             options = modeOptions,
@@ -94,7 +94,7 @@ class CoreShellCommandModule : BaseModule() {
         ),
         InputDefinition(
             id = "command",
-            name = "命令",
+            name = "Command",
             staticType = ParameterType.STRING,
             defaultValue = "echo 'Hello from Core'",
             acceptsMagicVariable = true,
@@ -105,9 +105,9 @@ class CoreShellCommandModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", "命令输出", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_core_shell_command_result_name),
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_shell_command_success_name),
-        OutputDefinition("exit_code", "返回值", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_shell_command_exit_code_name)
+        OutputDefinition("result", "Command Output", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_core_shell_command_result_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_shell_command_success_name),
+        OutputDefinition("exit_code", "Return Value", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_shell_command_exit_code_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

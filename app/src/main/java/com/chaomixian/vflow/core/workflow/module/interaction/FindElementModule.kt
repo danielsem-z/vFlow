@@ -28,9 +28,9 @@ class FindElementModule : BaseModule() {
 
     override val id = "vflow.interaction.find_element"
     override val metadata = ActionMetadata(
-        name = "查找控件",  // Fallback
+        name = "Find Element",  // Fallback
         nameStringRes = R.string.module_vflow_interaction_find_element_name,
-        description = "通过文本、ID、区域等属性查找屏幕控件，支持多属性组合过滤",  // Fallback
+        description = "Find screen elements by text, ID, region and other properties, supports multi-property combination filtering",  // Fallback
         descriptionStringRes = R.string.module_vflow_interaction_find_element_desc,
         iconRes = R.drawable.rounded_search_24,
         category = "界面交互",
@@ -66,34 +66,34 @@ class FindElementModule : BaseModule() {
 
     override fun getInputs(): List<InputDefinition> = listOf(
         // === 文本匹配 ===
-        InputDefinition("text", "控件文本", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = false, hint = "如：设置", nameStringRes = R.string.param_vflow_interaction_find_element_text_name),
+        InputDefinition("text", "Control Text", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = false, hint = "Element Text", nameStringRes = R.string.param_vflow_interaction_find_element_text_name),
         InputDefinition("text_match_mode", "文本匹配模式", ParameterType.ENUM, MATCH_CONTAINS, options = FindElementModule.matchModeOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_element_match_contains, R.string.option_vflow_interaction_find_element_match_exact, R.string.option_vflow_interaction_find_element_match_start, R.string.option_vflow_interaction_find_element_match_regex), legacyValueMap = mapOf("包含" to MATCH_CONTAINS, "Contains" to MATCH_CONTAINS, "完全匹配" to MATCH_EXACT, "Exact Match" to MATCH_EXACT, "开头是" to MATCH_STARTS_WITH, "Starts With" to MATCH_STARTS_WITH, "正则表达式" to MATCH_REGEX, "Regex" to MATCH_REGEX), acceptsMagicVariable = false, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_text_match_mode_name),
 
         // === ID 匹配 ===
-        InputDefinition("view_id", "控件ID", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = false, hint = "如：com.android:id/button", nameStringRes = R.string.param_vflow_interaction_find_element_view_id_name),
+        InputDefinition("view_id", "Control ID", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = false, hint = "Element ID", nameStringRes = R.string.param_vflow_interaction_find_element_view_id_name),
         InputDefinition("id_match_mode", "ID匹配模式", ParameterType.ENUM, MATCH_CONTAINS, options = matchModeOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_element_match_contains, R.string.option_vflow_interaction_find_element_match_exact, R.string.option_vflow_interaction_find_element_match_start, R.string.option_vflow_interaction_find_element_match_regex), legacyValueMap = mapOf("包含" to MATCH_CONTAINS, "Contains" to MATCH_CONTAINS, "完全匹配" to MATCH_EXACT, "Exact Match" to MATCH_EXACT, "开头是" to MATCH_STARTS_WITH, "Starts With" to MATCH_STARTS_WITH, "正则表达式" to MATCH_REGEX, "Regex" to MATCH_REGEX), acceptsMagicVariable = false, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_id_match_mode_name),
 
         // === 类名匹配 ===
-        InputDefinition("class_name", "类名", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = false, hint = "如：android.widget.Button", nameStringRes = R.string.param_vflow_interaction_find_element_class_name_name),
+        InputDefinition("class_name", "Class Name", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = false, hint = "Class Name", nameStringRes = R.string.param_vflow_interaction_find_element_class_name_name),
         InputDefinition("class_match_mode", "类名匹配模式", ParameterType.ENUM, MATCH_EXACT, options = matchModeOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_element_match_contains, R.string.option_vflow_interaction_find_element_match_exact, R.string.option_vflow_interaction_find_element_match_start, R.string.option_vflow_interaction_find_element_match_regex), legacyValueMap = mapOf("包含" to MATCH_CONTAINS, "Contains" to MATCH_CONTAINS, "完全匹配" to MATCH_EXACT, "Exact Match" to MATCH_EXACT, "开头是" to MATCH_STARTS_WITH, "Starts With" to MATCH_STARTS_WITH, "正则表达式" to MATCH_REGEX, "Regex" to MATCH_REGEX), acceptsMagicVariable = false, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_class_match_mode_name),
 
         // === 区域限制 ===
-        InputDefinition("search_region", "搜索区域", ParameterType.ANY, "", acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.COORDINATE_REGION.id), supportsRichText = true, pickerType = PickerType.SCREEN_REGION, hint = "如：100,200,500,600 留空则搜索全屏", nameStringRes = R.string.param_vflow_interaction_find_element_search_region_name),
+        InputDefinition("search_region", "Search Region", ParameterType.ANY, "", acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.COORDINATE_REGION.id), supportsRichText = true, pickerType = PickerType.SCREEN_REGION, hint = "Search Region", nameStringRes = R.string.param_vflow_interaction_find_element_search_region_name),
 
         // === 输出过滤 ===
-        InputDefinition("only_leaf_nodes", "仅保留叶子节点", ParameterType.BOOLEAN, false, acceptsMagicVariable = false, hint = "只返回没有子节点匹配的控件"),
+        InputDefinition("only_leaf_nodes", "Keep only leaf nodes", ParameterType.BOOLEAN, false, acceptsMagicVariable = false, hint = "Return only widgets with no matching children"),
 
         // === 交互状态过滤 ===
-        InputDefinition("clickable", "可点击", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "留空、true 或 false", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_clickable_name),
-        InputDefinition("enabled", "已启用", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "留空、true 或 false", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_enabled_name),
-        InputDefinition("checkable", "可勾选", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "留空、true 或 false", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_checkable_name),
-        InputDefinition("checked", "已勾选", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "留空、true 或 false", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_checked_name),
-        InputDefinition("editable", "可编辑", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "留空、true 或 false", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_editable_name),
-        InputDefinition("focusable", "可聚焦", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "留空、true 或 false", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_focusable_name),
-        InputDefinition("scrollable", "可滚动", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "留空、true 或 false", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_scrollable_name),
+        InputDefinition("clickable", "Clickable", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "Clickable", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_clickable_name),
+        InputDefinition("enabled", "Enabled", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "Clickable", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_enabled_name),
+        InputDefinition("checkable", "Checkable", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "Clickable", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_checkable_name),
+        InputDefinition("checked", "Checked", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "Clickable", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_checked_name),
+        InputDefinition("editable", "Editable", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "Clickable", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_editable_name),
+        InputDefinition("focusable", "Focusable", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "Clickable", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_focusable_name),
+        InputDefinition("scrollable", "Scrollable", ParameterType.STRING, "", acceptsMagicVariable = true, hint = "Clickable", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_scrollable_name),
 
         // === 其他选项 ===
-        InputDefinition("depth_limit", "最大深度", ParameterType.NUMBER, 50, acceptsMagicVariable = true, hint = "默认 50，范围 1-200", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_depth_limit_name),
+        InputDefinition("depth_limit", "Depth Limit", ParameterType.NUMBER, 50, acceptsMagicVariable = true, hint = "Default 50, range 1-200", isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_depth_limit_name),
         InputDefinition("result_selection", "结果选择", ParameterType.ENUM, RESULT_FIRST, options = resultSelectionOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_element_selection_first, R.string.option_vflow_interaction_find_element_selection_last, R.string.option_vflow_interaction_find_element_selection_center, R.string.option_vflow_interaction_find_element_selection_top), legacyValueMap = mapOf("第一个" to RESULT_FIRST, "First" to RESULT_FIRST, "最后一个" to RESULT_LAST, "Last" to RESULT_LAST, "最接近中心" to RESULT_CENTER, "Closest to Center" to RESULT_CENTER, "最接近顶部" to RESULT_TOP, "Closest to Top" to RESULT_TOP), acceptsMagicVariable = false, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_element_result_selection_name),
     )
 
@@ -102,12 +102,12 @@ class FindElementModule : BaseModule() {
     }
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id),
-        OutputDefinition("found", "是否找到", VTypeRegistry.BOOLEAN.id),
-        OutputDefinition("count", "找到数量", VTypeRegistry.NUMBER.id),
-        OutputDefinition("element", "选中的控件", VTypeRegistry.SCREEN_ELEMENT.id),
-        OutputDefinition("all_elements", "所有控件", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.SCREEN_ELEMENT.id),
-        OutputDefinition("all_text", "所有文本", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.STRING.id)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id),
+        OutputDefinition("found", "Found", VTypeRegistry.BOOLEAN.id),
+        OutputDefinition("count", "Count", VTypeRegistry.NUMBER.id),
+        OutputDefinition("element", "Selected Element", VTypeRegistry.SCREEN_ELEMENT.id),
+        OutputDefinition("all_elements", "All Elements", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.SCREEN_ELEMENT.id),
+        OutputDefinition("all_text", "All Text", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.STRING.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -171,7 +171,7 @@ class FindElementModule : BaseModule() {
     ): ExecutionResult {
         // 获取服务
         val service = context.services.get(VFlowAccessibilityService::class)
-            ?: return failure("服务不可用", "无障碍服务未启动")
+            ?: return failure("Service Unavailable", "Accessibility service not started")
 
         // === 解析参数 ===
         val inputsById = getInputs().associateBy { it.id }
@@ -223,7 +223,7 @@ class FindElementModule : BaseModule() {
 
         if (!hasTextCondition && !hasIdCondition && !hasClassCondition &&
             !hasRegionCondition && !hasBooleanCondition && !hasValidParameter) {
-            return failure("参数错误", "请至少设置一个查找条件")
+            return failure("Parameter error", "Please set at least one search condition")
         }
 
         // === 验证正则表达式 ===
@@ -232,8 +232,8 @@ class FindElementModule : BaseModule() {
                 Pattern.compile(text, Pattern.CASE_INSENSITIVE)
             } catch (e: Exception) {
                 return failure(
-                    "正则表达式错误",
-                    "文本匹配的正则表达式无效: ${e.localizedMessage}",
+                    "Regex Error",
+                    "Invalid text regular expression: ${e.localizedMessage}",
                 )
             }
         }
@@ -243,8 +243,8 @@ class FindElementModule : BaseModule() {
                 Pattern.compile(viewId, Pattern.CASE_INSENSITIVE)
             } catch (e: Exception) {
                 return failure(
-                    "正则表达式错误",
-                    "ID匹配的正则表达式无效: ${e.localizedMessage}",
+                    "Regex Error",
+                    "Invalid ID regular expression: ${e.localizedMessage}",
                 )
             }
         }
@@ -254,17 +254,17 @@ class FindElementModule : BaseModule() {
                 Pattern.compile(className, Pattern.CASE_INSENSITIVE)
             } catch (e: Exception) {
                 return failure(
-                    "正则表达式错误",
-                    "类名匹配的正则表达式无效: ${e.localizedMessage}",
+                    "Regex Error",
+                    "Invalid class name regular expression: ${e.localizedMessage}",
                 )
             }
         }
 
-        onProgress(ProgressUpdate("正在查找控件..."))
+        onProgress(ProgressUpdate("Searching for elements..."))
 
         // === 查找控件 ===
         val rootNode = service.rootInActiveWindow
-            ?: return failure("无法访问屏幕", "无法获取当前界面")
+            ?: return failure("Could not access the screen", "Could not get the current screen")
 
         try {
             val allElements = mutableListOf<VScreenElement>()
@@ -313,8 +313,8 @@ class FindElementModule : BaseModule() {
             // === 检查结果 ===
             if (finalElements.isEmpty()) {
                 return failure(
-                    "未找到控件",
-                    "没有匹配的控件",
+                    "Element Not Found",
+                    "No matching elements",
                 )
             }
 
@@ -337,7 +337,7 @@ class FindElementModule : BaseModule() {
                 else -> finalElements.first()
             }
 
-            onProgress(ProgressUpdate("找到 ${finalElements.size} 个控件"))
+            onProgress(ProgressUpdate("Found ${finalElements.size} widgets"))
 
             // 提取所有文本作为列表
             val allText = finalElements.mapNotNull { element ->
@@ -354,7 +354,7 @@ class FindElementModule : BaseModule() {
             ))
 
         } catch (e: Exception) {
-            return failure("查找失败", e.localizedMessage ?: "发生了未知错误")
+            return failure("Search Failed", e.localizedMessage ?: "Unknown error occurred")
         } finally {
             rootNode.recycle()
         }

@@ -24,8 +24,8 @@ class ToastModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_device_toast_name,
         descriptionStringRes = R.string.module_vflow_device_toast_desc,
-        name = "显示Toast",                              // Fallback
-        description = "在屏幕底部弹出一个简短的提示消息", // Fallback
+        name = "Show Toast",                              // Fallback
+        description = "Display a brief message at the bottom of the screen.", // Fallback
         iconRes = R.drawable.rounded_call_to_action_24,
         category = "应用与系统",
         categoryId = "device"
@@ -46,7 +46,7 @@ class ToastModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "message",
-            name = "消息内容",  // Fallback
+            name = "Message",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "Hello, vFlow!",
             acceptsMagicVariable = true,
@@ -60,7 +60,7 @@ class ToastModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_toast_success_name
         )

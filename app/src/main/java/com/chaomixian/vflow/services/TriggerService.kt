@@ -284,13 +284,13 @@ class TriggerService : Service() {
                     workflowManager.saveWorkflow(fixedWorkflow)
                 }
             } else {
-                DebugLogger.d(TAG, "工作流 '${newWorkflow.name}' 缺少权限，转入后台尝试恢复。")
+                DebugLogger.d(TAG, "Workflow '${newWorkflow.name}' 缺少权限，转入后台尝试恢复。")
                 serviceScope.launch {
                     recoverWorkflowPermissionsAndApplyState(newWorkflow.id)
                 }
             }
         } else {
-            DebugLogger.d(TAG, "工作流 '${newWorkflow.name}' 已被禁用，正在从处理器中移除。")
+            DebugLogger.d(TAG, "Workflow '${newWorkflow.name}' 已被禁用，正在从处理器中移除。")
             newHandlers.forEach { (handler, trigger) -> handler.removeTrigger(this, trigger.triggerId) }
         }
     }
@@ -325,12 +325,12 @@ class TriggerService : Service() {
             } else if (shouldTreatAsTransientAccessibilityState(remainingPermissions)) {
                 DebugLogger.w(
                     TAG,
-                    "工作流 '${latestWorkflow.name}' 的无障碍服务暂未连接，但系统设置中仍已启用；跳过自动禁用，等待服务恢复。"
+                    "Workflow '${latestWorkflow.name}' accessibility service is not connected yet but is still enabled in settings; not disabling, waiting for it to recover."
                 )
             } else {
                 DebugLogger.w(
                     TAG,
-                    "工作流 '${latestWorkflow.name}' 因缺少权限 (${remainingPermissions.joinToString { it.name }}) 将被自动禁用。"
+                    "Workflow '${latestWorkflow.name}' lacks permissions (${remainingPermissions.joinToString { it.name }}) will be disabled automatically."
                 )
                 workflowManager.saveWorkflow(
                     latestWorkflow.copy(

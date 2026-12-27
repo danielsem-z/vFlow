@@ -38,7 +38,7 @@ class FlClashModule : BaseModule() {
     override val metadata = ActionMetadata(
         name = "FlClash",
         nameStringRes = R.string.module_vflow_integration_flclash_name,
-        description = "通过 FlClash 的控制 Intent 启动、停止或切换代理状态。",
+        description = "Send a broadcast to FlClash to start, stop, or toggle proxy state.",
         descriptionStringRes = R.string.module_vflow_integration_flclash_desc,
         iconRes = R.drawable.ic_flclash,
         category = "应用集成",
@@ -74,7 +74,7 @@ class FlClashModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_integration_flclash_success_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_integration_flclash_success_name),
         OutputDefinition("action", "Action", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_integration_flclash_action_name)
     )
 
@@ -98,7 +98,7 @@ class FlClashModule : BaseModule() {
         return if (action in actionOptions) {
             ValidationResult(true)
         } else {
-            ValidationResult(false, "无效的 FlClash 操作: $action")
+            ValidationResult(false, "Invalid FlClash action: $action")
         }
     }
 
@@ -113,11 +113,11 @@ class FlClashModule : BaseModule() {
             ACTION_START -> FLCLASH_START_ACTION
             ACTION_STOP -> FLCLASH_STOP_ACTION
             ACTION_TOGGLE -> FLCLASH_TOGGLE_ACTION
-            else -> return ExecutionResult.Failure("参数错误", "无效的 FlClash 操作: $action")
+            else -> return ExecutionResult.Failure("Parameter error", "Invalid FlClash action: $action")
         }
 
         return try {
-            onProgress(ProgressUpdate("正在发送 FlClash $action 控制 Intent..."))
+            onProgress(ProgressUpdate("Sending FlClash $action control Intent..."))
             val intent = Intent(intentAction)
                 .setComponent(ComponentName(FLCLASH_PACKAGE, "$FLCLASH_PACKAGE.TempActivity"))
                 .addCategory(Intent.CATEGORY_DEFAULT)
@@ -134,7 +134,7 @@ class FlClashModule : BaseModule() {
                 )
             )
         } catch (e: Exception) {
-            ExecutionResult.Failure("FlClash 调用失败", "发送控制 Intent 失败: ${e.message}")
+            ExecutionResult.Failure("FlClash call failed", "Failed to send control Intent: ${e.message}")
         }
     }
 }

@@ -89,7 +89,7 @@ class AgentTools(private val context: ExecutionContext) {
             if (matchApp != null) {
                 targetPackage = matchApp.packageName
             } else {
-                return "Failed: 未找到名称包含 '$appNameOrPackage' 的应用。"
+                return "Failed: no name contains '$appNameOrPackage' app."
             }
         }
 
@@ -104,7 +104,7 @@ class AgentTools(private val context: ExecutionContext) {
         }
 
         val launchIntent = pm.getLaunchIntentForPackage(targetPackage)
-        if (launchIntent == null) return "Failed: 无法获取启动意图 ($targetPackage)。"
+        if (launchIntent == null) return "Failed: could not get the launch Intent ($targetPackage)。"
 
         // --- 策略 A: Shell 启动 (最可靠，支持 --display) ---
         if (ShellManager.isShizukuActive(appContext) || ShellManager.isRootAvailable()) {
@@ -315,7 +315,7 @@ class AgentTools(private val context: ExecutionContext) {
                     bestNode.getBoundsInScreen(rect)
                     // 使用坐标点击，因为 action_click 可能无法跨屏
                     if (clickCoordinates(rect.centerX(), rect.centerY())) {
-                        return "Success: 在虚拟屏幕找到并点击了 '$target'。"
+                        return "Success: found and tapped on the virtual screen '$target'。"
                     }
                 }
             }
@@ -324,10 +324,10 @@ class AgentTools(private val context: ExecutionContext) {
         // --- 阶段 2: OCR 视觉查找 (无障碍失效时回落) ---
         DebugLogger.w(TAG, "无障碍查找失败(或处于虚拟屏幕)，启动 OCR 视觉定位: $target")
         if (clickByOCR(target)) {
-            return "Success: 无障碍树中未找到，但通过 OCR 视觉识别并点击了 '$target'。"
+            return "Success: not in the accessibility tree, but found by OCR and tapped '$target'。"
         }
 
-        return "Failed: 在屏幕上未找到包含 '$target' 的元素 (无障碍和OCR均失败)。"
+        return "Failed: not found on screen: '$target' (accessibility and OCR both failed)."
     }
 
     /**
@@ -337,7 +337,7 @@ class AgentTools(private val context: ExecutionContext) {
     suspend fun waitForElementToDisappear(target: String, timeoutMillis: Long = 30000): String {
         DebugLogger.d(TAG, "开始等待元素消失: $target, 超时: ${timeoutMillis}ms")
         val service = ServiceStateBus.getAccessibilityService()
-            ?: return "Error: 无障碍服务未运行，无法检测屏幕状态。"
+            ?: return "Error: accessibility service is not running, cannot check the screen."
 
         val cleanTarget = normalizeText(target)
         val startTime = System.currentTimeMillis()
@@ -365,12 +365,12 @@ class AgentTools(private val context: ExecutionContext) {
 
                 if (!isFound) {
                     DebugLogger.d(TAG, "元素 '$target' 已消失，耗时: ${System.currentTimeMillis() - startTime}ms")
-                    return@withTimeoutOrNull "Success: 元素 '$target' 已消失。"
+                    return@withTimeoutOrNull "Success: element '$target' is gone."
                 }
                 delay(1000)
             }
         }
-        return (result ?: "Failed: 等待元素 '$target' 消失超时。") as String
+        return (result ?: "Failed: waiting for element '$target' to disappear timed out.") as String
     }
 
     // --- 内部点击实现 ---
@@ -389,20 +389,20 @@ class AgentTools(private val context: ExecutionContext) {
         if (rect.intersect(screenRect)) {
             // 优先物理点击
             if (clickCoordinates(rect.centerX(), rect.centerY())) {
-                return "Success: 已点击 '$targetDesc' (物理模拟)。"
+                return "Success: tapped '$targetDesc' (simulated touch)."
             }
         }
 
         // 回退逻辑点击
         if (node.isClickable && node.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
-            return "Success: 已通过无障碍API点击 '$targetDesc'。"
+            return "Success: tapped through the accessibility API '$targetDesc'。"
         }
 
         // 尝试父节点
         var parent = node.parent
         while (parent != null) {
             if (parent.isClickable && parent.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
-                return "Success: 点击了父容器。"
+                return "Success: tapped the parent container."
             }
             parent = parent.parent
         }
@@ -584,7 +584,7 @@ class AgentTools(private val context: ExecutionContext) {
                 val args = android.os.Bundle()
                 args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
                 if (focusNode.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) {
-                    return "Success: 已通过无障碍接口输入文本。"
+                    return "Success: text entered through accessibility."
                 }
             }
         }
@@ -594,7 +594,7 @@ class AgentTools(private val context: ExecutionContext) {
             // 优先尝试 VFlow IME (最稳，支持中文，不干扰剪贴板)
             val imeSuccess = VFlowImeManager.inputText(appContext, text)
             if (imeSuccess) {
-                return "Success: 通过 vFlow IME 输入了文本。"
+                return "Success: text entered through the vFlow keyboard."
             }
 
             // 失败回退：剪贴板粘贴
@@ -611,7 +611,7 @@ class AgentTools(private val context: ExecutionContext) {
             }
         }
 
-        return "Failed: 无法输入文本。无障碍未找到焦点框，且 Shell 方案也不可用。"
+        return "Failed: could not enter text. Accessibility found no focused field and the Shell method is unavailable."
     }
 
     suspend fun scroll(direction: String): String {
@@ -631,7 +631,7 @@ class AgentTools(private val context: ExecutionContext) {
             "up" -> { path.moveTo(startX, h * 0.2f); path.lineTo(startX, h * 0.8f) }
             "right" -> { path.moveTo(w * 0.8f, cy); path.lineTo(w * 0.2f, cy) }
             "left" -> { path.moveTo(w * 0.2f, cy); path.lineTo(w * 0.8f, cy) }
-            else -> return "Error: 未知方向"
+            else -> return "Error: unknown direction"
         }
 
         // 虚拟屏幕强制走 Shell
@@ -651,14 +651,14 @@ class AgentTools(private val context: ExecutionContext) {
             return "Failed: Virtual display requires Shizuku."
         }
 
-        val service = ServiceStateBus.getAccessibilityService() ?: return "Error: 服务未运行。"
+        val service = ServiceStateBus.getAccessibilityService() ?: return "Error: service is not running."
         val gesture = GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, 300)).build()
         val deferred = CompletableDeferred<Boolean>()
         service.dispatchGesture(gesture, object : AccessibilityService.GestureResultCallback() {
             override fun onCompleted(g: GestureDescription?) { deferred.complete(true) }
             override fun onCancelled(g: GestureDescription?) { deferred.complete(false) }
         }, null)
-        return if (deferred.await()) "Success: 向 $direction 滚动完成。" else "Failed: 滚动被取消。"
+        return if (deferred.await()) "Success: scrolled $direction ." else "Failed: scroll cancelled."
     }
 
     suspend fun pressKey(action: String): String {
@@ -675,15 +675,15 @@ class AgentTools(private val context: ExecutionContext) {
             return if (!result.startsWith("Error")) "Success: Press Key ($action) on Virtual." else "Failed"
         }
 
-        val service = ServiceStateBus.getAccessibilityService() ?: return "Error: 服务未运行。"
+        val service = ServiceStateBus.getAccessibilityService() ?: return "Error: service is not running."
         val key = when(action.lowercase()) {
             "back" -> AccessibilityService.GLOBAL_ACTION_BACK
             "home" -> AccessibilityService.GLOBAL_ACTION_HOME
             "recents" -> AccessibilityService.GLOBAL_ACTION_RECENTS
-            else -> return "Error: 未知按键"
+            else -> return "Error: unknown key"
         }
         service.performGlobalAction(key)
-        return "Success: 执行了按键。"
+        return "Success: key pressed."
     }
 
     suspend fun swipe(startX: Int, startY: Int, endX: Int, endY: Int, duration: Long = 300): String {

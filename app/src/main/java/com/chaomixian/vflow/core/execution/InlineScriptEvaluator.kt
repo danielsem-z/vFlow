@@ -61,12 +61,12 @@ object InlineScriptEvaluator {
     }
 
     private fun buildMessage(code: String, cause: Throwable): String {
-        val message = cause.localizedMessage ?: cause.message ?: "未知错误"
+        val message = cause.localizedMessage ?: cause.message ?: "Unknown error"
         val firstLine = code.trim().lineSequence().firstOrNull { it.isNotBlank() }.orEmpty()
         return if (firstLine.isBlank()) {
-            "Inline JavaScript 执行失败: $message"
+            "Inline JavaScript failed: $message"
         } else {
-            "Inline JavaScript 执行失败: $message\n脚本: $firstLine"
+            "Inline JavaScript failed: $message\nScript: $firstLine"
         }
     }
 }

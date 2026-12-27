@@ -31,7 +31,7 @@ class InputModule : BaseModule() {
         val INPUT_TYPE_DEFINITION = InputDefinition(
             id = "inputType",
             nameStringRes = R.string.param_vflow_data_input_inputType_name,
-            name = "输入类型",
+            name = "Input Type",
             staticType = ParameterType.ENUM,
             defaultValue = TYPE_TEXT,
             options = INPUT_TYPE_OPTIONS,
@@ -59,8 +59,8 @@ class InputModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_input_name,
         descriptionStringRes = R.string.module_vflow_data_input_desc,
-        name = "请求输入",
-        description = "弹出一个窗口，请求用户输入文本、数字、时间或日期。",
+        name = "Request Input",
+        description = "Show a dialog to request user input for text, number, time or date.",
         iconRes = R.drawable.rounded_keyboard_external_input_24,
         category = "应用与系统",
         categoryId = "device"
@@ -85,7 +85,7 @@ class InputModule : BaseModule() {
         InputDefinition(
             id = "prompt",
             nameStringRes = R.string.param_vflow_data_input_prompt_name,
-            name = "提示信息",
+            name = "Prompt",
             staticType = ParameterType.STRING,
             defaultValue = appContext.getString(R.string.param_vflow_data_input_prompt_default),
             acceptsMagicVariable = true,
@@ -138,19 +138,19 @@ class InputModule : BaseModule() {
         val uiService = context.services.get(ExecutionUIService::class)
             ?: return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_data_input_service_missing),
-                "无法获取UI服务来请求用户输入。"
+                "UI service unavailable for user input."
             )
 
         val rawInputType = context.getVariableAsString("inputType", TYPE_TEXT)
         val inputType = INPUT_TYPE_DEFINITION.normalizeEnumValueOrNull(rawInputType) ?: TYPE_TEXT
         val prompt = context.getVariableAsString("prompt").ifBlank { appContext.getString(R.string.param_vflow_data_input_prompt_default) }
 
-        onProgress(ProgressUpdate("等待用户输入 (${getInputTypeDisplayName(inputType)})..."))
+        onProgress(ProgressUpdate("Waiting for user input (${getInputTypeDisplayName(inputType)})..."))
 
         val userInput = uiService.requestInput(inputType, prompt)
             ?: return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_data_input_user_cancelled),
-                "用户取消了输入操作。"
+                "User cancelled the input."
             )
 
         val resultVariable = when (inputType) {
@@ -166,7 +166,7 @@ class InputModule : BaseModule() {
             else -> VString(userInput.toString())
         }
 
-        onProgress(ProgressUpdate("获取到用户输入"))
+        onProgress(ProgressUpdate("Received user input"))
         return ExecutionResult.Success(mapOf("userInput" to resultVariable))
     }
 

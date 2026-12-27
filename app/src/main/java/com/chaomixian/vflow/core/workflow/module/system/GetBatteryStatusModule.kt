@@ -31,9 +31,9 @@ class GetBatteryStatusModule : BaseModule() {
     override val id = "vflow.system.get_battery_status"
 
     override val metadata: ActionMetadata = ActionMetadata(
-        name = "获取电池状态",
+        name = "Get Battery Status",
         nameStringRes = R.string.module_vflow_system_get_battery_status_name,
-        description = "获取电池和充电器接入状态。",
+        description = "Get battery and charger status.",
         descriptionStringRes = R.string.module_vflow_system_get_battery_status_desc,
         iconRes = R.drawable.rounded_battery_android_frame_full_24,
         category = "应用与系统",
@@ -51,19 +51,19 @@ class GetBatteryStatusModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = OUTPUT_BATTERY_LEVEL,
-            name = "电池电量",
+            name = "Battery Level",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_system_battery_level_name
         ),
         OutputDefinition(
             id = OUTPUT_IS_CHARGING,
-            name = "是否正在充电",
+            name = "Is Charging",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_battery_is_charging_name
         ),
         OutputDefinition(
             id = OUTPUT_TEMPERATURE,
-            name = "电池温度",
+            name = "Battery Temperature",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_system_battery_temperature_name
         )
@@ -78,14 +78,14 @@ class GetBatteryStatusModule : BaseModule() {
             IntentFilter(Intent.ACTION_BATTERY_CHANGED)
         )
         if (batteryIntent == null) {
-            return ExecutionResult.Failure("获取失败", "无法获取电池信息")
+            return ExecutionResult.Failure("Fetch failed", "Could not get battery information")
         }
 
         val batteryLevel = readBatteryLevelPercent(batteryIntent)
-            ?: return ExecutionResult.Failure("获取失败", "无法获取有效的电池电量")
+            ?: return ExecutionResult.Failure("Fetch failed", "Could not get a valid battery level")
         val charging = readChargingState(batteryIntent)
         val temperatureCelsius = readTemperatureCelsius(batteryIntent)
-            ?: return ExecutionResult.Failure("获取失败", "无法获取有效的电池温度")
+            ?: return ExecutionResult.Failure("Fetch failed", "Could not get a valid battery temperature")
 
         return ExecutionResult.Success(
             mapOf(

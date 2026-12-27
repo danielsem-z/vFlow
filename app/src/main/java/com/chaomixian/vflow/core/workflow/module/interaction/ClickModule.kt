@@ -43,7 +43,7 @@ class ClickModule : BaseModule() {
         nameStringRes = R.string.module_vflow_device_click_name,
         descriptionStringRes = R.string.module_vflow_device_click_desc,
         name = "点击",                                // Fallback
-        description = "点击一个屏幕元素、坐标或视图ID", // Fallback
+        description = "Click on a screen element, coordinate or view ID", // Fallback
         iconRes = R.drawable.rounded_ads_click_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -74,7 +74,7 @@ class ClickModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "target",
-            name = "目标",  // Fallback
+            name = "Target",  // Fallback
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(
@@ -83,7 +83,7 @@ class ClickModule : BaseModule() {
                 VTypeRegistry.STRING.id
             ),
             defaultValue = "",
-            hint = "控件ID 或 坐标(x,y)",
+            hint = "Widget ID or coordinates (x,y)",
             nameStringRes = R.string.param_vflow_device_click_target_name
         )
     )
@@ -94,7 +94,7 @@ class ClickModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "点击成功",  // Fallback
+            name = "Click Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_click_success_name
         )
@@ -130,7 +130,7 @@ class ClickModule : BaseModule() {
         val service = context.services.get(VFlowAccessibilityService::class)
             ?: return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_device_click_service_not_running),
-                "执行点击需要无障碍服务，但该服务当前未运行。"
+                "Tapping needs the accessibility service, which is not running."
             )
 
         // 获取点击目标，优先从魔法变量，其次从静态变量
@@ -139,15 +139,15 @@ class ClickModule : BaseModule() {
         // VNull 表示目标不存在
         if (target is VNull) {
             return ExecutionResult.Failure(
-                "参数错误",
-                "目标位置为空。请确保已设置坐标或连接了上游模块的输出。"
+                "Parameter error",
+                "Target position is empty. Set coordinates or connect the output of a previous module."
             )
         }
 
         // 根据目标的不同类型执行相应的点击逻辑
         val clickSuccess: Boolean = when (target) {
             is VScreenElement -> {
-                onProgress(ProgressUpdate("正在点击找到的元素"))
+                onProgress(ProgressUpdate("Clicking found element"))
                 val bounds = target.bounds
                 val node = findNodeByBounds(service, bounds)
                 var success = false
@@ -165,7 +165,7 @@ class ClickModule : BaseModule() {
                 )
             }
             is VCoordinate -> {
-                onProgress(ProgressUpdate("正在点击坐标: (${target.x}, ${target.y})"))
+                onProgress(ProgressUpdate("Tapping coordinates: (${target.x}, ${target.y})"))
                 performGestureClick(service, target.x, target.y, onProgress)
             }
             is VString -> {
@@ -177,14 +177,14 @@ class ClickModule : BaseModule() {
                     val x = parts[0].trim().toIntOrNull()
                     val y = parts[1].trim().toIntOrNull()
                     if (x != null && y != null) {
-                        onProgress(ProgressUpdate("正在点击坐标: ($x, $y)"))
+                        onProgress(ProgressUpdate("Tapping coordinates: ($x, $y)"))
                         performGestureClick(service, x, y, onProgress)
                     } else {
-                        onProgress(ProgressUpdate("正在点击视图ID: $coordStr"))
+                        onProgress(ProgressUpdate("Tapping view ID: $coordStr"))
                         performViewIdClick(service, coordStr, onProgress)
                     }
                 } else {
-                    onProgress(ProgressUpdate("正在点击视图ID: $coordStr"))
+                    onProgress(ProgressUpdate("Tapping view ID: $coordStr"))
                     performViewIdClick(service, coordStr, onProgress)
                 }
             }
@@ -197,14 +197,14 @@ class ClickModule : BaseModule() {
                     val x = parts[0].trim().toIntOrNull()
                     val y = parts[1].trim().toIntOrNull()
                     if (x != null && y != null) {
-                        onProgress(ProgressUpdate("正在点击坐标: ($x, $y)"))
+                        onProgress(ProgressUpdate("Tapping coordinates: ($x, $y)"))
                         performGestureClick(service, x, y, onProgress)
                     } else {
-                        onProgress(ProgressUpdate("正在点击视图ID: $coordStr"))
+                        onProgress(ProgressUpdate("Tapping view ID: $coordStr"))
                         performViewIdClick(service, coordStr, onProgress)
                     }
                 } else {
-                    onProgress(ProgressUpdate("正在点击视图ID: $coordStr"))
+                    onProgress(ProgressUpdate("Tapping view ID: $coordStr"))
                     performViewIdClick(service, coordStr, onProgress)
                 }
             }
@@ -224,7 +224,7 @@ class ClickModule : BaseModule() {
     private suspend fun performViewIdClick(service: VFlowAccessibilityService, viewId: String, onProgress: suspend (ProgressUpdate) -> Unit): Boolean {
         val node = findNodeByViewId(service, viewId) // 根据视图ID查找节点
         if (node == null) {
-            onProgress(ProgressUpdate("视图ID '$viewId' 未找到"))
+            onProgress(ProgressUpdate("View ID '$viewId' not found"))
             return false
         }
         val bounds = Rect()
@@ -234,7 +234,7 @@ class ClickModule : BaseModule() {
         }
         var clickSuccess = node.performAction(AccessibilityNodeInfo.ACTION_CLICK) // 尝试标准点击
         if (!clickSuccess) { // 如果标准点击失败，尝试手势点击
-            onProgress(ProgressUpdate("视图ID '$viewId' ACTION_CLICK 失败，尝试手势点击"))
+            onProgress(ProgressUpdate("View ID '$viewId' ACTION_CLICK failed, trying a gesture tap"))
             // 在节点中心执行手势点击
             clickSuccess = performGestureClick(
                 service,
@@ -244,7 +244,7 @@ class ClickModule : BaseModule() {
                 showPointer = bounds.isEmpty
             )
         } else {
-            onProgress(ProgressUpdate("已通过 ACTION_CLICK 成功点击视图ID '$viewId'"))
+            onProgress(ProgressUpdate("ACTION_CLICK tapped view ID '$viewId'"))
         }
         node.recycle() // 回收节点
         return clickSuccess
@@ -267,7 +267,7 @@ class ClickModule : BaseModule() {
     ): Boolean {
         // 检查坐标有效性
         if (x < 0 || y < 0) {
-            onProgress(ProgressUpdate("手势点击失败：坐标 ($x, $y) 无效"))
+            onProgress(ProgressUpdate("Gesture tap failed: coordinates ($x, $y) invalid"))
             return false
         }
         if (showPointer) {
@@ -293,8 +293,8 @@ class ClickModule : BaseModule() {
         }, null)
 
         val success = deferred.await() // 等待手势结果
-        if (success) onProgress(ProgressUpdate("已通过手势成功点击坐标: ($x, $y)"))
-        else onProgress(ProgressUpdate("手势点击坐标 ($x, $y) 失败或被取消"))
+        if (success) onProgress(ProgressUpdate("Gesture tapped coordinates: ($x, $y)"))
+        else onProgress(ProgressUpdate("Gesture tap at ($x, $y) failed or was cancelled"))
         return success
     }
 

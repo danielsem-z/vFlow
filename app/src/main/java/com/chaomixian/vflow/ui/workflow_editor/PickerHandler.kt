@@ -166,7 +166,7 @@ class PickerHandler(
                 onUpdateParameters(mapOf(inputDef.id to value))
                 android.util.Log.d("PickerHandler", "目录选择成功: $value")
             } else {
-                Toast.makeText(activity, "仅支持本地目录，请选择本地存储中的目录", Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, "Only local folders are supported; choose one in local storage", Toast.LENGTH_SHORT).show()
             }
         } else if (uri == null) {
             android.util.Log.d("PickerHandler", "目录选择已取消")

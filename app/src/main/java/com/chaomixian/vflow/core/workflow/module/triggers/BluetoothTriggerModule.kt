@@ -38,8 +38,8 @@ class BluetoothTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_bluetooth_name,
         descriptionStringRes = R.string.module_vflow_trigger_bluetooth_desc,
-        name = "蓝牙触发器",  // Fallback
-        description = "当蓝牙状态或设备连接变化时触发",  // Fallback
+        name = "Bluetooth Trigger",  // Fallback
+        description = "Trigger when Bluetooth state or device connection changes",  // Fallback
         iconRes = R.drawable.rounded_bluetooth_24,
         category = "触发器",
         categoryId = "trigger"
@@ -56,7 +56,7 @@ class BluetoothTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "trigger_type",
-            "触发类型",
+            "Trigger Type",
             ParameterType.ENUM,
             TRIGGER_TYPE_STATE,
             options = triggerTypeOptions,
@@ -70,7 +70,7 @@ class BluetoothTriggerModule : BaseModule() {
         // 蓝牙状态
         InputDefinition(
             "state_event",
-            "事件",
+            "Event",
             ParameterType.ENUM,
             STATE_EVENT_ON,
             options = stateEventOptions,
@@ -84,7 +84,7 @@ class BluetoothTriggerModule : BaseModule() {
         // 设备连接
         InputDefinition(
             "device_event",
-            "事件",
+            "Event",
             ParameterType.ENUM,
             DEVICE_EVENT_CONNECTED,
             options = deviceEventOptions,
@@ -95,8 +95,8 @@ class BluetoothTriggerModule : BaseModule() {
             legacyValueMap = DEVICE_EVENT_LEGACY_MAP,
             nameStringRes = R.string.param_vflow_trigger_bluetooth_device_event_name
         ),
-        InputDefinition("device_address", "设备地址", ParameterType.STRING, defaultValue = ANY_DEVICE_ADDRESS, isHidden = true, nameStringRes = R.string.param_vflow_trigger_bluetooth_device_address_name),
-        InputDefinition("device_name", "设备名称", ParameterType.STRING, defaultValue = "", nameStringRes = R.string.param_vflow_trigger_bluetooth_device_name_name)
+        InputDefinition("device_address", "Device Address", ParameterType.STRING, defaultValue = ANY_DEVICE_ADDRESS, isHidden = true, nameStringRes = R.string.param_vflow_trigger_bluetooth_device_address_name),
+        InputDefinition("device_name", "Device Name", ParameterType.STRING, defaultValue = "", nameStringRes = R.string.param_vflow_trigger_bluetooth_device_name_name)
     )
 
     override fun getDynamicInputs(step: ActionStep?, allSteps: List<ActionStep>?): List<InputDefinition> {
@@ -118,8 +118,8 @@ class BluetoothTriggerModule : BaseModule() {
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> {
         return listOf(
-            OutputDefinition("device_name", "设备名称", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_bluetooth_device_name_name),
-            OutputDefinition("device_address", "设备地址", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_bluetooth_device_address_name)
+            OutputDefinition("device_name", "Device Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_bluetooth_device_name_name),
+            OutputDefinition("device_address", "Device Address", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_bluetooth_device_address_name)
         )
     }
 

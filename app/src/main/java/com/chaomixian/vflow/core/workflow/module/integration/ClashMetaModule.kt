@@ -39,7 +39,7 @@ class ClashMetaModule : BaseModule() {
     override val metadata = ActionMetadata(
         name = "Clash Meta",
         nameStringRes = R.string.module_vflow_integration_clash_meta_name,
-        description = "通过 Clash Meta for Android 的控制 Intent 启动、停止或切换代理状态。",
+        description = "Send a control intent to Clash Meta for Android to start, stop, or toggle proxy state.",
         descriptionStringRes = R.string.module_vflow_integration_clash_meta_desc,
         iconRes = R.drawable.ic_clash_meta,
         category = "应用集成",
@@ -75,7 +75,7 @@ class ClashMetaModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_integration_clash_meta_success_name),
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_integration_clash_meta_success_name),
         OutputDefinition("action", "Action", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_integration_clash_meta_action_name)
     )
 
@@ -99,7 +99,7 @@ class ClashMetaModule : BaseModule() {
         return if (action in actionOptions) {
             ValidationResult(true)
         } else {
-            ValidationResult(false, "无效的 Clash Meta 操作: $action")
+            ValidationResult(false, "Invalid Clash Meta action: $action")
         }
     }
 
@@ -114,11 +114,11 @@ class ClashMetaModule : BaseModule() {
             ACTION_START -> START_ACTION
             ACTION_STOP -> STOP_ACTION
             ACTION_TOGGLE -> TOGGLE_ACTION
-            else -> return ExecutionResult.Failure("参数错误", "无效的 Clash Meta 操作: $action")
+            else -> return ExecutionResult.Failure("Parameter error", "Invalid Clash Meta action: $action")
         }
 
         return try {
-            onProgress(ProgressUpdate("正在发送 Clash Meta $action 控制 Intent..."))
+            onProgress(ProgressUpdate("Sending Clash Meta $action control Intent..."))
             val intent = Intent(intentAction)
                 .setComponent(ComponentName(PACKAGE_NAME, CONTROL_ACTIVITY))
                 .addCategory(Intent.CATEGORY_DEFAULT)
@@ -135,7 +135,7 @@ class ClashMetaModule : BaseModule() {
                 )
             )
         } catch (e: Exception) {
-            ExecutionResult.Failure("Clash Meta 调用失败", "发送控制 Intent 失败: ${e.message}")
+            ExecutionResult.Failure("Clash Meta call failed", "Failed to send control Intent: ${e.message}")
         }
     }
 }

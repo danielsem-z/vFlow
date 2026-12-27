@@ -76,7 +76,7 @@ fun ChangelogScreen(onBack: () -> Unit) {
             CenterAlignedTopAppBar(
                 title = {
                     Text(
-                        text = "版本历史",
+                        text = "Version history",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -126,13 +126,13 @@ fun ChangelogScreen(onBack: () -> Unit) {
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
-                            text = "加载失败",
+                            text = "Failed to load",
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.error
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = errorMessage ?: "未知错误",
+                            text = errorMessage ?: "Unknown error",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -221,7 +221,7 @@ fun ChangelogCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Star,
-                                contentDescription = "当前版本",
+                                contentDescription = "Current version",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -237,7 +237,7 @@ fun ChangelogCard(
                         )
                         if (isCurrentVersion) {
                             Text(
-                                text = "当前版本",
+                                text = "Current version",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.alpha(0.8f)
@@ -252,7 +252,7 @@ fun ChangelogCard(
                         onClick = {},
                         label = {
                             Text(
-                                text = "预发布",
+                                text = "Pre-release",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Medium
                             )
@@ -318,7 +318,7 @@ fun ChangelogCard(
                             contentPadding = PaddingValues(vertical = 8.dp)
                         ) {
                             Text(
-                                text = if (isExpanded) "收起" else "查看完整更新日志",
+                                text = if (isExpanded) "Collapse" else "View full changelog",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Medium
                             )

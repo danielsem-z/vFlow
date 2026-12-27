@@ -77,8 +77,8 @@ class WebViewModule : BaseModule() {
     override val metadata = com.chaomixian.vflow.core.module.ActionMetadata(
         nameStringRes = R.string.module_vflow_network_webview_name,
         descriptionStringRes = R.string.module_vflow_network_webview_desc,
-        name = "打开网页 (WebView)",  // Fallback / 备用名称
-        description = "在内嵌 WebView 中打开网页，返回请求头、响应、值已脱敏的 Cookie 和 JS 结果",  // Fallback / 备用描述
+        name = "Open Web Page (WebView)",  // Fallback / 备用名称
+        description = "Open a page in an embedded WebView and return headers, the response, cookies with redacted values, and JS results",  // Fallback / 备用描述
         iconRes = R.drawable.rounded_web_24,
         category = "网络",
         categoryId = "network"
@@ -103,7 +103,7 @@ class WebViewModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "url",
-            name = "网址",
+            name = "URL",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -113,7 +113,7 @@ class WebViewModule : BaseModule() {
         ),
         InputDefinition(
             id = "method",
-            name = "方法",
+            name = "Method",
             staticType = ParameterType.ENUM,
             defaultValue = "GET",
             options = HTTP_METHODS,
@@ -122,7 +122,7 @@ class WebViewModule : BaseModule() {
         ),
         InputDefinition(
             id = "headers",
-            name = "请求头",
+            name = "Request Headers",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -133,7 +133,7 @@ class WebViewModule : BaseModule() {
         ),
         InputDefinition(
             id = "headless",
-            name = "后台模式",
+            name = "Headless",
             staticType = ParameterType.BOOLEAN,
             defaultValue = true,
             acceptsMagicVariable = false,
@@ -141,7 +141,7 @@ class WebViewModule : BaseModule() {
         ),
         InputDefinition(
             id = "body",
-            name = "请求体",
+            name = "Request Body",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -151,7 +151,7 @@ class WebViewModule : BaseModule() {
         ),
         InputDefinition(
             id = "custom_js",
-            name = "自定义 JS",
+            name = "Custom JS",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -161,7 +161,7 @@ class WebViewModule : BaseModule() {
         ),
         InputDefinition(
             id = "return_variable",
-            name = "返回变量",
+            name = "Return Variable",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -171,7 +171,7 @@ class WebViewModule : BaseModule() {
         ),
         InputDefinition(
             id = "timeout",
-            name = "超时(秒)",
+            name = "Timeout (sec)",
             staticType = ParameterType.NUMBER,
             defaultValue = 60.0,
             acceptsMagicVariable = true,
@@ -183,27 +183,27 @@ class WebViewModule : BaseModule() {
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
-            "final_url", "最终网址", VTypeRegistry.STRING.id,
+            "final_url", "Final URL", VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_network_webview_final_url_name
         ),
         OutputDefinition(
-            "status_code", "状态码", VTypeRegistry.NUMBER.id,
+            "status_code", "Status Code", VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_network_webview_status_code_name
         ),
         OutputDefinition(
-            "request_headers", "请求头", VTypeRegistry.DICTIONARY.id,
+            "request_headers", "Request Headers", VTypeRegistry.DICTIONARY.id,
             nameStringRes = R.string.output_vflow_network_webview_request_headers_name
         ),
         OutputDefinition(
-            "response_headers", "响应头", VTypeRegistry.DICTIONARY.id,
+            "response_headers", "Response Headers", VTypeRegistry.DICTIONARY.id,
             nameStringRes = R.string.output_vflow_network_webview_response_headers_name
         ),
         OutputDefinition(
-            "response_body", "响应内容", VTypeRegistry.STRING.id,
+            "response_body", "Response Body", VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_network_webview_response_body_name
         ),
         OutputDefinition(
-            "page_title", "页面标题", VTypeRegistry.STRING.id,
+            "page_title", "Page Title", VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_network_webview_page_title_name
         ),
         OutputDefinition(
@@ -212,15 +212,15 @@ class WebViewModule : BaseModule() {
             nameStringRes = R.string.output_vflow_network_webview_cookies_name
         ),
         OutputDefinition(
-            "return_value", "返回值", VTypeRegistry.ANY.id,
+            "return_value", "Return Value", VTypeRegistry.ANY.id,
             nameStringRes = R.string.output_vflow_network_webview_return_value_name
         ),
         OutputDefinition(
-            "return_value_type", "返回值类型", VTypeRegistry.STRING.id,
+            "return_value_type", "Return Value Type", VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_network_webview_return_value_type_name
         ),
         OutputDefinition(
-            "js_error", "JS 错误", VTypeRegistry.STRING.id,
+            "js_error", "JS Error", VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_network_webview_js_error_name
         )
     )

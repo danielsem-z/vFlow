@@ -20,8 +20,8 @@ class TextReplaceModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_text_replace_name,
         descriptionStringRes = R.string.module_vflow_data_text_replace_desc,
-        name = "文本替换",
-        description = "将文本中的指定内容替换为新内容",
+        name = "Text Replace",
+        description = "Replace specified content in text with new content",
         iconRes = R.drawable.rounded_convert_to_text_24,
         category = "数据",
         categoryId = "data"
@@ -45,7 +45,7 @@ class TextReplaceModule : BaseModule() {
         InputDefinition(
             id = "text",
             nameStringRes = R.string.param_vflow_data_text_replace_text_name,
-            name = "源文本",
+            name = "Source Text",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -54,7 +54,7 @@ class TextReplaceModule : BaseModule() {
         InputDefinition(
             id = "find",
             nameStringRes = R.string.param_vflow_data_text_replace_find_name,
-            name = "查找",
+            name = "Find",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -63,7 +63,7 @@ class TextReplaceModule : BaseModule() {
         InputDefinition(
             id = "replace",
             nameStringRes = R.string.param_vflow_data_text_replace_replace_name,
-            name = "替换为",
+            name = "Replace With",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -75,7 +75,7 @@ class TextReplaceModule : BaseModule() {
         OutputDefinition(
             id = "result",
             nameStringRes = R.string.output_vflow_data_text_replace_result_name,
-            name = "结果文本",
+            name = "Result Text",
             typeName = VTypeRegistry.STRING.id
         )
     )
@@ -96,11 +96,11 @@ class TextReplaceModule : BaseModule() {
         )
         return PillUtil.buildSpannable(
             context,
-            "替换: ",
+            "Replace: ",
             textPill,
-            " 中的 ",
+            " in ",
             findPill,
-            " 为 ",
+            " to ",
             replacePill
         )
     }
@@ -115,15 +115,15 @@ class TextReplaceModule : BaseModule() {
 
         if (text.isEmpty()) {
             return ExecutionResult.Failure(
-                "参数错误",
-                "源文本不能为空"
+                "Parameter error",
+                "Source text cannot be empty"
             )
         }
 
         if (find.isEmpty()) {
             return ExecutionResult.Failure(
-                "参数错误",
-                "查找内容不能为空"
+                "Parameter error",
+                "Search text cannot be empty"
             )
         }
 

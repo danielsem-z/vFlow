@@ -307,7 +307,7 @@ fun SettingsRoute(
                 context.startActivity(
                     Intent(
                         Intent.ACTION_VIEW,
-                        "https://github.com/ChaoMixian/vFlow/releases".toUri()
+                        "https://github.com/danielsem-z/vFlow/releases".toUri()
                     )
                 )
             },
@@ -408,7 +408,7 @@ private fun showAboutDialog(context: android.content.Context) {
     }
 
     githubButton.setOnClickListener {
-        context.startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/ChaoMixian/vFlow".toUri()))
+        context.startActivity(Intent(Intent.ACTION_VIEW, "https://github.com/danielsem-z/vFlow".toUri()))
         dialog.dismiss()
     }
 

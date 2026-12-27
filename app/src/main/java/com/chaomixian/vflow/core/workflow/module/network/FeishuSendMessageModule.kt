@@ -37,8 +37,8 @@ class FeishuSendMessageModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_feishu_send_message_name,
         descriptionStringRes = R.string.module_vflow_feishu_send_message_desc,
-        name = "发送飞书消息",
-        description = "支持以应用身份或用户身份发送飞书消息",
+        name = "Send Feishu Message",
+        description = "Send Feishu messages to users or chats as either the app or an authorized user",
         iconRes = R.drawable.rounded_sms_24,
         category = "飞书",
         categoryId = "feishu"
@@ -67,7 +67,7 @@ class FeishuSendMessageModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "auth_mode",
-            name = "发送身份",
+            name = "Send As",
             nameStringRes = R.string.param_vflow_feishu_send_message_auth_mode_name,
             staticType = ParameterType.ENUM,
             defaultValue = "tenant_access_token",
@@ -83,7 +83,7 @@ class FeishuSendMessageModule : BaseModule() {
         ),
         InputDefinition(
             id = "receive_id_type",
-            name = "接收者类型",
+            name = "Recipient Type",
             nameStringRes = R.string.param_vflow_feishu_send_message_receive_id_type_name,
             staticType = ParameterType.ENUM,
             defaultValue = "open_id",
@@ -98,17 +98,17 @@ class FeishuSendMessageModule : BaseModule() {
         ),
         InputDefinition(
             id = "receive_id",
-            name = "接收者 ID",
+            name = "Recipient ID",
             nameStringRes = R.string.param_vflow_feishu_send_message_receive_id_name,
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             supportsRichText = true,
-            hint = "用户 open_id / user_id / email 或群 chat_id",
+            hint = "User open_id / user_id / email or chat_id",
             hintStringRes = R.string.hint_vflow_feishu_send_message_receive_id
         ),
         InputDefinition(
             id = "msg_type",
-            name = "消息类型",
+            name = "Message Type",
             nameStringRes = R.string.param_vflow_feishu_send_message_msg_type_name,
             staticType = ParameterType.ENUM,
             defaultValue = "text",
@@ -129,42 +129,42 @@ class FeishuSendMessageModule : BaseModule() {
         ),
         InputDefinition(
             id = "text",
-            name = "文本内容",
+            name = "Text Content",
             nameStringRes = R.string.param_vflow_feishu_send_message_text_name,
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             supportsRichText = true,
             visibility = InputVisibility.whenEquals("msg_type", "text"),
-            hint = "发送文本消息时填写",
+            hint = "Used when sending text messages",
             hintStringRes = R.string.hint_vflow_feishu_send_message_text
         ),
         InputDefinition(
             id = "content_json",
-            name = "消息内容 JSON",
+            name = "Message Content JSON",
             nameStringRes = R.string.param_vflow_feishu_send_message_content_json_name,
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             supportsRichText = true,
             visibility = InputVisibility.whenNotEquals("msg_type", "text"),
-            hint = "非文本消息传入 content 对应的 JSON 对象",
+            hint = "Pass the JSON object used as Feishu content for non-text messages",
             hintStringRes = R.string.hint_vflow_feishu_send_message_content_json
         ),
         InputDefinition(
             id = "uuid",
-            name = "UUID(可选)",
+            name = "UUID (Optional)",
             nameStringRes = R.string.param_vflow_feishu_send_message_uuid_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
             supportsRichText = true,
             isFolded = true,
-            hint = "可选，用于请求去重",
+            hint = "Optional idempotency UUID",
             hintStringRes = R.string.hint_vflow_feishu_send_message_uuid
         ),
     ) + moduleProxyInputDefinitions() + listOf(
         InputDefinition(
             id = "timeout",
-            name = "超时(秒)",
+            name = "Timeout (sec)",
             nameStringRes = R.string.param_vflow_feishu_send_message_timeout_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 15.0,
@@ -175,41 +175,41 @@ class FeishuSendMessageModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("message_id", "消息 ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_message_id_name),
-        OutputDefinition("root_id", "根消息 ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_root_id_name),
-        OutputDefinition("parent_id", "父消息 ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_parent_id_name),
-        OutputDefinition("thread_id", "话题 ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_thread_id_name),
-        OutputDefinition("chat_id", "群聊 ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_chat_id_name),
-        OutputDefinition("msg_type", "消息类型", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_msg_type_name),
-        OutputDefinition("create_time", "创建时间", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_create_time_name),
-        OutputDefinition("code", "响应码", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_feishu_send_message_code_name),
-        OutputDefinition("msg", "响应消息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_msg_name),
-        OutputDefinition("error", "错误信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_error_name)
+        OutputDefinition("message_id", "Message ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_message_id_name),
+        OutputDefinition("root_id", "Root Message ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_root_id_name),
+        OutputDefinition("parent_id", "Parent Message ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_parent_id_name),
+        OutputDefinition("thread_id", "Thread ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_thread_id_name),
+        OutputDefinition("chat_id", "Chat ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_chat_id_name),
+        OutputDefinition("msg_type", "Message Type", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_msg_type_name),
+        OutputDefinition("create_time", "Create Time", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_create_time_name),
+        OutputDefinition("code", "Response Code", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_feishu_send_message_code_name),
+        OutputDefinition("msg", "Response Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_msg_name),
+        OutputDefinition("error", "Error Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_feishu_send_message_error_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
         val authModePill = PillUtil.createPillFromParam(step.parameters["auth_mode"], getInputs().find { it.id == "auth_mode" }, isModuleOption = true)
         val receiveIdPill = PillUtil.createPillFromParam(step.parameters["receive_id"], getInputs().find { it.id == "receive_id" })
         val msgTypePill = PillUtil.createPillFromParam(step.parameters["msg_type"], getInputs().find { it.id == "msg_type" }, isModuleOption = true)
-        return PillUtil.buildSpannable(context, "飞书发送", authModePill, msgTypePill, "到", receiveIdPill)
+        return PillUtil.buildSpannable(context, "Feishu message", authModePill, msgTypePill, "to", receiveIdPill)
     }
 
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
         val receiveId = step.parameters["receive_id"]?.toString()?.trim().orEmpty()
         if (receiveId.isEmpty()) {
-            return ValidationResult(false, "接收者 ID 不能为空")
+            return ValidationResult(false, "Recipient ID cannot be empty")
         }
 
         val msgType = step.parameters["msg_type"] as? String ?: "text"
         if (msgType == "text") {
             val text = step.parameters["text"]?.toString().orEmpty()
             if (text.isBlank()) {
-                return ValidationResult(false, "文本内容不能为空")
+                return ValidationResult(false, "Text content cannot be empty")
             }
         } else {
             val contentJson = step.parameters["content_json"]?.toString().orEmpty()
             if (contentJson.isBlank()) {
-                return ValidationResult(false, "消息内容 JSON 不能为空")
+                return ValidationResult(false, "Message JSON cannot be empty")
             }
         }
         return ValidationResult(true)
@@ -247,12 +247,12 @@ class FeishuSendMessageModule : BaseModule() {
                 val rawReceiveId = context.getVariableAsString("receive_id", "")
                 val receiveId = VariableResolver.resolve(rawReceiveId, context).trim()
                 if (receiveId.isEmpty()) {
-                    return@withContext ExecutionResult.Failure("参数错误", "接收者 ID 不能为空")
+                    return@withContext ExecutionResult.Failure("Parameter error", "Recipient ID cannot be empty")
                 }
 
                 val msgType = context.getVariableAsString("msg_type", "text")
                 val content = buildContent(context, msgType)
-                    ?: return@withContext ExecutionResult.Failure("参数错误", "消息内容格式不正确")
+                    ?: return@withContext ExecutionResult.Failure("Parameter error", "Invalid message format")
 
                 val uuidRaw = context.getVariableAsString("uuid", "")
                 val uuid = VariableResolver.resolve(uuidRaw, context).trim()
@@ -286,7 +286,7 @@ class FeishuSendMessageModule : BaseModule() {
                     .post(body)
                     .build()
 
-                onProgress(ProgressUpdate("正在发送飞书消息..."))
+                onProgress(ProgressUpdate("Sending Feishu message..."))
                 val response = client.newCall(request).execute()
                 val responseBody = response.body?.string().orEmpty()
                 val responseJson = JsonParser.parseString(responseBody).asJsonObject
@@ -297,12 +297,12 @@ class FeishuSendMessageModule : BaseModule() {
 
                 if (code != 0) {
                     return@withContext ExecutionResult.Failure(
-                        "发送失败",
-                        "错误码: $code, 消息: $msg"
+                        "Send Failed",
+                        "Error code: $code, message: $msg"
                     )
                 }
 
-                onProgress(ProgressUpdate("飞书消息发送成功"))
+                onProgress(ProgressUpdate("Feishu message sent"))
                 ExecutionResult.Success(
                     mapOf(
                         "message_id" to VString(data?.get("message_id")?.asString.orEmpty()),
@@ -318,9 +318,9 @@ class FeishuSendMessageModule : BaseModule() {
                     )
                 )
             } catch (e: IOException) {
-                ExecutionResult.Failure("网络错误", e.message ?: "发送飞书消息时发生网络错误")
+                ExecutionResult.Failure("Network Error", e.message ?: "Network error while sending the Feishu message")
             } catch (e: Exception) {
-                ExecutionResult.Failure("执行失败", e.localizedMessage ?: "发送飞书消息时发生未知错误")
+                ExecutionResult.Failure("Execution failed", e.localizedMessage ?: "Unknown error while sending the Feishu message")
             }
         }
     }

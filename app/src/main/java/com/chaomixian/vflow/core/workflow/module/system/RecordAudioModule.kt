@@ -35,9 +35,9 @@ class RecordAudioModule : BaseModule() {
     override val id = "vflow.device.record_audio"
 
     override val metadata = ActionMetadata(
-        name = "录音",
+        name = "Record Audio",
         nameStringRes = R.string.module_vflow_device_record_audio_name,
-        description = "使用麦克风录制指定时长的音频并保存为文件。",
+        description = "Record audio for a specified duration using the microphone and save as a file.",
         descriptionStringRes = R.string.module_vflow_device_record_audio_desc,
         iconRes = R.drawable.rounded_mic_24,
         category = "应用与系统",
@@ -102,7 +102,7 @@ class RecordAudioModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "duration",
-            name = "录音时长 (秒)",
+            name = "Duration (seconds)",
             staticType = ParameterType.NUMBER,
             defaultValue = 5,
             acceptsMagicVariable = true,
@@ -112,7 +112,7 @@ class RecordAudioModule : BaseModule() {
         ),
         InputDefinition(
             id = "save_path",
-            name = "保存路径",
+            name = "Save Path (empty for auto-generate)",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -123,7 +123,7 @@ class RecordAudioModule : BaseModule() {
         ),
         InputDefinition(
             id = "audio_source",
-            name = "音频源",
+            name = "Audio Source",
             staticType = ParameterType.ENUM,
             defaultValue = SOURCE_MIC,
             options = SOURCE_OPTIONS,
@@ -137,7 +137,7 @@ class RecordAudioModule : BaseModule() {
         ),
         InputDefinition(
             id = "audio_format",
-            name = "音频格式",
+            name = "Audio Format",
             staticType = ParameterType.ENUM,
             defaultValue = FORMAT_M4A,
             options = FORMAT_OPTIONS,
@@ -152,10 +152,10 @@ class RecordAudioModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_device_record_audio_success_name),
-        OutputDefinition("file", "文件对象", VTypeRegistry.FILE.id, nameStringRes = R.string.output_vflow_device_record_audio_file_name),
-        OutputDefinition("path", "文件路径", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_device_record_audio_path_name),
-        OutputDefinition("duration", "实际录制时长", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_device_record_audio_duration_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_device_record_audio_success_name),
+        OutputDefinition("file", "File Object", VTypeRegistry.FILE.id, nameStringRes = R.string.output_vflow_device_record_audio_file_name),
+        OutputDefinition("path", "File Path", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_device_record_audio_path_name),
+        OutputDefinition("duration", "Actual Duration", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_device_record_audio_duration_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -191,13 +191,13 @@ class RecordAudioModule : BaseModule() {
 
         val audioSourceStr = inputs.normalizeEnumValueOrNull("audio_source", context.getVariableAsString("audio_source", SOURCE_MIC))
             ?: return@withContext ExecutionResult.Failure(
-                "音频源参数无效",
-                "不支持音频源取值「${context.getVariableAsString("audio_source", "")}」，可选值：${SOURCE_OPTIONS.joinToString()}。"
+                "Invalid audio source parameter",
+                "Unsupported audio source \"${context.getVariableAsString("audio_source", "")}\", options: ${SOURCE_OPTIONS.joinToString()}。"
             )
         val audioFormatStr = inputs.normalizeEnumValueOrNull("audio_format", context.getVariableAsString("audio_format", FORMAT_M4A))
             ?: return@withContext ExecutionResult.Failure(
-                "音频格式参数无效",
-                "不支持音频格式取值「${context.getVariableAsString("audio_format", "")}」，可选值：${FORMAT_OPTIONS.joinToString()}。"
+                "Invalid audio format parameter",
+                "Unsupported audio format \"${context.getVariableAsString("audio_format", "")}\", options: ${FORMAT_OPTIONS.joinToString()}。"
             )
         val customSavePathRaw = VariableResolver.resolve(context.getVariableAsString("save_path", ""), context).trim()
 
@@ -212,7 +212,7 @@ class RecordAudioModule : BaseModule() {
         )) {
             is DeviceMediaSupport.SaveTarget.FileTarget -> target.file
             is DeviceMediaSupport.SaveTarget.Invalid -> return@withContext ExecutionResult.Failure(
-                "保存路径无效",
+                "Invalid save path",
                 target.reason
             )
         }
@@ -232,13 +232,13 @@ class RecordAudioModule : BaseModule() {
             }
         } catch (e: SecurityException) {
             return@withContext ExecutionResult.Failure(
-                "初始化录音器失败",
+                "Failed to initialize the recorder",
                 DeviceCaptureMessages.microphoneFailure(classifyDeviceAccessError(e), e.message)
             )
         } catch (e: Exception) {
             return@withContext ExecutionResult.Failure(
-                "初始化录音器失败",
-                e.localizedMessage ?: "无法创建 MediaRecorder 实例。"
+                "Failed to initialize the recorder",
+                e.localizedMessage ?: "Could not create a MediaRecorder."
             )
         }
 
@@ -266,19 +266,19 @@ class RecordAudioModule : BaseModule() {
         } catch (e: SecurityException) {
             shutdown.shutdown()
             return@withContext ExecutionResult.Failure(
-                "录音权限被拒绝",
+                "Recording permission denied",
                 DeviceCaptureMessages.microphoneFailure(classifyDeviceAccessError(e), e.message)
             )
         } catch (e: CameraAccessException) {
             shutdown.shutdown()
             return@withContext ExecutionResult.Failure(
-                "启动录音失败",
+                "Failed to start recording",
                 DeviceCaptureMessages.microphoneFailure(classifyDeviceAccessError(e), e.message)
             )
         } catch (e: Exception) {
             shutdown.shutdown()
             return@withContext ExecutionResult.Failure(
-                "启动录音失败",
+                "Failed to start recording",
                 DeviceCaptureMessages.microphoneFailure(classifyDeviceAccessError(e), e.message)
             )
         }
@@ -305,7 +305,7 @@ class RecordAudioModule : BaseModule() {
         }
 
         if (!targetFile.exists() || targetFile.length() == 0L) {
-            return@withContext ExecutionResult.Failure("录音失败", "录音文件为空或未成功生成。")
+            return@withContext ExecutionResult.Failure("Recording failed", "The recording is empty or was not created.")
         }
 
         if (DeviceMediaSupport.shouldRequestMediaScan(targetFile, mediaScanExcludedRoots(appContext))) {

@@ -143,8 +143,8 @@ class ChooseFromMenuModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_menu_start_name,
         descriptionStringRes = R.string.module_vflow_logic_menu_start_desc,
-        name = "从菜单中选取",
-        description = "显示菜单，并执行所选项目对应的操作",
+        name = "Choose from Menu",
+        description = "Show a menu and run the operations for the selected item",
         iconRes = R.drawable.rounded_list_alt_check_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -153,10 +153,10 @@ class ChooseFromMenuModule : BaseModule() {
     override val uiProvider: ModuleUIProvider = MenuEditorUiProvider()
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition("prompt", "提示", ParameterType.STRING, defaultValue = "请选择", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_logic_menu_start_prompt_name),
+        InputDefinition("prompt", "Prompt", ParameterType.STRING, defaultValue = "请选择", acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_logic_menu_start_prompt_name),
         InputDefinition(
             "items",
-            "菜单项目",
+            "Menu Items",
             ParameterType.ANY,
             defaultValue = emptyList<Map<String, String>>(),
             acceptsMagicVariable = true,
@@ -166,8 +166,8 @@ class ChooseFromMenuModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("selected_item", "所选项目", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_logic_menu_start_selected_item_name),
-        OutputDefinition("selected_item_id", "所选项目 ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_logic_menu_start_selected_item_id_name)
+        OutputDefinition("selected_item", "Selected Item", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_logic_menu_start_selected_item_name),
+        OutputDefinition("selected_item_id", "Selected Item ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_logic_menu_start_selected_item_id_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -181,7 +181,7 @@ class ChooseFromMenuModule : BaseModule() {
     }
 
     override fun createSteps(): List<ActionStep> {
-        val items = MenuBlockSupport.createItems(listOf("选项 1"))
+        val items = MenuBlockSupport.createItems(listOf("Option 1"))
         return listOf(
             ActionStep(MENU_START_ID, mapOf("prompt" to "请选择", "items" to MenuBlockSupport.toParameters(items))),
             ActionStep(MENU_ITEM_ID, mapOf("itemId" to items.first().id, "itemTitle" to items.first().title)),
@@ -198,36 +198,36 @@ class ChooseFromMenuModule : BaseModule() {
 
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
         val items = MenuBlockSupport.readItems(step.parameters["items"])
-        if (items.isEmpty()) return ValidationResult(false, "请至少添加一个菜单项目")
-        if (items.any { it.title.isBlank() }) return ValidationResult(false, "菜单项目不能为空")
-        if (items.map(MenuItem::title).toSet().size != items.size) return ValidationResult(false, "菜单项目不能重名")
+        if (items.isEmpty()) return ValidationResult(false, "Add at least one menu item")
+        if (items.any { it.title.isBlank() }) return ValidationResult(false, "Menu items cannot be empty")
+        if (items.map(MenuItem::title).toSet().size != items.size) return ValidationResult(false, "Menu items cannot repeat")
         return ValidationResult(true)
     }
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
         val items = MenuBlockSupport.readItems(context.getVariableAsRaw("items"))
-        if (items.isEmpty()) return ExecutionResult.Failure("菜单为空", "菜单中没有可选择的项目")
+        if (items.isEmpty()) return ExecutionResult.Failure("The menu is empty", "The menu has no items to choose from")
         val uiService = context.services.get(ExecutionUIService::class)
-            ?: return ExecutionResult.Failure("服务缺失", "无法显示菜单")
+            ?: return ExecutionResult.Failure("Service missing", "Could not show the menu")
         val resolvedTitles = items.map { VariableResolver.resolve(it.title, context) }
         val selectedIndex = uiService.requestMenuChoice(context.getVariableAsString("prompt", "请选择"), resolvedTitles)
             ?: return skipMenu(context)
         val selectedItem = items.getOrNull(selectedIndex) ?: return skipMenu(context)
         val selectedTitle = resolvedTitles[selectedIndex]
         val branchPosition = MenuBlockSupport.findBranchPosition(context.allSteps, context.currentStepIndex, selectedItem.id)
-        if (branchPosition == -1) return ExecutionResult.Failure("菜单结构错误", "找不到所选项目对应的操作块")
+        if (branchPosition == -1) return ExecutionResult.Failure("Invalid menu structure", "No block found for the selected item")
         val startStepId = context.allSteps[context.currentStepIndex].id
         context.stepOutputs[startStepId] = mapOf(
             "selected_item" to VString(selectedTitle),
             "selected_item_id" to VString(selectedItem.id)
         )
-        onProgress(ProgressUpdate("已选择: $selectedTitle"))
+        onProgress(ProgressUpdate("Selected: $selectedTitle"))
         return ExecutionResult.Signal(ExecutionSignal.Jump(branchPosition + 1))
     }
 
     private fun skipMenu(context: ExecutionContext): ExecutionResult {
         val end = BlockNavigator.findEndBlockPosition(context.allSteps, context.currentStepIndex, MENU_PAIRING_ID)
-        return if (end == -1) ExecutionResult.Failure("菜单结构错误", "找不到结束菜单块")
+        return if (end == -1) ExecutionResult.Failure("Invalid menu structure", "End-of-menu block not found")
         else ExecutionResult.Signal(ExecutionSignal.Jump(end + 1))
     }
 }
@@ -235,7 +235,7 @@ class ChooseFromMenuModule : BaseModule() {
 class MenuItemModule : BaseModule() {
     private val titleInput = InputDefinition(
         id = "itemTitle",
-        name = "菜单项目",
+        name = "Menu Items",
         staticType = ParameterType.STRING,
         acceptsMagicVariable = true,
         acceptsNamedVariable = true
@@ -245,8 +245,8 @@ class MenuItemModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_menu_item_name,
         descriptionStringRes = R.string.module_vflow_logic_menu_item_desc,
-        name = "菜单项目",
-        description = "所选菜单项目的操作",
+        name = "Menu Items",
+        description = "Operations for the selected menu item",
         iconRes = R.drawable.rounded_list_alt_check_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -260,7 +260,7 @@ class MenuItemModule : BaseModule() {
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
         val end = BlockNavigator.findEndBlockPosition(context.allSteps, context.currentStepIndex, MENU_PAIRING_ID)
-        return if (end == -1) ExecutionResult.Failure("菜单结构错误", "找不到结束菜单块")
+        return if (end == -1) ExecutionResult.Failure("Invalid menu structure", "End-of-menu block not found")
         else ExecutionResult.Signal(ExecutionSignal.Jump(end + 1))
     }
 }
@@ -270,8 +270,8 @@ class EndMenuModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_menu_end_name,
         descriptionStringRes = R.string.module_vflow_logic_menu_end_desc,
-        name = "结束菜单",
-        description = "菜单块的结束点",
+        name = "End Menu",
+        description = "End point of the menu block",
         iconRes = R.drawable.rounded_list_alt_check_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -319,7 +319,7 @@ private class MenuEditorUiProvider : ModuleUIProvider {
             editText?.doAfterTextChanged { onParametersChanged() }
         }
         val items = MenuBlockSupport.readItems(currentParameters["items"])
-            .ifEmpty { MenuBlockSupport.createItems(listOf("选项 1")) }
+            .ifEmpty { MenuBlockSupport.createItems(listOf("Option 1")) }
             .toMutableList()
         val labels = items.map(MenuItem::title).toMutableList()
         val editorView = LayoutInflater.from(context).inflate(R.layout.partial_list_editor, root, false)

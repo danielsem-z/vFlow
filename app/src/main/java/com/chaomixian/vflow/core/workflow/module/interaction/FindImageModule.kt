@@ -57,8 +57,8 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_interaction_find_image_name,
         descriptionStringRes = R.string.module_vflow_interaction_find_image_desc,
-        name = "查找图片",
-        description = "在屏幕上查找与模板图片相似的区域，返回匹配位置的中心坐标。",
+        name = "Find Image",
+        description = "Find area on screen that matches template image, return center coordinate of match",
         iconRes = R.drawable.rounded_image_search_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -86,7 +86,7 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "template_uri",
-            name = "模板图片",
+            name = "Template Image",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = false,
@@ -94,7 +94,7 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
         ),
         InputDefinition(
             id = "threshold",
-            name = "匹配相似度",
+            name = "Match Similarity",
             staticType = ParameterType.ENUM,
             defaultValue = THRESHOLD_80,
             options = thresholdOptions,
@@ -119,12 +119,12 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
         ),
         InputDefinition(
             id = "screenshot_uri",
-            name = "输入截图 (可选)",
+            name = "Input Screenshot (Optional)",
             staticType = ParameterType.ANY,
             defaultValue = null,
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(VTypeRegistry.IMAGE.id),
-            hint = "留空则使用自动截图，或连接图片变量",
+            hint = "Leave empty to use auto screenshot, or connect an image variable",
             isFolded = true,
             nameStringRes = R.string.param_vflow_interaction_find_image_screenshot_uri_name,
             hintStringRes = R.string.hint_vflow_interaction_find_image_screenshot_uri
@@ -133,17 +133,17 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> {
         val conditions = listOf(
-            ConditionalOption("找到", "找到"),
-            ConditionalOption("未找到", "未找到")
+            ConditionalOption("Found", "Found"),
+            ConditionalOption("Not found", "Not found")
         )
 
         return listOf(
-            OutputDefinition("first_result", "最相似坐标", VTypeRegistry.COORDINATE.id, conditions, nameStringRes = R.string.output_vflow_interaction_find_image_first_result_name),
-            OutputDefinition("all_results", "所有结果", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.COORDINATE.id,
+            OutputDefinition("first_result", "Best Match Coordinate", VTypeRegistry.COORDINATE.id, conditions, nameStringRes = R.string.output_vflow_interaction_find_image_first_result_name),
+            OutputDefinition("all_results", "All Results", VTypeRegistry.LIST.id, listElementType = VTypeRegistry.COORDINATE.id,
                 conditionalOptions = conditions,
                 nameStringRes = R.string.output_vflow_interaction_find_image_all_results_name
             ),
-            OutputDefinition("count", "结果数量", VTypeRegistry.NUMBER.id, conditions, nameStringRes = R.string.output_vflow_interaction_find_image_count_name)
+            OutputDefinition("count", "Result Count", VTypeRegistry.NUMBER.id, conditions, nameStringRes = R.string.output_vflow_interaction_find_image_count_name)
         )
     }
 
@@ -159,7 +159,7 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
             getInputs().find { it.id == "screenshot_uri" }
         )
         // 创建"最相似坐标"的 Pill，使用空 parameterId 表示这是一个输出值样式
-        val outputPill = PillUtil.Pill("最相似坐标", "")
+        val outputPill = PillUtil.Pill("Best Match Coordinate", "")
 
         return if (templateUri.isNotEmpty()) {
             val hasExternalScreenshot = step.parameters["screenshot_uri"] != null
@@ -182,7 +182,7 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
 
         val templateUri = context.getVariableAsString("template_uri", "")
         if (templateUri.isNullOrEmpty()) {
-            return ExecutionResult.Failure("参数错误", "请先设置模板图片。")
+            return ExecutionResult.Failure("Parameter error", "Set the template image first.")
         }
 
         val rawThreshold = context.getVariableAsString("threshold", THRESHOLD_80)
@@ -196,26 +196,26 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
             else -> 0.20
         }
 
-        onProgress(ProgressUpdate("正在加载模板图片..."))
+        onProgress(ProgressUpdate("Loading template image..."))
 
         val templateBitmap = backend.loadBitmap(appContext, templateUri)
-            ?: return ExecutionResult.Failure("加载失败", "无法加载模板图片。")
+            ?: return ExecutionResult.Failure("Failed to load", "Could not load the template image.")
 
         val matches = templateBitmap.use { template ->
             val externalScreenshotVar = context.getVariableAsImage("screenshot_uri")
             val screenBitmap = if (externalScreenshotVar != null) {
-                onProgress(ProgressUpdate("正在使用外部截图..."))
+                onProgress(ProgressUpdate("Using external screenshot..."))
                 backend.loadBitmap(appContext, externalScreenshotVar.uriString)
-                    ?: return ExecutionResult.Failure("加载失败", "无法加载外部截图。")
+                    ?: return ExecutionResult.Failure("Failed to load", "Could not load the external screenshot.")
             } else {
-                onProgress(ProgressUpdate("正在截取屏幕..."))
+                onProgress(ProgressUpdate("Capturing the screen..."))
                 val screenshotFile = File(context.workDir, "find_image_screen_${UUID.randomUUID()}.png")
                 try {
                     if (!backend.captureScreen(appContext, screenshotFile)) {
-                        return ExecutionResult.Failure("截图失败", "无法截取屏幕，请检查 Shizuku 或 Root 权限。")
+                        return ExecutionResult.Failure("Screenshot failed", "Could not capture the screen, check Shizuku or root.")
                     }
                     backend.loadBitmap(appContext, screenshotFile.toURI().toString())
-                        ?: return ExecutionResult.Failure("加载失败", "无法加载截图。")
+                        ?: return ExecutionResult.Failure("Failed to load", "Could not load the screenshot.")
                 } finally {
                     try {
                         screenshotFile.delete()
@@ -224,7 +224,7 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
             }
 
             screenBitmap.use { screen ->
-                onProgress(ProgressUpdate("正在进行图片匹配 (模板: ${template.width}x${template.height})..."))
+                onProgress(ProgressUpdate("Matching image (template: ${template.width}x${template.height})..."))
                 withContext(Dispatchers.Default) {
                     backend.findAll(screen, template, maxDiffPercent)
                 }
@@ -239,8 +239,8 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
             // 用户可以选择：重试（UI 可能还在加载）、忽略错误继续、停止工作流
             val similarityPercent = ((1.0 - maxDiffPercent) * 100).toInt()
             return ExecutionResult.Failure(
-                "未找到图片",
-                "在屏幕上未找到与模板图片匹配的区域。相似度要求: ${similarityPercent}%。请检查模板图片是否正确，或降低相似度要求。",
+                "Image not found",
+                "No region on screen matches the template image. Required similarity: ${similarityPercent}%. Check that the template image is correct, or lower the similarity.",
                 // 提供 partialOutputs，让"跳过此步骤继续"时有语义化的默认值
                 partialOutputs = mapOf(
                     "count" to VNumber(0.0),              // 找到 0 个
@@ -266,7 +266,7 @@ class FindImageModule internal constructor(private val backend: ImageBackend) : 
         outputs["first_result"] = bestCoordinate
 
         val similarityPercent = ((1.0 - bestMatch.diffRatio) * 100).toInt()
-        onProgress(ProgressUpdate("找到 ${matches.size} 个匹配，最相似坐标: (${bestCoordinate.x}, ${bestCoordinate.y})，相似度: ${similarityPercent}%"))
+        onProgress(ProgressUpdate("Found ${matches.size} matches, closest coordinates: (${bestCoordinate.x}, ${bestCoordinate.y}), similarity: ${similarityPercent}%"))
 
         return ExecutionResult.Success(outputs)
     }
@@ -346,7 +346,7 @@ private object AndroidImageBackend : FindImageModule.ImageBackend {
                 DebugLogger.i("FindImageModule", "截图命令执行结果: $result")
 
                 if (file.exists() && file.length() > 0) {
-                    DebugLogger.i("FindImageModule", "截图成功: ${file.length()} 字节")
+                    DebugLogger.i("FindImageModule", "截图成功: ${file.length()} bytes")
                     true
                 } else {
                     DebugLogger.w("FindImageModule", "截图文件不存在或为空: exists=${file.exists()}, length=${file.length()}")

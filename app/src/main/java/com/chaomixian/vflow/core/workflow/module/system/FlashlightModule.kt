@@ -28,9 +28,9 @@ class FlashlightModule : BaseModule() {
     override val id = "vflow.device.flashlight"
 
     override val metadata = ActionMetadata(
-        name = "手电筒",
+        name = "Flashlight",
         nameStringRes = R.string.module_vflow_device_flashlight_name,
-        description = "控制设备手电筒，支持切换、开启、关闭三种模式",
+        description = "Control device flashlight with toggle, on, and off modes",
         descriptionStringRes = R.string.module_vflow_device_flashlight_desc,
         iconRes = R.drawable.rounded_flashlight_on_24,
         category = "应用与系统",
@@ -61,7 +61,7 @@ class FlashlightModule : BaseModule() {
         // 操作模式
         InputDefinition(
             id = "mode",
-            name = "操作模式",
+            name = "Operation Mode",
             staticType = ParameterType.ENUM,
             defaultValue = MODE_TOGGLE,
             options = listOf(MODE_TOGGLE, MODE_ON, MODE_OFF),
@@ -78,7 +78,7 @@ class FlashlightModule : BaseModule() {
         // 手电筒强度（仅Android 13+且在"开启"模式下有效）
         InputDefinition(
             id = "strengthPercent",
-            name = "手电筒强度",
+            name = "Flashlight Strength",
             staticType = ParameterType.NUMBER,
             defaultValue = 50,
             sliderConfig = slider(1f, 100f, 1f),
@@ -99,9 +99,9 @@ class FlashlightModule : BaseModule() {
                 input.copy(
                     isHidden = !isOnMode,
                     hint = if (supportsStrength) {
-                        "强度百分比 (1-100)"
+                        "Intensity percentage (1-100)"
                     } else {
-                        "当前系统不支持 (需要 Android 13+)"
+                        "Not supported on this system (needs Android 13+)"
                     }
                 )
             } else {
@@ -113,7 +113,7 @@ class FlashlightModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_flashlight_success_name
         )

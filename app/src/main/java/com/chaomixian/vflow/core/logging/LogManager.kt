@@ -149,7 +149,7 @@ object LogManager {
         return try {
             val file = executionLogFiles(applicationContext).resolve(reference) ?: return ""
             val tail = file.readLogTail()
-            if (tail.truncated) "……（内容过长，仅显示末尾部分）\n${tail.text}" else tail.text
+            if (tail.truncated) "... (too long, showing only the end)\n${tail.text}" else tail.text
         } catch (e: Exception) {
             ""
         }

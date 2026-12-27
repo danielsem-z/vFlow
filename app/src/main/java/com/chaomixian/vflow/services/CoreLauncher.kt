@@ -125,7 +125,7 @@ object CoreLauncher {
             val deployResult = deployDex(context)
             val dexFile = deployResult.file
             if (dexFile == null) {
-                val detail = deployResult.detail ?: "部署 vFlowCore.dex 失败"
+                val detail = deployResult.detail ?: "Failed to deploy vFlowCore.dex"
                 DebugLogger.e(TAG, detail)
                 return LaunchResult(
                     success = false,
@@ -139,7 +139,7 @@ object CoreLauncher {
             val logLocation = CoreLogFiles.resolveLocation(context) ?: return LaunchResult(
                 success = false,
                 mode = finalMode,
-                error = "无法创建 vFlowCore 日志目录",
+                error = "Could not create the vFlowCore log folder",
                 failure = CoreLaunchFailure.LOG_DIRECTORY_UNAVAILABLE
             )
             val logFile = File(logLocation.directory, CoreLogFiles.SERVER_LOG_FILE_NAME)
@@ -197,7 +197,7 @@ object CoreLauncher {
                     LaunchResult(
                         success = false,
                         mode = finalMode,
-                        error = "启动后未响应 Ping (等待5秒后超时)",
+                        error = "No Ping response after start (timed out after 5 seconds)",
                         failure = CoreLaunchFailure.CORE_NOT_RESPONDING,
                         logFallback = logFallback
                     )
@@ -329,7 +329,7 @@ object CoreLauncher {
             false
         }
         classifyDexDeployFailure(storageGranted, null, null)?.let { failure ->
-            val detail = "存储权限未授予，无法部署 vFlowCore.dex"
+            val detail = "Storage permission not granted, cannot deploy vFlowCore.dex"
             DebugLogger.w(TAG, detail)
             return DexDeployResult(failure = failure, detail = detail)
         }
@@ -347,7 +347,7 @@ object CoreLauncher {
 
             // 验证文件大小
             classifyDexDeployFailure(true, null, dexFile.length())?.let { failure ->
-                val detail = "部署的文件大小为0"
+                val detail = "The deployed file is empty"
                 DebugLogger.e(TAG, detail)
                 return DexDeployResult(failure = failure, detail = detail)
             }
@@ -357,10 +357,10 @@ object CoreLauncher {
 
             DexDeployResult(file = dexFile)
         } catch (e: Exception) {
-            DebugLogger.e(TAG, "部署 vFlowCore.dex 失败", e)
+            DebugLogger.e(TAG, "Failed to deploy vFlowCore.dex", e)
             DexDeployResult(
                 failure = classifyDexDeployFailure(true, e, null),
-                detail = "部署 vFlowCore.dex 失败: ${e.message ?: e.javaClass.simpleName}"
+                detail = "Failed to deploy vFlowCore.dex: ${e.message ?: e.javaClass.simpleName}"
             )
         }
     }

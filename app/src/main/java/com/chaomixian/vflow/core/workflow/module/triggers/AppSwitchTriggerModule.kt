@@ -24,8 +24,8 @@ class AppSwitchTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_app_switch_name,
         descriptionStringRes = R.string.module_vflow_trigger_app_switch_desc,
-        name = "应用切换",
-        description = "当前台应用发生切换时触发工作流，可排除指定应用",
+        name = "App Switch",
+        description = "Trigger workflow when the foreground app changes, with optional excluded apps",
         iconRes = R.drawable.rounded_activity_zone_24,
         category = "触发器",
         categoryId = "trigger"
@@ -36,7 +36,7 @@ class AppSwitchTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "excludedPackageNames",
-            name = "排除应用包名列表",
+            name = "Excluded App Package List",
             nameStringRes = R.string.param_vflow_trigger_app_switch_excluded_package_names_name,
             staticType = ParameterType.ANY,
             defaultValue = listOf("com.chaomixian.vflow"),
@@ -45,11 +45,11 @@ class AppSwitchTriggerModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("package_name", "当前应用包名", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_package_name_name),
-        OutputDefinition("app_name", "当前应用名称", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_app_name_name),
-        OutputDefinition("previous_package_name", "上一应用包名", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_previous_package_name_name),
-        OutputDefinition("previous_app_name", "上一应用名称", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_previous_app_name_name),
-        OutputDefinition("class_name", "当前窗口类名", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_class_name_name)
+        OutputDefinition("package_name", "Current Package Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_package_name_name),
+        OutputDefinition("app_name", "Current App Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_app_name_name),
+        OutputDefinition("previous_package_name", "Previous Package Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_previous_package_name_name),
+        OutputDefinition("previous_app_name", "Previous App Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_previous_app_name_name),
+        OutputDefinition("class_name", "Current Window Class Name", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_trigger_app_switch_class_name_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

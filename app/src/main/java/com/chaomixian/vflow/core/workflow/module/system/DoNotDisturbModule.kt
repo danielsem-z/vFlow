@@ -50,9 +50,9 @@ class DoNotDisturbModule : BaseModule() {
     override val id = "vflow.system.do_not_disturb"
 
     override val metadata = ActionMetadata(
-        name = "免打扰模式",
+        name = "Do Not Disturb",
         nameStringRes = R.string.module_vflow_system_do_not_disturb_name,
-        description = "通过 vFlow 自动规则开启、关闭或切换免打扰模式。",
+        description = "Turn Do Not Disturb on, off, or toggle it. Android 15+ uses vFlow's own DND rule; earlier Android versions use the global DND switch.",
         descriptionStringRes = R.string.module_vflow_system_do_not_disturb_desc,
         iconRes = R.drawable.rounded_notifications_unread_24,
         category = "应用与系统",
@@ -92,13 +92,13 @@ class DoNotDisturbModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_do_not_disturb_success_name
         ),
         OutputDefinition(
             id = "enabled",
-            name = "vFlow 勿扰规则已开启",
+            name = "Do Not Disturb Enabled",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_do_not_disturb_enabled_name
         )

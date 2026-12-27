@@ -58,7 +58,7 @@ object AlarmTriggerScheduler {
         when (outcome.mode) {
             ScheduleMode.INEXACT_FALLBACK -> DebugLogger.w(
                 TAG,
-                "工作流 '${trigger.workflowName}' 的精确闹钟不可用，已回退为非精确闹钟重新调度: ${outcome.fallbackReason}"
+                "Workflow '${trigger.workflowName}' exact alarm unavailable, rescheduled as inexact: ${outcome.fallbackReason}"
             )
             ScheduleMode.EXACT -> DebugLogger.d(TAG, "已为 '${trigger.workflowName}' 调度下一次触发: ${Date(nextTriggerTime.timeInMillis)}")
             ScheduleMode.SKIPPED -> Unit
@@ -88,10 +88,10 @@ object AlarmTriggerScheduler {
                 }
                 return ScheduleOutcome(ScheduleMode.EXACT)
             } catch (e: SecurityException) {
-                fallbackReason = "精确闹钟权限在检查后被撤销 (${e.message ?: "SecurityException"})"
+                fallbackReason = "Exact alarm permission revoked after the check (${e.message ?: "SecurityException"})"
             }
         } else {
-            fallbackReason = "应用没有精确闹钟权限"
+            fallbackReason = "The app lacks the exact alarm permission"
         }
 
         if (sdkInt >= Build.VERSION_CODES.M) {

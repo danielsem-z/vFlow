@@ -53,8 +53,8 @@ class InputTextModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_interaction_input_text_name,
         descriptionStringRes = R.string.module_vflow_interaction_input_text_desc,
-        name = "输入文本",  // Fallback
-        description = "在当前聚焦的输入框中输入文本 (支持无障碍和Shell)",  // Fallback
+        name = "Input Text",  // Fallback
+        description = "Input text into the currently focused input field (supports Accessibility and Shell)",  // Fallback
         iconRes = R.drawable.rounded_keyboard_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -87,7 +87,7 @@ class InputTextModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "text",
-            name = "文本内容",  // Fallback
+            name = "Text Content",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -97,7 +97,7 @@ class InputTextModule : BaseModule() {
         ),
         InputDefinition(
             id = "mode",
-            name = "输入模式",  // Fallback
+            name = "Input Mode",  // Fallback
             staticType = ParameterType.ENUM,
             defaultValue = MODE_AUTO,
             options = listOf(MODE_AUTO, MODE_A11Y, MODE_SHELL),
@@ -113,7 +113,7 @@ class InputTextModule : BaseModule() {
         ),
         InputDefinition(
             id = "action_after",
-            name = "操作后按键",  // Fallback
+            name = "Key Action After Input",  // Fallback
             staticType = ParameterType.ENUM,
             defaultValue = ACTION_NONE,
             options = listOf(ACTION_NONE, ACTION_ENTER, ACTION_TAB, ACTION_NEXT),
@@ -130,7 +130,7 @@ class InputTextModule : BaseModule() {
         ),
         InputDefinition(
             id = "show_advanced",
-            name = "显示高级选项",  // Fallback
+            name = "Show Advanced Options",  // Fallback
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
             acceptsMagicVariable = false,
@@ -144,7 +144,7 @@ class InputTextModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_interaction_input_text_success_name
         )
@@ -215,7 +215,7 @@ class InputTextModule : BaseModule() {
             )
         }
 
-        onProgress(ProgressUpdate("准备输入文本..."))
+        onProgress(ProgressUpdate("Preparing to input text..."))
 
         var success = false
 
@@ -223,21 +223,21 @@ class InputTextModule : BaseModule() {
         if (mode == MODE_AUTO || mode == MODE_A11Y) {
             success = performAccessibilityInput(text)
             if (success) {
-                onProgress(ProgressUpdate("已通过无障碍输入"))
+                onProgress(ProgressUpdate("Input via accessibility service"))
                 // 执行操作后按键
                 if (actionAfter != ACTION_NONE) {
                     performAccessibilityKeyAction(actionAfter)
-                    onProgress(ProgressUpdate("已发送按键"))
+                    onProgress(ProgressUpdate("Key sent"))
                 }
             } else if (mode == MODE_A11Y) {
-                return ExecutionResult.Failure("输入失败", "无法找到聚焦的输入框，或输入框不支持编辑。")
+                return ExecutionResult.Failure("Input failed", "Cannot find focused input box, or input box does not support editing.")
             }
         }
 
         // 2. Shell 输入 (如果无障碍失败或指定Shell)
         // 策略2：Shell 输入 (集成 VFlowIME)
         if (!success && (mode == MODE_AUTO || mode == MODE_SHELL)) {
-            onProgress(ProgressUpdate("尝试使用 vFlow 输入法输入..."))
+            onProgress(ProgressUpdate("Trying to input via vFlow IME..."))
 
             // 映射按键操作到 IME 支持的格式
             val imeKeyAction = when (actionAfter) {
@@ -251,23 +251,23 @@ class InputTextModule : BaseModule() {
             success = VFlowImeManager.inputText(context.applicationContext, text, imeKeyAction)
 
             if (success) {
-                onProgress(ProgressUpdate("已通过 vFlow IME 输入"))
+                onProgress(ProgressUpdate("Input via vFlow IME"))
             } else {
                 // 如果 IME 失败 (例如没权限切换)，回退到 剪贴板+粘贴 方案
-                onProgress(ProgressUpdate("IME 模式失败，回落到 剪贴板+粘贴 模式..."))
+                onProgress(ProgressUpdate("IME mode failed, falling back to clipboard+paste mode..."))
                 success = performClipboardPasteInput(context.applicationContext, text)
 
                 // 如果剪贴板模式成功，仍然需要发送按键
                 if (success && actionAfter != ACTION_NONE) {
                     performShellKeyAction(context.applicationContext, actionAfter)
-                    onProgress(ProgressUpdate("已发送按键"))
+                    onProgress(ProgressUpdate("Key sent"))
                 }
             }
 
             if (success) {
-                onProgress(ProgressUpdate("输入完成"))
+                onProgress(ProgressUpdate("Input complete"))
             } else if (mode == MODE_SHELL) {
-                return ExecutionResult.Failure("输入失败", "Shell 命令执行失败，请检查 Root/Shizuku 权限及输入法设置。")
+                return ExecutionResult.Failure("Input failed", "Shell command failed, please check Root/Shizuku permissions and input method settings.")
             }
         }
 

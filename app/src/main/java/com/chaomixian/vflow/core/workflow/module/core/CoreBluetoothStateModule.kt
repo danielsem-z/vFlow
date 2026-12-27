@@ -21,8 +21,8 @@ class CoreBluetoothStateModule : BaseModule() {
 
     override val id = "vflow.core.bluetooth_state"
     override val metadata = ActionMetadata(
-        name = "读取蓝牙状态",
-        description = "使用 vFlow Core 读取当前蓝牙开关状态。",
+        name = "Get Bluetooth State",
+        description = "Use vFlow Core to read current Bluetooth switch state.",
         iconRes = R.drawable.rounded_bluetooth_24,
         category = "Core (Beta)",
         categoryId = "core",
@@ -59,8 +59,8 @@ class CoreBluetoothStateModule : BaseModule() {
         }
         if (!connected) {
             return ExecutionResult.Failure(
-                "Core 未连接",
-                "vFlow Core 服务未运行。请确保已授予 Shizuku 或 Root 权限。"
+                "Core Not Connected",
+                "vFlow Core service not running. Please ensure Shizuku or Root permission is granted."
             )
         }
 
@@ -69,8 +69,8 @@ class CoreBluetoothStateModule : BaseModule() {
         // 2. 执行操作
         val enabled = VFlowCoreBridge.isBluetoothEnabled()
 
-        val statusMsg = if (enabled) "已开启" else "已关闭"
-        onProgress(ProgressUpdate("蓝牙状态: $statusMsg"))
+        val statusMsg = if (enabled) "Enabled" else "Disabled"
+        onProgress(ProgressUpdate("Bluetooth state: $statusMsg"))
         return ExecutionResult.Success(mapOf("enabled" to VBoolean(enabled)))
     }
 }

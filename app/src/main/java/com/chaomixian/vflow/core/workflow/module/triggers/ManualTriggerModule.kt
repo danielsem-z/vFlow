@@ -20,8 +20,8 @@ class ManualTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_manual_name,
         descriptionStringRes = R.string.module_vflow_trigger_manual_desc,
-        name = "手动触发",  // Fallback
-        description = "通过点击按钮手动启动此工作流",  // Fallback
+        name = "Manual Trigger",  // Fallback
+        description = "Manually start this workflow by clicking a button",  // Fallback
         iconRes = R.drawable.rounded_play_arrow_24,
         category = "触发器",
         categoryId = "trigger"
@@ -31,7 +31,7 @@ class ManualTriggerModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "success",
-            "是否成功",
+            "Success",
             VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_trigger_manual_success_name
         )
@@ -47,7 +47,7 @@ class ManualTriggerModule : BaseModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("工作流被手动触发"))
+        onProgress(ProgressUpdate("Workflow manually triggered"))
         return ExecutionResult.Success(outputs = mapOf("success" to VBoolean(true)))
     }
 }

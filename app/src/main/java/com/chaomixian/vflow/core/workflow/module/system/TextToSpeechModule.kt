@@ -86,9 +86,9 @@ class TextToSpeechModule : BaseModule() {
     override val id = "vflow.device.text_to_speech"
 
     override val metadata = ActionMetadata(
-        name = "朗读文本",
+        name = "Text to Speech",
         nameStringRes = R.string.module_vflow_device_text_to_speech_name,
-        description = "使用Android系统自带的TTS引擎将文本转换为语音并朗读",
+        description = "Convert text to speech and speak it aloud using Android's built-in TTS engine",
         descriptionStringRes = R.string.module_vflow_device_text_to_speech_desc,
         iconRes = R.drawable.rounded_text_to_speech_24,
         category = "应用与系统",
@@ -114,10 +114,10 @@ class TextToSpeechModule : BaseModule() {
         // 基础参数：要朗读的文本
         InputDefinition(
             id = "text",
-            name = "要朗读的文本",
+            name = "Text to Speak",
             staticType = ParameterType.STRING,
             defaultValue = "",
-            hint = "输入要朗读的文本内容",
+            hint = "Enter the text to read aloud",
             supportsRichText = true,
             acceptsMagicVariable = true,
             acceptsNamedVariable = true,
@@ -128,7 +128,7 @@ class TextToSpeechModule : BaseModule() {
         // 高级设置：语言
         InputDefinition(
             id = "language",
-            name = "语言",
+            name = "Language",
             staticType = ParameterType.ENUM,
             defaultValue = LANGUAGE_AUTO,
             options = LANGUAGE_OPTIONS,
@@ -156,7 +156,7 @@ class TextToSpeechModule : BaseModule() {
         // 高级设置：语速
         InputDefinition(
             id = "speechRate",
-            name = "语速",
+            name = "Speech Rate",
             staticType = ParameterType.NUMBER,
             defaultValue = 1.0,
             inputStyle = InputStyle.SLIDER,
@@ -168,7 +168,7 @@ class TextToSpeechModule : BaseModule() {
         // 高级设置：语调
         InputDefinition(
             id = "pitch",
-            name = "语调",
+            name = "Pitch",
             staticType = ParameterType.NUMBER,
             defaultValue = 1.0,
             inputStyle = InputStyle.SLIDER,
@@ -180,7 +180,7 @@ class TextToSpeechModule : BaseModule() {
         // 高级设置：排队模式
         InputDefinition(
             id = "queueMode",
-            name = "排队模式",
+            name = "Queue Mode",
             staticType = ParameterType.ENUM,
             defaultValue = QUEUE_FLUSH,
             options = QUEUE_OPTIONS,
@@ -197,7 +197,7 @@ class TextToSpeechModule : BaseModule() {
         // 高级设置：等待完成
         InputDefinition(
             id = "awaitCompletion",
-            name = "等待朗读完成",
+            name = "Wait for Completion",
             staticType = ParameterType.BOOLEAN,
             defaultValue = true,
             inputStyle = InputStyle.SWITCH,
@@ -209,7 +209,7 @@ class TextToSpeechModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_device_text_to_speech_success_name
         )

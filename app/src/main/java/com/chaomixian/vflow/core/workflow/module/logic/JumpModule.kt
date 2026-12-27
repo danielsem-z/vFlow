@@ -24,8 +24,8 @@ class JumpModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_jump_name,
         descriptionStringRes = R.string.module_vflow_logic_jump_desc,
-        name = "跳转步骤",
-        description = "跳转到工作流中指定的步骤继续执行。",
+        name = "Jump to Step",
+        description = "Jump to specified step in workflow and continue execution",
         iconRes = R.drawable.rounded_turn_slight_right_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -35,7 +35,7 @@ class JumpModule : BaseModule() {
         InputDefinition(
             id = "target_step_index",
             nameStringRes = R.string.param_vflow_logic_jump_target_step_index_name,
-            name = "目标步骤编号",
+            name = "Target Step Number",
             staticType = ParameterType.NUMBER,
             defaultValue = 1L,
             acceptsMagicVariable = true,
@@ -45,7 +45,7 @@ class JumpModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", nameStringRes = R.string.output_vflow_logic_jump_success_name, name = "是否成功", typeName = VTypeRegistry.BOOLEAN.id)
+        OutputDefinition("success", nameStringRes = R.string.output_vflow_logic_jump_success_name, name = "Success", typeName = VTypeRegistry.BOOLEAN.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -68,11 +68,11 @@ class JumpModule : BaseModule() {
         val rawIndex = targetIndex as? Number
         val index = rawIndex?.toDouble()
         if (index == null || index.isNaN() || index % 1.0 != 0.0) {
-            return ValidationResult(false, "步骤编号必须是一个整数。")
+            return ValidationResult(false, "Step number must be an integer.")
         }
 
         if (index.toInt() < 1) {
-            return ValidationResult(false, "步骤编号必须大于等于 1。")
+            return ValidationResult(false, "Step number must be 1 or more.")
         }
 
         // 注意：无法在这里验证索引是否超出范围，因为工作流的步骤列表是动态的
@@ -87,7 +87,7 @@ class JumpModule : BaseModule() {
         val rawValue = context.getVariable("target_step_index")
         val rawValueStr = when (rawValue) {
             is VString -> rawValue.raw
-            is VNull -> "空值"
+            is VNull -> "Empty value"
             is VNumber -> rawValue.raw.toString()
             else -> rawValue.toString()
         }
@@ -97,15 +97,15 @@ class JumpModule : BaseModule() {
 
         if (targetIndexDouble == null || targetIndexDouble.isNaN()) {
             return ExecutionResult.Failure(
-                "类型错误",
-                "无法将 '$rawValueStr' 解析为有效的步骤编号。"
+                "Type error",
+                "Could not parse '$rawValueStr' as a valid step number."
             )
         }
 
         if (targetIndexDouble % 1.0 != 0.0) {
             return ExecutionResult.Failure(
-                "无效的步骤编号",
-                "目标步骤编号 '$rawValueStr' 不是有效的整数。"
+                "Invalid step number",
+                "Target step number '$rawValueStr' is not a valid integer."
             )
         }
 
@@ -114,12 +114,12 @@ class JumpModule : BaseModule() {
 
         if (targetIndex !in context.allSteps.indices) {
             return ExecutionResult.Failure(
-                "无效的步骤编号",
-                "目标步骤编号 $displayStepNumber 无效或超出范围。"
+                "Invalid step number",
+                "Target step number $displayStepNumber is invalid or out of range."
             )
         }
 
-        onProgress(ProgressUpdate("跳转到步骤: #$displayStepNumber"))
+        onProgress(ProgressUpdate("Jumping to step: #$displayStepNumber"))
         return ExecutionResult.Signal(ExecutionSignal.Jump(targetIndex))
     }
 }

@@ -13,8 +13,8 @@ class BatteryTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_battery_name,
         descriptionStringRes = R.string.module_vflow_trigger_battery_desc,
-        name = "电量触发",  // Fallback
-        description = "当电池电量满足特定条件时触发工作流",  // Fallback
+        name = "Battery Trigger",  // Fallback
+        description = "Trigger workflow when battery level meets specific condition",  // Fallback
         iconRes = R.drawable.rounded_battery_android_frame_full_24,
         category = "触发器",
         categoryId = "trigger"
@@ -35,7 +35,7 @@ class BatteryTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "above_or_below",
-            name = "触发条件",
+            name = "Trigger Condition",
             nameStringRes = R.string.param_vflow_trigger_battery_above_or_below_name,
             staticType = ParameterType.ENUM,
             defaultValue = VALUE_BELOW,
@@ -49,7 +49,7 @@ class BatteryTriggerModule : BaseModule() {
         ),
         InputDefinition(
             id = "level",
-            name = "电量阈值",
+            name = "Battery Threshold",
             nameStringRes = R.string.param_vflow_trigger_battery_level_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 50,
@@ -83,7 +83,7 @@ class BatteryTriggerModule : BaseModule() {
 
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
-        onProgress(ProgressUpdate("电量任务已触发"))
+        onProgress(ProgressUpdate("Battery task triggered"))
         return ExecutionResult.Success()
     }
 }

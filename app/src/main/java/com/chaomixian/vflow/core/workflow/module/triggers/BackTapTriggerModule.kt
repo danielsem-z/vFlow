@@ -15,8 +15,8 @@ class BackTapTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_backtap_name,
         descriptionStringRes = R.string.module_vflow_trigger_backtap_desc,
-        name = "轻敲背面触发",  // Fallback
-        description = "通过敲击手机背面触发工作流（双击/三击）",  // Fallback
+        name = "Back Tap Trigger",  // Fallback
+        description = "Trigger workflow by tapping the back of your phone (double/triple tap)",  // Fallback
         iconRes = R.drawable.rounded_horizontal_align_bottom_24,
         category = "触发器",
         categoryId = "trigger"
@@ -37,7 +37,7 @@ class BackTapTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "mode",
-            "模式",
+            "Mode",
             ParameterType.ENUM,
             MODE_DOUBLE_TAP,
             options = listOf(MODE_DOUBLE_TAP, MODE_TRIPLE_TAP),
@@ -56,11 +56,11 @@ class BackTapTriggerModule : BaseModule() {
             getInputs().find { it.id == "mode" },
             isModuleOption = true
         )
-        return PillUtil.buildSpannable(context, "轻敲背面 ", modePill)
+        return PillUtil.buildSpannable(context, "Back tap ", modePill)
     }
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
-        onProgress(ProgressUpdate("轻敲背面触发器已触发"))
+        onProgress(ProgressUpdate("Back tap trigger fired"))
         return ExecutionResult.Success()
     }
 }

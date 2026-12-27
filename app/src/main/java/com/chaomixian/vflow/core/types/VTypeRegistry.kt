@@ -21,7 +21,7 @@ object VTypeRegistry {
     val NUMBER = SimpleVType("vflow.type.number", "数字", ANY) { VNumberCompanion.propertyDefs() }
     val BOOLEAN = SimpleVType("vflow.type.boolean", "布尔", ANY) { VBooleanCompanion.propertyDefs() }
     val STRING = SimpleVType("vflow.type.string", "文本", ANY) { VStringCompanion.propertyDefs() }
-    val NULL = SimpleVType("vflow.type.null", "空", ANY)
+    val NULL = SimpleVType("vflow.type.null", "Null", ANY)
 
     val LIST = SimpleVType("vflow.type.list", "列表", ANY) { VListCompanion.propertyDefs() }
     val DICTIONARY = SimpleVType("vflow.type.dictionary", "字典", ANY) { VDictionaryCompanion.propertyDefs() }
@@ -30,13 +30,13 @@ object VTypeRegistry {
     val FILE = SimpleVType("vflow.type.file", "文件", ANY) { VFile.propertyDefs() }
     val DATE = SimpleVType("vflow.type.date", "日期", ANY) { VDate.propertyDefs() }
     val TIME = SimpleVType("vflow.type.time", "时间", ANY) { VTime.propertyDefs() }
-    val SCREEN_ELEMENT = SimpleVType("vflow.type.screen_element", "屏幕控件", ANY) { VScreenElement.propertyDefs() }
-    val UI_COMPONENT = SimpleVType("vflow.type.uicomponent", "UI组件", ANY) { VUiComponent.propertyDefs() }
+    val SCREEN_ELEMENT = SimpleVType("vflow.type.screen_element", "Screen Element", ANY) { VScreenElement.propertyDefs() }
+    val UI_COMPONENT = SimpleVType("vflow.type.uicomponent", "UI Component", ANY) { VUiComponent.propertyDefs() }
     val COORDINATE = SimpleVType("vflow.type.coordinate", "坐标", ANY) { VCoordinate.propertyDefs() }
-    val COORDINATE_REGION = SimpleVType("vflow.type.coordinate_region", "坐标区域", ANY) { VCoordinateRegion.propertyDefs() }
-    val NOTIFICATION = SimpleVType("vflow.type.notification_object", "通知", ANY) { VNotification.propertyDefs() }
-    val EVENT = SimpleVType("vflow.type.event", "UI事件", ANY) { VEvent.propertyDefs() }
-    val APP = SimpleVType("vflow.type.app", "应用", ANY)
+    val COORDINATE_REGION = SimpleVType("vflow.type.coordinate_region", "Coordinate Region", ANY) { VCoordinateRegion.propertyDefs() }
+    val NOTIFICATION = SimpleVType("vflow.type.notification_object", "Notification", ANY) { VNotification.propertyDefs() }
+    val EVENT = SimpleVType("vflow.type.event", "UI event", ANY) { VEvent.propertyDefs() }
+    val APP = SimpleVType("vflow.type.app", "App", ANY)
 
     fun getPropertyType(typeId: String?, propertyName: String): VType? {
         val type = getType(typeId)

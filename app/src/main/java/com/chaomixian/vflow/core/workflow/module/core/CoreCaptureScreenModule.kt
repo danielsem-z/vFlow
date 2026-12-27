@@ -26,9 +26,9 @@ class CoreCaptureScreenModule : BaseModule() {
 
     override val id = "vflow.core.capture_screen"
     override val metadata = ActionMetadata(
-        name = "截屏",  // Fallback
+        name = "Capture Screen",  // Fallback
         nameStringRes = R.string.module_vflow_core_capture_screen_name,
-        description = "使用 vFlow Core 捕获屏幕截图，基于scrcpy原理实现。",  // Fallback
+        description = "Capture screen screenshot using vFlow Core, based on scrcpy implementation",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_capture_screen_desc,
         iconRes = R.drawable.rounded_fullscreen_portrait_24,
         category = "Core (Beta)",
@@ -47,17 +47,17 @@ class CoreCaptureScreenModule : BaseModule() {
     }
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition("output_format", "输出格式", ParameterType.ENUM, "PNG", options = outputFormatOptions, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_core_capture_screen_output_format_name),
-        InputDefinition("quality", "JPEG质量", ParameterType.NUMBER, 90.0, acceptsMagicVariable = false, isHidden = false, nameStringRes = R.string.param_vflow_core_capture_screen_quality_name),
-        InputDefinition("max_width", "最大宽度", ParameterType.NUMBER, 0.0, acceptsMagicVariable = false, isHidden = false, nameStringRes = R.string.param_vflow_core_capture_screen_max_width_name),
-        InputDefinition("max_height", "最大高度", ParameterType.NUMBER, 0.0, acceptsMagicVariable = false, isHidden = false, nameStringRes = R.string.param_vflow_core_capture_screen_max_height_name)
+        InputDefinition("output_format", "Output Format", ParameterType.ENUM, "PNG", options = outputFormatOptions, acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_core_capture_screen_output_format_name),
+        InputDefinition("quality", "JPEG Quality", ParameterType.NUMBER, 90.0, acceptsMagicVariable = false, isHidden = false, nameStringRes = R.string.param_vflow_core_capture_screen_quality_name),
+        InputDefinition("max_width", "Max Width", ParameterType.NUMBER, 0.0, acceptsMagicVariable = false, isHidden = false, nameStringRes = R.string.param_vflow_core_capture_screen_max_width_name),
+        InputDefinition("max_height", "Max Height", ParameterType.NUMBER, 0.0, acceptsMagicVariable = false, isHidden = false, nameStringRes = R.string.param_vflow_core_capture_screen_max_height_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_capture_screen_success_name),
-        OutputDefinition("image", "截图图片", VTypeRegistry.IMAGE.id, nameStringRes = R.string.output_vflow_core_capture_screen_image_name),
-        OutputDefinition("width", "图像宽度", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_capture_screen_width_name),
-        OutputDefinition("height", "图像高度", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_capture_screen_height_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_capture_screen_success_name),
+        OutputDefinition("image", "Screenshot Image", VTypeRegistry.IMAGE.id, nameStringRes = R.string.output_vflow_core_capture_screen_image_name),
+        OutputDefinition("width", "Image Width", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_capture_screen_width_name),
+        OutputDefinition("height", "Image Height", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_core_capture_screen_height_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -75,8 +75,8 @@ class CoreCaptureScreenModule : BaseModule() {
         }
         if (!connected) {
             return ExecutionResult.Failure(
-                "Core 未连接",
-                "vFlow Core 服务未运行。请确保已授予 Shizuku 或 Root 权限。"
+                "Core Not Connected",
+                "vFlow Core service not running. Please ensure Shizuku or Root permission is granted."
             )
         }
 
@@ -89,7 +89,7 @@ class CoreCaptureScreenModule : BaseModule() {
 
         val format = outputFormat.lowercase()
 
-        onProgress(ProgressUpdate("正在截屏..."))
+        onProgress(ProgressUpdate("Capturing screenshot..."))
 
         // 3. 执行截图并保存到工作流临时目录
         val result = withContext(Dispatchers.IO) {
@@ -98,7 +98,7 @@ class CoreCaptureScreenModule : BaseModule() {
 
         return when (result) {
             is CaptureResult.Success -> {
-                onProgress(ProgressUpdate("截屏成功"))
+                onProgress(ProgressUpdate("Screenshot captured successfully"))
                 val imageUri = "file://${result.filePath}"
                 val outputs = mapOf(
                     "success" to VBoolean(true),
@@ -109,7 +109,7 @@ class CoreCaptureScreenModule : BaseModule() {
                 ExecutionResult.Success(outputs)
             }
             is CaptureResult.Error -> {
-                ExecutionResult.Failure("截屏失败", result.message)
+                ExecutionResult.Failure("Screenshot Failed", result.message)
             }
         }
     }
@@ -125,7 +125,7 @@ class CoreCaptureScreenModule : BaseModule() {
             // 1. 从Core获取Base64数据
             val base64Data = VFlowCoreBridge.captureScreenEx(format, quality, maxWidth, maxHeight)
             if (base64Data.isEmpty()) {
-                return CaptureResult.Error("未能获取屏幕截图数据")
+                return CaptureResult.Error("Could not get screenshot data")
             }
 
             // 2. 生成文件名并保存到工作流临时目录
@@ -145,7 +145,7 @@ class CoreCaptureScreenModule : BaseModule() {
                 filePath = file.absolutePath
             )
         } catch (e: Exception) {
-            CaptureResult.Error("截图失败: ${e.message}")
+            CaptureResult.Error("Screenshot failed: ${e.message}")
         }
     }
 

@@ -31,8 +31,8 @@ class SetClipboardModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_set_clipboard_name,
         descriptionStringRes = R.string.module_vflow_system_set_clipboard_desc,
-        name = "写入剪贴板",  // Fallback
-        description = "将指定的文本或图片内容写入系统剪贴板",  // Fallback
+        name = "Set Clipboard",  // Fallback
+        description = "Write specified text or image content to system clipboard",  // Fallback
         iconRes = R.drawable.rounded_content_copy_24,
         category = "应用与系统",
         categoryId = "device"
@@ -51,7 +51,7 @@ class SetClipboardModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "content",
-            name = "内容",  // Fallback
+            name = "Content",  // Fallback
             staticType = ParameterType.ANY,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -65,7 +65,7 @@ class SetClipboardModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_set_clipboard_success_name
         )

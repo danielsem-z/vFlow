@@ -21,9 +21,9 @@ import kotlinx.coroutines.withContext
 class CoreHotspotStateModule : BaseModule() {
     override val id = "vflow.core.hotspot_state"
     override val metadata = ActionMetadata(
-        name = "读取热点状态",
+        name = "Get Hotspot State",
         nameStringRes = R.string.module_vflow_core_hotspot_state_name,
-        description = "使用 vFlow Core 读取当前 Wi-Fi 热点开关状态。",
+        description = "Use vFlow Core to read the current Wi-Fi hotspot switch state.",
         descriptionStringRes = R.string.module_vflow_core_hotspot_state_desc,
         iconRes = R.drawable.rounded_wifi_tethering_24,
         category = "Core (Beta)",
@@ -37,7 +37,7 @@ class CoreHotspotStateModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = emptyList()
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("enabled", "热点状态", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_hotspot_state_enabled_name)
+        OutputDefinition("enabled", "Hotspot State", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_hotspot_state_enabled_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -53,8 +53,8 @@ class CoreHotspotStateModule : BaseModule() {
         }
         if (!connected) {
             return ExecutionResult.Failure(
-                "Core 未连接",
-                "vFlow Core 服务未运行。请确保已授予 Shizuku 或 Root 权限。"
+                "Core Not Connected",
+                "vFlow Core service not running. Please ensure Shizuku or Root permission is granted."
             )
         }
 
@@ -65,9 +65,9 @@ class CoreHotspotStateModule : BaseModule() {
             )
         }
 
-        onProgress(ProgressUpdate("正在使用 vFlow Core 读取热点状态..."))
+        onProgress(ProgressUpdate("Reading hotspot state with vFlow Core..."))
         val enabled = VFlowCoreBridge.isHotspotEnabled()
-        onProgress(ProgressUpdate("热点状态: ${if (enabled) "已开启" else "已关闭"}"))
+        onProgress(ProgressUpdate("Hotspot state: ${if (enabled) "on" else "off"}"))
         return ExecutionResult.Success(mapOf("enabled" to VBoolean(enabled)))
     }
 }

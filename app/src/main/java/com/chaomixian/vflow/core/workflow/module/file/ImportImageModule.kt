@@ -23,8 +23,8 @@ class ImportImageModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_file_import_image_name,
         descriptionStringRes = R.string.module_vflow_file_import_image_desc,
-        name = "导入图片",
-        description = "从相册或文件中选择一张图片。",
+        name = "Import Image",
+        description = "Select an image from gallery or files",
         iconRes = R.drawable.rounded_add_photo_alternate_24,
         category = "文件",
         categoryId = "file"
@@ -38,11 +38,11 @@ class ImportImageModule : BaseModule() {
 
     // 输出一个图像变量
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("image", "选择的图片", VTypeRegistry.IMAGE.id)
+        OutputDefinition("image", "Selected image", VTypeRegistry.IMAGE.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
-        return "选择一张图片"
+        return "Choose an image"
     }
 
     /**
@@ -53,17 +53,17 @@ class ImportImageModule : BaseModule() {
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
         val uiService = context.services.get(ExecutionUIService::class)
-            ?: return ExecutionResult.Failure("服务缺失", "无法获取UI服务来选择图片。")
+            ?: return ExecutionResult.Failure("Service missing", "UI service unavailable for choosing an image.")
 
-        onProgress(ProgressUpdate("等待用户选择图片..."))
+        onProgress(ProgressUpdate("Waiting for the user to choose an image..."))
 
         // 调用UI服务请求图片，并等待结果
         val imageUri = uiService.requestImage()
-            ?: return ExecutionResult.Failure("用户取消", "用户取消了图片选择。")
+            ?: return ExecutionResult.Failure("User cancelled", "User cancelled the image choice.")
 
         val resultVariable = VImage(imageUri)
 
-        onProgress(ProgressUpdate("获取到图片"))
+        onProgress(ProgressUpdate("Got image"))
         return ExecutionResult.Success(mapOf("image" to resultVariable))
     }
 }

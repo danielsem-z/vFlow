@@ -31,8 +31,8 @@ class ApplyMaskModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_file_apply_mask_name,
         descriptionStringRes = R.string.module_vflow_file_apply_mask_desc,
-        name = "应用蒙版",
-        description = "为图片应用 Material You 风格圆角矩形蒙版。",
+        name = "Apply Mask",
+        description = "Apply Material You style rounded rectangle mask to image",
         iconRes = R.drawable.rounded_image_inset_24,
         category = "文件",
         categoryId = "file"
@@ -43,7 +43,7 @@ class ApplyMaskModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "image",
-            name = "源图像",
+            name = "Source Image",
             staticType = ParameterType.ANY,
             acceptsMagicVariable = true,
             acceptedMagicVariableTypes = setOf(VTypeRegistry.IMAGE.id),
@@ -51,7 +51,7 @@ class ApplyMaskModule : BaseModule() {
         ),
         InputDefinition(
             id = "mask_shape",
-            name = "蒙版形状",
+            name = "Mask shape",
             staticType = ParameterType.ENUM,
             defaultValue = MASK_SHAPE_ROUNDED_RECT,
             options = maskOptions,
@@ -64,7 +64,7 @@ class ApplyMaskModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("image", "处理后的图像", VTypeRegistry.IMAGE.id)
+        OutputDefinition("image", "Processed Image", VTypeRegistry.IMAGE.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -94,10 +94,10 @@ class ApplyMaskModule : BaseModule() {
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
         val imageVar = context.getVariableAsImage("image")
-            ?: return ExecutionResult.Failure("参数错误", "需要一个图像变量作为输入。")
+            ?: return ExecutionResult.Failure("Parameter error", "Need an image variable as input.")
 
         val appContext = context.applicationContext
-        onProgress(ProgressUpdate("正在加载图像..."))
+        onProgress(ProgressUpdate("Loading image..."))
 
         return try {
             val request = ImageRequest.Builder(appContext)
@@ -106,15 +106,15 @@ class ApplyMaskModule : BaseModule() {
                 .build()
             val result = Coil.imageLoader(appContext).execute(request)
             val originalBitmap = result.drawable?.toBitmap()
-                ?: return ExecutionResult.Failure("图像加载失败", "无法从 URI 加载位图: ${imageVar.uriString}")
+                ?: return ExecutionResult.Failure("Image Load Failed", "Could not load bitmap from URI: ${imageVar.uriString}")
 
             val softwareBitmap = toSoftwareBitmap(originalBitmap)
 
-            onProgress(ProgressUpdate("正在应用圆角蒙版..."))
+            onProgress(ProgressUpdate("Applying rounded mask..."))
 
             val maskedBitmap = createRoundedBitmap(softwareBitmap)
 
-            onProgress(ProgressUpdate("正在保存处理后的图像..."))
+            onProgress(ProgressUpdate("Saving processed image..."))
             // 使用 workDir
             val outputFile = File(context.workDir, "masked_${UUID.randomUUID()}.png")
             FileOutputStream(outputFile).use {
@@ -131,7 +131,7 @@ class ApplyMaskModule : BaseModule() {
             ExecutionResult.Success(mapOf("image" to VImage(outputUri)))
 
         } catch (e: Exception) {
-            ExecutionResult.Failure("图像处理异常", e.localizedMessage ?: "发生未知错误")
+            ExecutionResult.Failure("Image Processing Error", e.localizedMessage ?: "Unknown error occurred")
         }
     }
 

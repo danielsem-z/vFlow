@@ -36,8 +36,8 @@ class FeishuGetMessageHistoryModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_feishu_get_message_history_name,
         descriptionStringRes = R.string.module_vflow_feishu_get_message_history_desc,
-        name = "获取飞书会话历史",
-        description = "获取飞书单聊、群聊或话题中的历史消息",
+        name = "Get Feishu Message History",
+        description = "Get historical messages from a Feishu chat or thread",
         iconRes = R.drawable.rounded_sms_24,
         category = "飞书",
         categoryId = "feishu"
@@ -53,7 +53,7 @@ class FeishuGetMessageHistoryModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "container_id_type",
-            name = "容器类型",
+            name = "Container Type",
             nameStringRes = R.string.param_vflow_feishu_get_message_history_container_id_type_name,
             staticType = ParameterType.ENUM,
             defaultValue = "chat",
@@ -69,17 +69,17 @@ class FeishuGetMessageHistoryModule : BaseModule() {
         ),
         InputDefinition(
             id = "container_id",
-            name = "容器 ID",
+            name = "Container ID",
             nameStringRes = R.string.param_vflow_feishu_get_message_history_container_id_name,
             staticType = ParameterType.STRING,
             acceptsMagicVariable = true,
             supportsRichText = true,
-            hint = "chat_id 或 thread_id",
+            hint = "chat_id or thread_id",
             hintStringRes = R.string.hint_vflow_feishu_get_message_history_container_id
         ),
         InputDefinition(
             id = "start_time",
-            name = "开始时间",
+            name = "Start Time",
             nameStringRes = R.string.param_vflow_feishu_get_message_history_start_time_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -87,12 +87,12 @@ class FeishuGetMessageHistoryModule : BaseModule() {
             supportsRichText = true,
             isFolded = true,
             visibility = InputVisibility.whenEquals("container_id_type", "chat"),
-            hint = "秒级时间戳，仅 chat 可用",
+            hint = "Unix timestamp in seconds, chat only",
             hintStringRes = R.string.hint_vflow_feishu_get_message_history_start_time
         ),
         InputDefinition(
             id = "end_time",
-            name = "结束时间",
+            name = "End Time",
             nameStringRes = R.string.param_vflow_feishu_get_message_history_end_time_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -100,12 +100,12 @@ class FeishuGetMessageHistoryModule : BaseModule() {
             supportsRichText = true,
             isFolded = true,
             visibility = InputVisibility.whenEquals("container_id_type", "chat"),
-            hint = "秒级时间戳，仅 chat 可用",
+            hint = "Unix timestamp in seconds, chat only",
             hintStringRes = R.string.hint_vflow_feishu_get_message_history_end_time
         ),
         InputDefinition(
             id = "sort_type",
-            name = "排序方式",
+            name = "Sort options",
             nameStringRes = R.string.param_vflow_feishu_get_message_history_sort_type_name,
             staticType = ParameterType.ENUM,
             defaultValue = "ByCreateTimeDesc",
@@ -122,7 +122,7 @@ class FeishuGetMessageHistoryModule : BaseModule() {
         ),
         InputDefinition(
             id = "page_size",
-            name = "分页大小",
+            name = "Page Size",
             nameStringRes = R.string.param_vflow_feishu_get_message_history_page_size_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 20.0,
@@ -132,20 +132,20 @@ class FeishuGetMessageHistoryModule : BaseModule() {
         ),
         InputDefinition(
             id = "page_token",
-            name = "分页标记",
+            name = "Page Token",
             nameStringRes = R.string.param_vflow_feishu_get_message_history_page_token_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
             supportsRichText = true,
             isFolded = true,
-            hint = "留空表示从第一页开始",
+            hint = "Leave empty to start from the first page",
             hintStringRes = R.string.hint_vflow_feishu_get_message_history_page_token
         ),
     ) + moduleProxyInputDefinitions() + listOf(
         InputDefinition(
             id = "timeout",
-            name = "超时(秒)",
+            name = "Timeout (sec)",
             nameStringRes = R.string.param_vflow_feishu_get_message_history_timeout_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 15.0,
@@ -158,69 +158,69 @@ class FeishuGetMessageHistoryModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "messages",
-            name = "消息列表",
+            name = "Messages",
             typeName = VTypeRegistry.LIST.id,
             listElementType = VTypeRegistry.DICTIONARY.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_messages_name
         ),
         OutputDefinition(
             id = "first_message",
-            name = "第一条消息",
+            name = "First Message",
             typeName = VTypeRegistry.DICTIONARY.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_first_message_name
         ),
         OutputDefinition(
             id = "count",
-            name = "消息数量",
+            name = "Message Count",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_count_name
         ),
         OutputDefinition(
             id = "has_more",
-            name = "是否还有更多",
+            name = "Has More",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_has_more_name
         ),
         OutputDefinition(
             id = "page_token",
-            name = "下一页标记",
+            name = "Next Page Token",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_page_token_name
         ),
         OutputDefinition(
             id = "messages_json",
-            name = "原始消息 JSON",
+            name = "Raw Messages JSON",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_messages_json_name
         ),
         OutputDefinition(
             id = "latest_message_text",
-            name = "最新消息文本",
+            name = "Latest Message Text",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_latest_message_text_name
         ),
         OutputDefinition(
             id = "message_texts",
-            name = "消息文本列表",
+            name = "Message Text List",
             typeName = VTypeRegistry.LIST.id,
             listElementType = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_message_texts_name
         ),
         OutputDefinition(
             id = "code",
-            name = "响应码",
+            name = "Response Code",
             typeName = VTypeRegistry.NUMBER.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_code_name
         ),
         OutputDefinition(
             id = "msg",
-            name = "响应消息",
+            name = "Response Message",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_msg_name
         ),
         OutputDefinition(
             id = "error",
-            name = "错误信息",
+            name = "Error Message",
             typeName = VTypeRegistry.STRING.id,
             nameStringRes = R.string.output_vflow_feishu_get_message_history_error_name
         )
@@ -237,23 +237,23 @@ class FeishuGetMessageHistoryModule : BaseModule() {
             step.parameters["container_id"],
             inputs.find { it.id == "container_id" }
         )
-        return PillUtil.buildSpannable(context, "飞书历史", containerTypePill, containerIdPill)
+        return PillUtil.buildSpannable(context, "Feishu history", containerTypePill, containerIdPill)
     }
 
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
         val containerId = step.parameters["container_id"]?.toString()?.trim().orEmpty()
         if (containerId.isEmpty()) {
-            return ValidationResult(false, "容器 ID 不能为空")
+            return ValidationResult(false, "Container ID cannot be empty")
         }
 
         val containerIdType = normalizeEnumStepValue(step, "container_id_type", "chat")
         if (containerIdType !in containerIdTypeOptions) {
-            return ValidationResult(false, "容器类型无效")
+            return ValidationResult(false, "Invalid container type")
         }
 
         val sortType = normalizeEnumStepValue(step, "sort_type", "ByCreateTimeDesc")
         if (sortType !in sortTypeOptions) {
-            return ValidationResult(false, "排序方式无效")
+            return ValidationResult(false, "Invalid sort order")
         }
 
         val pageSize = when (val value = step.parameters["page_size"]) {
@@ -262,7 +262,7 @@ class FeishuGetMessageHistoryModule : BaseModule() {
             else -> null
         }
         if (pageSize != null && pageSize !in 1..50) {
-            return ValidationResult(false, "分页大小必须在 1 到 50 之间")
+            return ValidationResult(false, "Page size must be between 1 and 50")
         }
 
         return ValidationResult(true)
@@ -284,7 +284,7 @@ class FeishuGetMessageHistoryModule : BaseModule() {
                 val sortType = resolveEnumInput(context, "sort_type", "ByCreateTimeDesc")
                 val pageToken = resolveStringInput(context, "page_token", "")
                 val pageSize = resolveStringInput(context, "page_size", "20").toIntOrNull()
-                    ?: return@withContext failureResult("参数错误", "分页大小必须是 1 到 50 的整数")
+                    ?: return@withContext failureResult("Parameter error", "Page size must be an integer between 1 and 50")
 
                 validateResolvedRequest(
                     containerIdType = containerIdType,
@@ -294,7 +294,7 @@ class FeishuGetMessageHistoryModule : BaseModule() {
                     sortType = sortType,
                     pageSize = pageSize
                 )?.let { errorMessage ->
-                    return@withContext failureResult("参数错误", errorMessage)
+                    return@withContext failureResult("Parameter error", errorMessage)
                 }
 
                 val token = when (val tokenResolution = FeishuModuleConfig.resolveTenantAccessToken(appContext, timeout)) {
@@ -342,7 +342,7 @@ class FeishuGetMessageHistoryModule : BaseModule() {
                     .get()
                     .build()
 
-                onProgress(ProgressUpdate("正在获取飞书会话历史..."))
+                onProgress(ProgressUpdate("Getting Feishu chat history..."))
 
                 client.newCall(request).execute().use { response ->
                     val responseBody = response.body?.string().orEmpty()
@@ -350,11 +350,11 @@ class FeishuGetMessageHistoryModule : BaseModule() {
                         JsonParser.parseString(responseBody).asJsonObject
                     } catch (_: Exception) {
                         return@withContext failureResult(
-                            title = "响应格式错误",
+                            title = "Invalid response format",
                             message = if (responseBody.isBlank()) {
-                                "飞书接口返回了空响应"
+                                "Feishu returned an empty response"
                             } else {
-                                "飞书接口返回了无法解析的响应，HTTP ${response.code}"
+                                "Feishu returned an unreadable response, HTTP ${response.code}"
                             }
                         )
                     }
@@ -367,12 +367,12 @@ class FeishuGetMessageHistoryModule : BaseModule() {
 
                     if (code != 0) {
                         return@withContext ExecutionResult.Failure(
-                            errorTitle = "获取失败",
-                            errorMessage = "错误码: $code, 消息: $msg",
+                            errorTitle = "Fetch failed",
+                            errorMessage = "Error code: $code, message: $msg",
                             partialOutputs = buildFailureOutputs(
                                 code = code,
                                 msg = msg,
-                                error = "错误码: $code, 消息: $msg",
+                                error = "Error code: $code, message: $msg",
                                 messagesJson = messagesJson
                             )
                         )
@@ -389,7 +389,7 @@ class FeishuGetMessageHistoryModule : BaseModule() {
                     val hasMore = data?.get("has_more")?.asBoolean ?: false
                     val nextPageToken = data?.get("page_token")?.asString.orEmpty()
 
-                    onProgress(ProgressUpdate("已获取 ${messages.size} 条飞书消息"))
+                    onProgress(ProgressUpdate("Got ${messages.size} Feishu messages"))
 
                     ExecutionResult.Success(
                         mapOf(
@@ -408,9 +408,9 @@ class FeishuGetMessageHistoryModule : BaseModule() {
                     )
                 }
             } catch (e: IOException) {
-                failureResult("网络错误", e.message ?: "获取飞书会话历史时发生网络错误")
+                failureResult("Network Error", e.message ?: "Network error while getting Feishu chat history")
             } catch (e: Exception) {
-                failureResult("执行失败", e.localizedMessage ?: "获取飞书会话历史时发生未知错误")
+                failureResult("Execution failed", e.localizedMessage ?: "Unknown error while getting Feishu chat history")
             }
         }
     }
@@ -474,19 +474,19 @@ class FeishuGetMessageHistoryModule : BaseModule() {
         pageSize: Int
     ): String? {
         if (containerIdType !in containerIdTypeOptions) {
-            return "容器类型仅支持 chat 或 thread"
+            return "Container type must be chat or thread"
         }
         if (containerId.isBlank()) {
-            return "容器 ID 不能为空"
+            return "Container ID cannot be empty"
         }
         if (containerIdType == "thread" && (startTime.isNotEmpty() || endTime.isNotEmpty())) {
-            return "thread 模式暂不支持按时间范围查询，请清空开始时间和结束时间"
+            return "thread mode does not support time ranges yet; clear the start and end times"
         }
         if (sortType !in sortTypeOptions) {
-            return "排序方式仅支持 ByCreateTimeAsc 或 ByCreateTimeDesc"
+            return "Sort order must be ByCreateTimeAsc or ByCreateTimeDesc"
         }
         if (pageSize !in 1..50) {
-            return "分页大小必须在 1 到 50 之间"
+            return "Page size must be between 1 and 50"
         }
         return null
     }

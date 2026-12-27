@@ -23,7 +23,7 @@ class ColorOSShortcutsModule : BaseAppShortcutModule() {
     override val metadata = ActionMetadata(
         name = "ColorOS",
         nameStringRes = R.string.module_vflow_shizuku_coloros_shortcuts_name,
-        description = "执行ColorOS系统相关的一些快捷操作。",
+        description = "Execute ColorOS system-related shortcuts.",
         descriptionStringRes = R.string.module_vflow_shizuku_coloros_shortcuts_desc,
         iconRes = R.drawable.rounded_adb_24,
         category = "应用集成",

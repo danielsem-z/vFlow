@@ -30,7 +30,7 @@ sealed class ExecutionNotificationState {
 object ExecutionNotificationManager {
 
     private const val CHANNEL_ID = "workflow_execution_channel"
-    private const val CHANNEL_NAME = "工作流执行状态"
+    private const val CHANNEL_NAME = "Workflow status"
     private const val NOTIFICATION_ID = 1998 // 使用一个固定的ID
 
     private lateinit var notificationManager: NotificationManager
@@ -57,7 +57,7 @@ object ExecutionNotificationManager {
                 CHANNEL_NAME,
                 NotificationManager.IMPORTANCE_DEFAULT
             )
-            channel.description = "显示正在执行的工作流的进度"
+            channel.description = "Shows the progress of running workflows"
             notificationManager.createNotificationChannel(channel)
         }
     }
@@ -129,7 +129,7 @@ object ExecutionNotificationManager {
                     // 添加"结束"操作按钮（显示在展开的通知中）
                     .addAction(
                         R.drawable.rounded_close_small_24,
-                        "结束",
+                        "End",
                         stopPendingIntent
                     )
             }

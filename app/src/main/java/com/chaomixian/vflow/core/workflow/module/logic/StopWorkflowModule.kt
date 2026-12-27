@@ -21,8 +21,8 @@ class StopWorkflowModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_stop_workflow_name,
         descriptionStringRes = R.string.module_vflow_logic_stop_workflow_desc,
-        name = "停止工作流",  // Fallback
-        description = "停止当前工作流或其他指定工作流的执行",  // Fallback
+        name = "Stop Workflow",  // Fallback
+        description = "Stop the current workflow or another specified workflow",  // Fallback
         iconRes = R.drawable.rounded_stop_circle_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -43,7 +43,7 @@ class StopWorkflowModule : BaseModule() {
         InputDefinition(
             id = "target",
             nameStringRes = R.string.param_vflow_logic_stop_workflow_target_name,
-            name = "停止目标",
+            name = "Target",
             staticType = ParameterType.ENUM,
             defaultValue = TARGET_CURRENT,
             options = listOf(TARGET_CURRENT, TARGET_OTHER),
@@ -58,7 +58,7 @@ class StopWorkflowModule : BaseModule() {
         InputDefinition(
             id = "workflow_id",
             nameStringRes = R.string.param_vflow_logic_stop_workflow_workflow_id_name,
-            name = "工作流",
+            name = "Workflows",
             staticType = ParameterType.STRING,
             defaultValue = "",
             visibility = InputVisibility.whenEquals("target", TARGET_OTHER),
@@ -99,32 +99,32 @@ class StopWorkflowModule : BaseModule() {
 
         return when (target) {
             TARGET_CURRENT -> {
-                onProgress(ProgressUpdate("正在停止当前工作流..."))
+                onProgress(ProgressUpdate("Stopping current workflow..."))
                 // 发出 Stop 信号，由执行器处理
                 ExecutionResult.Signal(ExecutionSignal.Stop)
             }
             TARGET_OTHER -> {
                 val workflowId = context.getVariableAsString("workflow_id")
                 if (workflowId.isNullOrBlank()) {
-                    return ExecutionResult.Failure("参数错误", "未指定要停止的工作流ID")
+                    return ExecutionResult.Failure("Parameter error", "No workflow ID given to stop")
                 }
 
-                onProgress(ProgressUpdate("正在停止工作流: $workflowId"))
+                onProgress(ProgressUpdate("Stopping workflow: $workflowId"))
 
                 // 检查目标工作流是否正在运行
                 if (!WorkflowExecutor.isRunning(workflowId)) {
                     // 目标工作流未运行，但这可能不是错误，只是没有操作
-                    onProgress(ProgressUpdate("工作流 '$workflowId' 未在运行"))
+                    onProgress(ProgressUpdate("Workflow '$workflowId' is not running"))
                     return ExecutionResult.Success()
                 }
 
                 // 停止指定的工作流
                 WorkflowExecutor.stopExecution(workflowId)
-                onProgress(ProgressUpdate("已停止工作流: $workflowId"))
+                onProgress(ProgressUpdate("Stopped workflow: $workflowId"))
                 ExecutionResult.Success()
             }
             else -> {
-                ExecutionResult.Failure("参数错误", "未知的目标类型: $target")
+                ExecutionResult.Failure("Parameter error", "Unknown target type: $target")
             }
         }
     }

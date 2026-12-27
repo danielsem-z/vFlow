@@ -71,9 +71,9 @@ class SystemHandler(
                 apiLevel = android.os.Build.VERSION.SDK_INT
             ),
             permissions = listOf(
-                PermissionStatus("ACCESSIBILITY_SERVICE", true, "无障碍服务权限"),
-                PermissionStatus("WRITE_EXTERNAL_STORAGE", true, "存储权限"),
-                PermissionStatus("SYSTEM_ALERT_WINDOW", false, "悬浮窗权限")
+                PermissionStatus("ACCESSIBILITY_SERVICE", true, "Accessibility permission"),
+                PermissionStatus("WRITE_EXTERNAL_STORAGE", true, "Storage permission"),
+                PermissionStatus("SYSTEM_ALERT_WINDOW", false, "Overlay Permission")
             ),
             capabilities = Capabilities(
                 hasRoot = false,

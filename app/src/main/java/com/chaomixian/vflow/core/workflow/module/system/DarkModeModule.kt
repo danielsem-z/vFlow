@@ -23,9 +23,9 @@ class DarkModeModule : BaseModule() {
     override val id = "vflow.system.darkmode"
 
     override val metadata = ActionMetadata(
-        name = "深色模式",
+        name = "Dark Mode",
         nameStringRes = R.string.module_vflow_system_darkmode_name,
-        description = "切换系统的深色/浅色模式（自动/深色/浅色）",
+        description = "Switch system dark/light mode (Auto/Dark/Light/Toggle)",
         descriptionStringRes = R.string.module_vflow_system_darkmode_desc,
         iconRes = R.drawable.rounded_contrast_24,
         category = "应用与系统",
@@ -62,7 +62,7 @@ class DarkModeModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "mode",
-            name = "模式",
+            name = "Mode",
             nameStringRes = R.string.param_vflow_system_darkmode_mode_name,
             staticType = ParameterType.ENUM,
             defaultValue = MODE_TOGGLE,
@@ -81,7 +81,7 @@ class DarkModeModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",
+            name = "Success",
             typeName = VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_system_darkmode_success_name
         )
@@ -135,8 +135,8 @@ class DarkModeModule : BaseModule() {
 
         if (command == null) {
             return ExecutionResult.Failure(
-                "参数错误",
-                "不支持的模式: $mode"
+                "Parameter error",
+                "Unsupported mode: $mode"
             )
         }
 
@@ -148,14 +148,14 @@ class DarkModeModule : BaseModule() {
             else -> context.applicationContext.getString(R.string.option_vflow_system_darkmode_auto)
         }
 
-        onProgress(ProgressUpdate("正在${modeDisplayName}..."))
+        onProgress(ProgressUpdate("Now${modeDisplayName}..."))
 
         val result = ShellManager.execShellCommand(context.applicationContext, command)
 
         return if (result.startsWith("Error:")) {
-            ExecutionResult.Failure("切换失败", result)
+            ExecutionResult.Failure("Switch failed", result)
         } else {
-            onProgress(ProgressUpdate("完成"))
+            onProgress(ProgressUpdate("Done"))
             ExecutionResult.Success(mapOf("success" to VBoolean(true)))
         }
     }

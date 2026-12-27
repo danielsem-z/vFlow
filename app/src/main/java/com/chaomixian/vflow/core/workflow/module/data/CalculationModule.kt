@@ -34,8 +34,8 @@ class CalculationModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_calculation_name,
         descriptionStringRes = R.string.module_vflow_data_calculation_desc,
-        name = "计算",  // Fallback
-        description = "执行两个数字之间的数学运算",  // Fallback
+        name = "Calculate",  // Fallback
+        description = "Perform mathematical operations between two numbers",  // Fallback
         iconRes = R.drawable.rounded_calculate_24,
         category = "数据",
         categoryId = "data"
@@ -59,7 +59,7 @@ class CalculationModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = INPUT_OPERAND1,
-            name = "数字1",
+            name = "Number 1",
             nameStringRes = R.string.param_vflow_data_calculation_operand1_name,
             // 将类型从 NUMBER 改为 STRING，以同时接受数字字面量和变量引用字符串
             staticType = ParameterType.STRING,
@@ -69,7 +69,7 @@ class CalculationModule : BaseModule() {
         ),
         InputDefinition(
             id = INPUT_OPERATOR,
-            name = "符号",
+            name = "Operator",
             nameStringRes = R.string.param_vflow_data_calculation_operator_name,
             staticType = ParameterType.ENUM,
             options = listOf("+", "-", "*", "/", "%"),
@@ -78,7 +78,7 @@ class CalculationModule : BaseModule() {
         ),
         InputDefinition(
             id = INPUT_OPERAND2,
-            name = "数字2",
+            name = "Number 2",
             nameStringRes = R.string.param_vflow_data_calculation_operand2_name,
             // 为了支持命名变量，将类型从 NUMBER 改为 STRING
             staticType = ParameterType.STRING,
@@ -88,7 +88,7 @@ class CalculationModule : BaseModule() {
         ),
         InputDefinition(
             id = INPUT_ASSIGN_TO,
-            name = "赋值给",
+            name = "Assign To",
             nameStringRes = R.string.param_vflow_data_calculation_assign_to_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -195,7 +195,7 @@ class CalculationModule : BaseModule() {
     private fun valueToString(value: Any?): String = when (value) {
         is VString -> value.raw
         is VNumber -> value.raw.toString()
-        is VNull -> "空值"
+        is VNull -> "Empty value"
         else -> value?.toString() ?: "null"
     }
 

@@ -26,9 +26,9 @@ class CorePressKeyModule : BaseModule() {
 
     override val id = "vflow.core.press_key"
     override val metadata = ActionMetadata(
-        name = "按键",  // Fallback
+        name = "Press Key",  // Fallback
         nameStringRes = R.string.module_vflow_core_press_key_name,
-        description = "使用 vFlow Core 发送按键事件，比无障碍服务更快速稳定。",  // Fallback
+        description = "Send key events using vFlow Core, faster and more stable than accessibility service",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_press_key_desc,
         iconRes = R.drawable.rounded_keyboard_24,
         category = "Core (Beta)",
@@ -51,7 +51,7 @@ class CorePressKeyModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "key_code",
-            name = "按键代码",  // Fallback
+            name = "Key Code",  // Fallback
             staticType = ParameterType.NUMBER,
             defaultValue = 4.0, // KEYCODE_BACK
             acceptsMagicVariable = true,
@@ -61,7 +61,7 @@ class CorePressKeyModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_press_key_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_press_key_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -94,9 +94,9 @@ class CorePressKeyModule : BaseModule() {
             val rawValue = context.getVariable("key_code")
             val rawValueStr = when (rawValue) {
                 is VString -> rawValue.raw
-                is VNull -> "空值"
+                is VNull -> "Empty value"
                 is VNumber -> rawValue.raw.toString()
-                else -> rawValue?.toString() ?: "未知"
+                else -> rawValue?.toString() ?: "Unknown"
             }
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_interaction_operit_param_error),

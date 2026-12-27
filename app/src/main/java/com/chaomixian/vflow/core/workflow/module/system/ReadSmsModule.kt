@@ -30,9 +30,9 @@ class ReadSmsModule : BaseModule() {
 
     override val id = "vflow.system.read_sms"
     override val metadata = ActionMetadata(
-        name = "读取短信",  // Fallback
+        name = "Read SMS",  // Fallback
         nameStringRes = R.string.module_vflow_system_read_sms_name,
-        description = "从收件箱中按条件查找短信，并支持提取验证码。",  // Fallback
+        description = "Find SMS from inbox by conditions, support verification code extraction.",  // Fallback
         descriptionStringRes = R.string.module_vflow_system_read_sms_desc,
         iconRes = R.drawable.rounded_sms_24,
         category = "应用与系统",
@@ -59,7 +59,7 @@ class ReadSmsModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             "filter_by",
-            "筛选方式",
+            "Filter Mode",
             ParameterType.ENUM,
             defaultValue = FILTER_LATEST,
             options = filterOptions,
@@ -72,18 +72,18 @@ class ReadSmsModule : BaseModule() {
             legacyValueMap = FILTER_LEGACY_MAP,
             nameStringRes = R.string.param_vflow_system_read_sms_filter_by_name
         ),
-        InputDefinition("sender", "发件人号码", ParameterType.STRING, nameStringRes = R.string.param_vflow_system_read_sms_sender_name),
+        InputDefinition("sender", "Sender Number", ParameterType.STRING, nameStringRes = R.string.param_vflow_system_read_sms_sender_name),
         InputDefinition("content", "内容包含", ParameterType.STRING, nameStringRes = R.string.param_vflow_system_read_sms_content_name),
-        InputDefinition("max_scan", "扫描数量", ParameterType.NUMBER, defaultValue = 20.0, nameStringRes = R.string.param_vflow_system_read_sms_max_scan_name),
-        InputDefinition("extract_code", "提取验证码", ParameterType.BOOLEAN, defaultValue = false, nameStringRes = R.string.param_vflow_system_read_sms_extract_code_name)
+        InputDefinition("max_scan", "Scan count", ParameterType.NUMBER, defaultValue = 20.0, nameStringRes = R.string.param_vflow_system_read_sms_max_scan_name),
+        InputDefinition("extract_code", "Extract Verification Code", ParameterType.BOOLEAN, defaultValue = false, nameStringRes = R.string.param_vflow_system_read_sms_extract_code_name)
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("found", "是否找到", VTypeRegistry.BOOLEAN.id),
-        OutputDefinition("sender", "发件人号码", VTypeRegistry.STRING.id),
-        OutputDefinition("content", "短信全文", VTypeRegistry.STRING.id),
-        OutputDefinition("timestamp", "接收时间", VTypeRegistry.NUMBER.id),
-        OutputDefinition("verification_code", "提取的验证码", VTypeRegistry.STRING.id)
+        OutputDefinition("found", "Found", VTypeRegistry.BOOLEAN.id),
+        OutputDefinition("sender", "Sender Number", VTypeRegistry.STRING.id),
+        OutputDefinition("content", "SMS Full Text", VTypeRegistry.STRING.id),
+        OutputDefinition("timestamp", "Received Time", VTypeRegistry.NUMBER.id),
+        OutputDefinition("verification_code", "Extracted Verification Code", VTypeRegistry.STRING.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

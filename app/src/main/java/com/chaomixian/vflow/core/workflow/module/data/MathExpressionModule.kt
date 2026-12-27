@@ -34,8 +34,8 @@ class MathExpressionModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_math_expression_name,
         descriptionStringRes = R.string.module_vflow_data_math_expression_desc,
-        name = "数学表达式",
-        description = "使用 Keval 计算数学表达式",
+        name = "Math Expression",
+        description = "Evaluate math expressions with Keval, including functions, constants, and rich-text variables.",
         iconRes = R.drawable.rounded_calculate_24,
         category = "数据",
         categoryId = "data"
@@ -56,7 +56,7 @@ class MathExpressionModule : BaseModule() {
         InputDefinition(
             id = INPUT_EXPRESSION,
             nameStringRes = R.string.param_vflow_data_math_expression_expression_name,
-            name = "表达式",
+            name = "Expression",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -66,7 +66,7 @@ class MathExpressionModule : BaseModule() {
         InputDefinition(
             id = INPUT_ASSIGN_TO,
             nameStringRes = R.string.param_vflow_data_math_expression_assign_to_name,
-            name = "赋值给",
+            name = "Assign To",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = false,

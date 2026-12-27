@@ -293,7 +293,7 @@ class FindImageModuleUIProvider : ModuleUIProvider {
                     }
                 }
             } catch (e: Exception) {
-                DebugLogger.e("FindImageModuleUIProvider", "截图失败", e)
+                DebugLogger.e("FindImageModuleUIProvider", "Screenshot failed", e)
                 withContext(Dispatchers.Main) {
                     contextRef.get()?.let {
                         val detail = e.message ?: it.getString(R.string.error_vflow_core_capture_screen_failed)
@@ -323,7 +323,7 @@ class FindImageModuleUIProvider : ModuleUIProvider {
                 bitmap.recycle()
                 if (compressedBitmap != bitmap) compressedBitmap.recycle()
 
-                DebugLogger.i("FindImageModuleUIProvider", "图片压缩后 Base64 大小: ${byteArray.size} 字节")
+                DebugLogger.i("FindImageModuleUIProvider", "图片压缩后 Base64 大小: ${byteArray.size} bytes")
                 base64String
             } catch (e: Exception) {
                 DebugLogger.e("FindImageModuleUIProvider", "URI 转 Base64 失败", e)
@@ -350,7 +350,7 @@ class FindImageModuleUIProvider : ModuleUIProvider {
                 bitmap.recycle()
                 if (compressedBitmap != bitmap) compressedBitmap.recycle()
 
-                DebugLogger.i("FindImageModuleUIProvider", "图片压缩后 Base64 大小: ${byteArray.size} 字节")
+                DebugLogger.i("FindImageModuleUIProvider", "图片压缩后 Base64 大小: ${byteArray.size} bytes")
                 base64String
             } catch (e: Exception) {
                 DebugLogger.e("FindImageModuleUIProvider", "编码图片失败", e)

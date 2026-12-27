@@ -17,8 +17,8 @@ class StopAndReturnModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_return_name,
         descriptionStringRes = R.string.module_vflow_logic_return_desc,
-        name = "停止并返回",
-        description = "停止当前工作流的执行并返回一个值。",
+        name = "Stop and Return",
+        description = "Stop current workflow execution and return a value",
         iconRes = R.drawable.rounded_output_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -28,7 +28,7 @@ class StopAndReturnModule : BaseModule() {
         InputDefinition(
             id = "value",
             nameStringRes = R.string.param_vflow_logic_return_value_name,
-            name = "返回值",
+            name = "Return Value",
             staticType = ParameterType.ANY,
             acceptsMagicVariable = true,
             acceptsNamedVariable = true
@@ -47,7 +47,7 @@ class StopAndReturnModule : BaseModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("准备返回值..."))
+        onProgress(ProgressUpdate("Preparing return value..."))
         val returnValue = context.getVariable("value")
         return ExecutionResult.Signal(ExecutionSignal.Return(returnValue))
     }

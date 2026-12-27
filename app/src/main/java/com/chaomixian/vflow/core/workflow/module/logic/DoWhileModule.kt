@@ -21,8 +21,8 @@ class DoWhileModule : BaseBlockModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_do_while_start_name,
         descriptionStringRes = R.string.module_vflow_logic_do_while_start_desc,
-        name = "循环直到",
-        description = "先执行循环体，再判断条件是否继续",
+        name = "Loop Until",
+        description = "Execute loop body first, then check condition to continue",
         iconRes = R.drawable.rounded_repeat_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -42,7 +42,7 @@ class DoWhileModule : BaseBlockModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("进入循环体。"))
+        onProgress(ProgressUpdate("Entering the loop."))
         return ExecutionResult.Success(emptyMap())
     }
 }
@@ -52,8 +52,8 @@ class EndDoWhileModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_do_while_end_name,
         descriptionStringRes = R.string.module_vflow_logic_do_while_end_desc,
-        name = "结束循环",
-        description = "循环直到块的结束点，判断条件是否继续循环",
+        name = "End Loop",
+        description = "End point of Loop Until block, evaluates condition to continue loop",
         iconRes = R.drawable.ic_control_flow,
         category = "逻辑控制",
         categoryId = "logic"
@@ -141,14 +141,14 @@ class EndDoWhileModule : BaseModule() {
     }
 
     override fun getInputs(): List<InputDefinition> = listOf(
-        InputDefinition(id = "input1", nameStringRes = R.string.param_vflow_logic_do_while_end_input1_name, name = "输入", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.BOOLEAN.id, VTypeRegistry.NUMBER.id, VTypeRegistry.STRING.id, VTypeRegistry.DICTIONARY.id, VTypeRegistry.LIST.id, VTypeRegistry.SCREEN_ELEMENT.id)),
+        InputDefinition(id = "input1", nameStringRes = R.string.param_vflow_logic_do_while_end_input1_name, name = "Input", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.BOOLEAN.id, VTypeRegistry.NUMBER.id, VTypeRegistry.STRING.id, VTypeRegistry.DICTIONARY.id, VTypeRegistry.LIST.id, VTypeRegistry.SCREEN_ELEMENT.id)),
         InputDefinition(id = "operator", nameStringRes = R.string.param_vflow_logic_do_while_end_operator_name, name = "条件", staticType = ParameterType.ENUM, defaultValue = OP_EXISTS, options = ALL_OPERATORS, acceptsMagicVariable = false, optionsStringRes = CONDITION_OPERATOR_OPTION_RES_IDS),
-        InputDefinition(id = "value1", nameStringRes = R.string.param_vflow_logic_do_while_end_value1_name, name = "比较值 1", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.STRING.id, VTypeRegistry.NUMBER.id, VTypeRegistry.BOOLEAN.id)),
-        InputDefinition(id = "value2", nameStringRes = R.string.param_vflow_logic_do_while_end_value2_name, name = "比较值 2", staticType = ParameterType.NUMBER, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id))
+        InputDefinition(id = "value1", nameStringRes = R.string.param_vflow_logic_do_while_end_value1_name, name = "Compare Value 1", staticType = ParameterType.ANY, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.STRING.id, VTypeRegistry.NUMBER.id, VTypeRegistry.BOOLEAN.id)),
+        InputDefinition(id = "value2", nameStringRes = R.string.param_vflow_logic_do_while_end_value2_name, name = "Compare Value 2", staticType = ParameterType.NUMBER, acceptsMagicVariable = true, acceptsNamedVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id))
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("result", nameStringRes = R.string.output_vflow_logic_do_while_end_result_name, name = "条件结果", typeName = VTypeRegistry.BOOLEAN.id)
+        OutputDefinition("result", nameStringRes = R.string.output_vflow_logic_do_while_end_result_name, name = "Condition Result", typeName = VTypeRegistry.BOOLEAN.id)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -207,18 +207,18 @@ class EndDoWhileModule : BaseModule() {
         val value2 = context.getVariable("value2")
 
         val result = ConditionEvaluator.evaluateCondition(input1, operator, value1, value2)
-        onProgress(ProgressUpdate("条件判断: $result (操作: $operator)"))
+        onProgress(ProgressUpdate("Condition: $result (action: $operator)"))
 
         if (result) {
-            onProgress(ProgressUpdate("条件仍然成立，继续循环。"))
+            onProgress(ProgressUpdate("Condition still holds, continuing the loop."))
             val startPc = BlockNavigator.findBlockStartPosition(context.allSteps, context.currentStepIndex, DO_WHILE_START_ID)
             return if (startPc != -1) {
                 ExecutionResult.Signal(ExecutionSignal.Jump(startPc + 1))
             } else {
-                ExecutionResult.Failure("执行错误", "找不到配对的 '循环直到' 模块")
+                ExecutionResult.Failure("Execution Error", "Matching 'Loop until' module not found")
             }
         } else {
-            onProgress(ProgressUpdate("条件不满足，跳出循环。"))
+            onProgress(ProgressUpdate("Condition not met, leaving the loop."))
             return ExecutionResult.Success(mapOf("result" to VBoolean(false)))
         }
     }

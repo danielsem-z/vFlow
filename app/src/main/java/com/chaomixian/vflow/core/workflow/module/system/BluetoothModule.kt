@@ -27,9 +27,9 @@ class BluetoothModule : BaseModule() {
 
     override val id = "vflow.system.bluetooth"
     override val metadata = ActionMetadata(
-        name = "蓝牙设置",  // Fallback
+        name = "Bluetooth Settings",  // Fallback
         nameStringRes = R.string.module_vflow_system_bluetooth_name,
-        description = "开启、关闭或切换蓝牙状态。",  // Fallback
+        description = "Turn on, off, or toggle Bluetooth state.",  // Fallback
         descriptionStringRes = R.string.module_vflow_system_bluetooth_desc,
         iconRes = R.drawable.rounded_bluetooth_24,
         category = "应用与系统",
@@ -52,7 +52,7 @@ class BluetoothModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "state",
-            name = "状态",
+            name = "State",
             staticType = ParameterType.ENUM,
             defaultValue = STATE_TOGGLE,
             options = stateOptions,
@@ -75,7 +75,7 @@ class BluetoothModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_bluetooth_success_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_system_bluetooth_success_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -101,21 +101,21 @@ class BluetoothModule : BaseModule() {
         val bluetoothAdapter: BluetoothAdapter? = bluetoothManager.adapter
 
         if (bluetoothAdapter == null) {
-            return ExecutionResult.Failure("硬件不支持", "该设备不支持蓝牙。")
+            return ExecutionResult.Failure("Hardware Not Supported", "This device does not support Bluetooth.")
         }
 
-        onProgress(ProgressUpdate("正在尝试 $state 蓝牙..."))
+        onProgress(ProgressUpdate("Trying $state Bluetooth..."))
 
         // 计算出目标状态
         val targetState = when (state) {
             STATE_ON -> true
             STATE_OFF -> false
             STATE_TOGGLE -> !bluetoothAdapter.isEnabled
-            else -> return ExecutionResult.Failure("参数错误", "无效的状态: $state")
+            else -> return ExecutionResult.Failure("Parameter error", "Invalid state: $state")
         }
 
         // 1. 优先尝试 Shell
-        onProgress(ProgressUpdate("尝试通过 Shell 执行..."))
+        onProgress(ProgressUpdate("Trying through Shell..."))
         val command = if (targetState) "svc bluetooth enable" else "svc bluetooth disable"
         val shellResult = ShellManager.execShellCommand(appContext, command, ShellManager.ShellMode.AUTO)
 

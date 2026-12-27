@@ -24,8 +24,8 @@ class CloseAppModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_system_close_app_name,
         descriptionStringRes = R.string.module_vflow_system_close_app_desc,
-        name = "关闭应用",  // Fallback
-        description = "强制停止指定的应用程序 (需要 Shizuku 或 Root)",  // Fallback
+        name = "Close App",  // Fallback
+        description = "Force stop the specified application (requires Shizuku or Root)",  // Fallback
         iconRes = R.drawable.rounded_close_small_24,
         category = "应用与系统",
         categoryId = "device"
@@ -51,7 +51,7 @@ class CloseAppModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "packageName",
-            name = "应用包名",  // Fallback
+            name = "Package Name",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -60,7 +60,7 @@ class CloseAppModule : BaseModule() {
         // 定义 activityName 只是为了兼容 AppPicker 的返回结果，设为隐藏
         InputDefinition(
             id = "activityName",
-            name = "Activity 名称",  // Fallback
+            name = "Activity Name",  // Fallback
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = false,
@@ -68,7 +68,7 @@ class CloseAppModule : BaseModule() {
         ),
         InputDefinition(
             id = "userId",
-            name = "用户 ID",
+            name = "User ID",
             staticType = ParameterType.NUMBER,
             defaultValue = null,
             acceptsMagicVariable = true,
@@ -80,7 +80,7 @@ class CloseAppModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             id = "success",
-            name = "是否成功",  // Fallback
+            name = "Success",  // Fallback
             typeName = VTypeRegistry.BOOLEAN.id
         )
     )
@@ -101,7 +101,7 @@ class CloseAppModule : BaseModule() {
         }
 
         val prefixResId = R.string.summary_close_app_prefix
-        val prefix = if (prefixResId != 0) context.getString(prefixResId) else "强制停止"
+        val prefix = if (prefixResId != 0) context.getString(prefixResId) else "Force stop"
 
         return PillUtil.buildSpannable(context,
             "$prefix ",
@@ -124,7 +124,7 @@ class CloseAppModule : BaseModule() {
             )
         }
 
-        onProgress(ProgressUpdate("正在停止应用: $packageName"))
+        onProgress(ProgressUpdate("Stopping app: $packageName"))
 
         // 执行 Shell 命令
         val userArg = if (userId != null) " --user $userId" else ""
@@ -134,7 +134,7 @@ class CloseAppModule : BaseModule() {
         if (result.startsWith("Error")) {
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_system_close_app_execution_failed),
-                "无法停止应用: $result"
+                "Could not stop app: $result"
             )
         }
 

@@ -40,8 +40,8 @@ abstract class BaseUiComponentModule : BaseModule() {
     abstract fun createUiElement(context: ExecutionContext, step: ActionStep): UiElement
 
     override fun getOutputs(step: ActionStep?) = listOf(
-        OutputDefinition("component", "组件对象", VTypeRegistry.UI_COMPONENT.id, nameStringRes = R.string.output_vflow_ui_component_base_component_name),
-        OutputDefinition("id", "组件ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_ui_component_base_id_name)
+        OutputDefinition("component", "Component Object", VTypeRegistry.UI_COMPONENT.id, nameStringRes = R.string.output_vflow_ui_component_base_component_name),
+        OutputDefinition("id", "Component ID", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_ui_component_base_id_name)
     )
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
@@ -79,7 +79,7 @@ abstract class BaseUiComponentModule : BaseModule() {
                 "id" to VString(element.id)
             ))
         } else {
-            return ExecutionResult.Failure("位置错误", appContext.getString(R.string.error_vflow_ui_wrong_position))
+            return ExecutionResult.Failure("Invalid position", appContext.getString(R.string.error_vflow_ui_wrong_position))
         }
     }
 }

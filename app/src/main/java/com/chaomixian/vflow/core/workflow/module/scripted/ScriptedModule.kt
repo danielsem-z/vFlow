@@ -52,7 +52,7 @@ class ScriptedModule(
                 return@mapNotNull Permission(
                     id = reqId,
                     name = reqId.substringAfterLast('.').replace('_', ' '), // 生成一个可读的名字
-                    description = "脚本模块请求的系统权限。",
+                    description = "System permissions requested by script modules.",
                     type = PermissionType.RUNTIME
                 )
             }
@@ -109,7 +109,7 @@ class ScriptedModule(
         // 准备 Lua 环境并执行
         val luaExecutor = LuaExecutor(context)
         return try {
-            onProgress(ProgressUpdate("正在执行脚本..."))
+            onProgress(ProgressUpdate("Executing script..."))
 
             val resultTable = luaExecutor.execute(scriptContent, inputs)
 
@@ -123,10 +123,10 @@ class ScriptedModule(
                 }
             }
 
-            onProgress(ProgressUpdate("脚本执行完成"))
+            onProgress(ProgressUpdate("Script execution completed"))
             ExecutionResult.Success(outputs)
         } catch (e: Exception) {
-            ExecutionResult.Failure("模块执行出错", e.message ?: "未知错误")
+            ExecutionResult.Failure("Module error", e.message ?: "Unknown error")
         }
     }
 

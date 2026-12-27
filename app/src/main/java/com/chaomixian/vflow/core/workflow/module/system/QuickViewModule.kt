@@ -32,8 +32,8 @@ class QuickViewModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_data_quick_view_name,
         descriptionStringRes = R.string.module_vflow_data_quick_view_desc,
-        name = "快速查看",  // Fallback
-        description = "在悬浮窗中显示文本、数字、图片等各种类型的内容。",  // Fallback
+        name = "Quick View",  // Fallback
+        description = "Display various types of content (text, numbers, images, etc.) in a float window.",  // Fallback
         iconRes = R.drawable.rounded_preview_24,
         category = "应用与系统",
         categoryId = "device"
@@ -59,7 +59,7 @@ class QuickViewModule : BaseModule() {
         InputDefinition(
             id = "content",
             nameStringRes = R.string.param_vflow_data_quick_view_content_name,
-            name = "内容",  // Fallback
+            name = "Content",  // Fallback
             staticType = ParameterType.ANY, // 接受任何类型的输入
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -73,7 +73,7 @@ class QuickViewModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "success",
-            "是否成功",
+            "Success",
             VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_data_quick_view_success_name
         )
@@ -111,25 +111,25 @@ class QuickViewModule : BaseModule() {
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
         val uiService = context.services.get(ExecutionUIService::class)
-            ?: return ExecutionResult.Failure("服务缺失", "无法获取UI服务来显示内容。")
+            ?: return ExecutionResult.Failure("Service missing", "Cannot get UI service to display content.")
 
-        onProgress(ProgressUpdate("正在显示内容..."))
+        onProgress(ProgressUpdate("Displaying content..."))
 
         // 先获取原始内容，检查是否为图片变量
         val contentRaw = context.getVariable("content")
 
         // 如果原始内容是图片，直接显示图片
         if (contentRaw is VImage) {
-            uiService.showQuickViewImage("快速查看", contentRaw.uriString)
+            uiService.showQuickViewImage("Quick View", contentRaw.uriString)
         } else {
             // 否则解析变量并显示文本内容
             val contentAsString = contentRaw.asString()
             val resolvedContent = VariableResolver.resolve(contentAsString, context)
-            val displayText = if (resolvedContent.isNullOrBlank()) "[空值]" else resolvedContent
-            uiService.showQuickView("快速查看", displayText)
+            val displayText = if (resolvedContent.isNullOrBlank()) "[empty value]" else resolvedContent
+            uiService.showQuickView("Quick View", displayText)
         }
 
-        onProgress(ProgressUpdate("用户已关闭查看窗口"))
+        onProgress(ProgressUpdate("User closed the view window"))
         // 返回成功结果
         return ExecutionResult.Success(mapOf("success" to VBoolean(true)))
     }

@@ -32,8 +32,8 @@ class DiscordPushModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_network_discord_push_name,
         descriptionStringRes = R.string.module_vflow_network_discord_push_desc,
-        name = "Discord 推送",
-        description = "通过 Discord Webhook 发送消息",
+        name = "Discord Push",
+        description = "Send messages through a Discord webhook",
         iconRes = R.drawable.rounded_sms_24,
         category = "网络",
         categoryId = "network"
@@ -42,21 +42,21 @@ class DiscordPushModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "webhook_url",
-            name = "Webhook 地址",
+            name = "Webhook URL",
             nameStringRes = R.string.param_vflow_network_discord_push_webhook_url_name,
             staticType = ParameterType.STRING,
             supportsRichText = true
         ),
         InputDefinition(
             id = "content",
-            name = "消息内容",
+            name = "Message",
             nameStringRes = R.string.param_vflow_network_discord_push_content_name,
             staticType = ParameterType.STRING,
             supportsRichText = true
         ),
         InputDefinition(
             id = "mention_user_ids",
-            name = "提及用户 ID",
+            name = "Mention User IDs",
             nameStringRes = R.string.param_vflow_network_discord_push_mention_user_ids_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -66,7 +66,7 @@ class DiscordPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "username",
-            name = "显示名称",
+            name = "Display name",
             nameStringRes = R.string.param_vflow_network_discord_push_username_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -75,7 +75,7 @@ class DiscordPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "avatar_url",
-            name = "头像地址",
+            name = "Avatar URL",
             nameStringRes = R.string.param_vflow_network_discord_push_avatar_url_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -84,7 +84,7 @@ class DiscordPushModule : BaseModule() {
         ),
         InputDefinition(
             id = "tts",
-            name = "TTS 朗读",
+            name = "TTS",
             nameStringRes = R.string.param_vflow_network_discord_push_tts_name,
             staticType = ParameterType.BOOLEAN,
             defaultValue = false,
@@ -94,7 +94,7 @@ class DiscordPushModule : BaseModule() {
     ) + moduleProxyInputDefinitions() + listOf(
         InputDefinition(
             id = "timeout",
-            name = "超时(秒)",
+            name = "Timeout (sec)",
             nameStringRes = R.string.param_vflow_network_discord_push_timeout_name,
             staticType = ParameterType.NUMBER,
             defaultValue = 15,
@@ -103,11 +103,11 @@ class DiscordPushModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_network_discord_push_success_name),
-        OutputDefinition("status_code", "状态码", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_discord_push_status_code_name),
-        OutputDefinition("response_body", "响应内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_discord_push_response_body_name),
-        OutputDefinition("final_content", "最终内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_discord_push_final_content_name),
-        OutputDefinition("error", "错误信息", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_discord_push_error_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_network_discord_push_success_name),
+        OutputDefinition("status_code", "Status Code", VTypeRegistry.NUMBER.id, nameStringRes = R.string.output_vflow_network_discord_push_status_code_name),
+        OutputDefinition("response_body", "Response Body", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_discord_push_response_body_name),
+        OutputDefinition("final_content", "Final Content", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_discord_push_final_content_name),
+        OutputDefinition("error", "Error Message", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_network_discord_push_error_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {
@@ -123,11 +123,11 @@ class DiscordPushModule : BaseModule() {
     override fun validate(step: ActionStep, allSteps: List<ActionStep>): ValidationResult {
         val webhookUrl = step.parameters["webhook_url"]?.toString()?.trim().orEmpty()
         if (webhookUrl.isEmpty()) {
-            return ValidationResult(false, "Webhook 地址不能为空")
+            return ValidationResult(false, "Webhook address cannot be empty")
         }
         val content = step.parameters["content"]?.toString()?.trim().orEmpty()
         if (content.isEmpty()) {
-            return ValidationResult(false, "消息内容不能为空")
+            return ValidationResult(false, "Message cannot be empty")
         }
         return ValidationResult(true)
     }

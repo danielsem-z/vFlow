@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit
  */
 object UpdateChecker {
 
-    private const val GITHUB_REPO = "ChaoMixian/vFlow"
+    private const val GITHUB_REPO = "danielsem-z/vFlow"
     private const val RELEASES_API = "https://api.github.com/repos/$GITHUB_REPO/releases"
 
     private val client = OkHttpClient.Builder()
@@ -38,10 +38,10 @@ object UpdateChecker {
 
             client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) {
-                    Result.failure(IOException("获取releases失败: ${response.code}"))
+                    Result.failure(IOException("Failed to get releases: ${response.code}"))
                 } else {
                     val json = response.body?.string()
-                        ?: return@use Result.failure(IOException("响应体为空"))
+                        ?: return@use Result.failure(IOException("Empty response body"))
 
                     try {
                         val releases = gson.fromJson<List<GitHubReleaseItem>>(
@@ -50,14 +50,14 @@ object UpdateChecker {
                         )
                         Result.success(releases.map { it.toGitHubRelease() })
                     } catch (e: Exception) {
-                        Result.failure(IOException("解析releases失败: ${e.message}", e))
+                        Result.failure(IOException("Failed to parse releases: ${e.message}", e))
                     }
                 }
             }
         } catch (e: IOException) {
             Result.failure(e)
         } catch (e: Exception) {
-            Result.failure(IOException("网络请求失败: ${e.message}", e))
+            Result.failure(IOException("Network request failed: ${e.message}", e))
         }
     }
 

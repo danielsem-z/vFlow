@@ -42,8 +42,8 @@ object PermissionManager {
      */
     val CORE = Permission(
         id = "vflow.permission.CORE",
-        name = "vFlow Core 服务",
-        description = "vFlow 的核心后台服务，用于执行模拟点击、系统操作等高级功能。可以通过 Shizuku 或 Root 启动。",
+        name = "vFlow Core Service",
+        description = "vFlow Core background service for performing advanced operations like simulated clicks and system actions. Can be started via Shizuku or Root.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_core,
         descriptionStringRes = R.string.permission_desc_core
@@ -57,7 +57,7 @@ object PermissionManager {
     val CORE_ROOT = Permission(
         id = "vflow.permission.CORE_ROOT",
         name = "vFlow Core (Root)",
-        description = "需要 vFlow Core 以 Root 权限运行才能使用的功能。",
+        description = "Features that require vFlow Core to run with Root privileges.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_core_root,
         descriptionStringRes = R.string.permission_desc_core_root
@@ -66,8 +66,8 @@ object PermissionManager {
 
     val ACCESSIBILITY = Permission(
         id = "vflow.permission.ACCESSIBILITY_SERVICE",
-        name = "无障碍服务",
-        description = "实现自动化点击、查找、输入等核心功能所必需的权限。",
+        name = "Accessibility Service",
+        description = "Required for core automation features like clicks, find, and input.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_accessibility,
         descriptionStringRes = R.string.permission_desc_accessibility
@@ -75,8 +75,8 @@ object PermissionManager {
 
     val NOTIFICATIONS = Permission(
         id = Manifest.permission.POST_NOTIFICATIONS,
-        name = "通知权限",
-        description = "用于显示Toast提示、发送任务结果通知等。",
+        name = "Notification Permission",
+        description = "Used to display Toast messages and send task result notifications.",
         type = PermissionType.RUNTIME,
         nameStringRes = R.string.permission_name_notifications,
         descriptionStringRes = R.string.permission_desc_notifications
@@ -84,8 +84,8 @@ object PermissionManager {
 
     val MICROPHONE = Permission(
         id = Manifest.permission.RECORD_AUDIO,
-        name = "麦克风权限",
-        description = "用于语音转文字等语音输入功能。",
+        name = "Microphone Permission",
+        description = "Used for voice input features such as speech-to-text.",
         type = PermissionType.RUNTIME,
         nameStringRes = R.string.permission_name_microphone,
         descriptionStringRes = R.string.permission_desc_microphone
@@ -93,8 +93,8 @@ object PermissionManager {
 
     val CAMERA = Permission(
         id = Manifest.permission.CAMERA,
-        name = "相机权限",
-        description = "用于拍照等图像采集功能。",
+        name = "Camera Permission",
+        description = "Used for capturing photos and other image collection features.",
         type = PermissionType.RUNTIME,
         nameStringRes = R.string.permission_name_camera,
         descriptionStringRes = R.string.permission_desc_camera
@@ -103,8 +103,8 @@ object PermissionManager {
     // 定义悬浮窗权限
     val OVERLAY = Permission(
         id = "vflow.permission.SYSTEM_ALERT_WINDOW",
-        name = "悬浮窗权限",
-        description = "允许应用在后台执行时显示输入框等窗口，这是实现复杂自动化流程的关键。",
+        name = "Overlay Permission",
+        description = "Allows the app to display input boxes and other windows while running in the background, essential for complex automation flows.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_overlay,
         descriptionStringRes = R.string.permission_desc_overlay
@@ -113,8 +113,8 @@ object PermissionManager {
     // 定义通知使用权
     val NOTIFICATION_LISTENER_SERVICE = Permission(
         id = "vflow.permission.NOTIFICATION_LISTENER_SERVICE",
-        name = "通知使用权",
-        description = "允许应用读取和操作状态栏通知，用于实现通知触发器、查找和移除通知等功能。",
+        name = "Notification Listener",
+        description = "Allows the app to read and manipulate status bar notifications, used for notification triggers and notification management.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_notification_listener,
         descriptionStringRes = R.string.permission_desc_notification_listener
@@ -122,8 +122,8 @@ object PermissionManager {
 
     val NOTIFICATION_POLICY = Permission(
         id = Manifest.permission.ACCESS_NOTIFICATION_POLICY,
-        name = "勿扰访问权限",
-        description = "允许应用开启、关闭或切换系统免打扰模式。",
+        name = "Do Not Disturb Access",
+        description = "Allows the app to turn Android Do Not Disturb mode on, off, or toggle it.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_notification_policy,
         descriptionStringRes = R.string.permission_desc_notification_policy
@@ -132,8 +132,8 @@ object PermissionManager {
     // 存储权限现在优先请求"所有文件访问权限"
     val STORAGE = Permission(
         id = "vflow.permission.STORAGE",
-        name = "文件访问权限",
-        description = "允许应用读写 /sdcard/vFlow 下的脚本、资源和日志。无此权限时，执行日志保存在应用内部。",
+        name = "Storage Access",
+        description = "Allows vFlow to read and write scripts, resources, and logs in /sdcard/vFlow. Without this permission, execution logs are stored inside the app.",
         type = PermissionType.SPECIAL, // 改为 SPECIAL，因为 Android 11+ 需要跳转设置
         // 兼容旧版本
         runtimePermissions = listOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE),
@@ -145,8 +145,8 @@ object PermissionManager {
     // 明确短信权限是一个权限组
     val SMS = Permission(
         id = Manifest.permission.RECEIVE_SMS,
-        name = "短信权限",
-        description = "用于接收和读取短信，以触发相应的工作流。此权限组包含接收、读取短信。",
+        name = "SMS Permission",
+        description = "Used to receive and read SMS messages to trigger workflows. Includes receive and read SMS permissions.",
         type = PermissionType.RUNTIME,
         // 定义此权限对象实际包含的系统权限列表
         runtimePermissions = listOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_SMS),
@@ -157,8 +157,8 @@ object PermissionManager {
     // 蓝牙权限 (Android 12+)
     val BLUETOOTH = Permission(
         id = Manifest.permission.BLUETOOTH_CONNECT,
-        name = "蓝牙权限",
-        description = "用于控制设备的蓝牙开关状态。",
+        name = "Bluetooth Permission",
+        description = "Used to control device Bluetooth on/off state.",
         type = PermissionType.RUNTIME,
         nameStringRes = R.string.permission_name_bluetooth,
         descriptionStringRes = R.string.permission_desc_bluetooth
@@ -167,8 +167,8 @@ object PermissionManager {
     // 修改系统设置权限
     val WRITE_SETTINGS = Permission(
         id = "vflow.permission.WRITE_SETTINGS",
-        name = "修改系统设置",
-        description = "用于调整屏幕亮度等系统级别的设置。",
+        name = "Modify System Settings",
+        description = "Used for system-level settings like screen brightness adjustment.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_write_settings,
         descriptionStringRes = R.string.permission_desc_write_settings
@@ -176,8 +176,8 @@ object PermissionManager {
 
     val WRITE_SECURE_SETTINGS = Permission(
         id = Manifest.permission.WRITE_SECURE_SETTINGS,
-        name = "修改安全设置",
-        description = "允许 vFlow 直接修改安全系统设置，用于自动开启无障碍服务等操作。",
+        name = "Modify Secure Settings",
+        description = "Allows vFlow to directly modify secure system settings for operations such as enabling the accessibility service automatically.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_write_secure_settings,
         descriptionStringRes = R.string.permission_desc_write_secure_settings
@@ -186,8 +186,8 @@ object PermissionManager {
     // 定义精确定位权限
     val LOCATION = Permission(
         id = Manifest.permission.ACCESS_FINE_LOCATION,
-        name = "精确定位",
-        description = "在部分安卓版本上，获取已保存的Wi-Fi列表需要此权限。",
+        name = "Fine Location",
+        description = "Required on some Android versions to access saved Wi-Fi lists.",
         type = PermissionType.RUNTIME,
         nameStringRes = R.string.permission_name_location,
         descriptionStringRes = R.string.permission_desc_location
@@ -197,7 +197,7 @@ object PermissionManager {
     val SHIZUKU = Permission(
         id = "vflow.permission.SHIZUKU",
         name = "Shizuku",
-        description = "允许应用通过 Shizuku 执行需要更高权限的操作，例如 Shell 命令。",
+        description = "Allows the app to perform elevated operations through Shizuku, such as Shell commands.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_shizuku,
         descriptionStringRes = R.string.permission_desc_shizuku
@@ -206,8 +206,8 @@ object PermissionManager {
     // 定义电池优化白名单权限
     val IGNORE_BATTERY_OPTIMIZATIONS = Permission(
         id = "vflow.permission.IGNORE_BATTERY_OPTIMIZATIONS",
-        name = "后台运行权限",
-        description = "将应用加入电池优化白名单，确保后台触发器（如按键监听）能长时间稳定运行。",
+        name = "Background Run Permission",
+        description = "Add the app to battery optimization whitelist to ensure background triggers (like key listeners) run stably.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_battery,
         descriptionStringRes = R.string.permission_desc_battery
@@ -216,16 +216,16 @@ object PermissionManager {
     // 定义精确闹钟权限
     val EXACT_ALARM = Permission(
         id = "vflow.permission.SCHEDULE_EXACT_ALARM",
-        name = "闹钟和提醒",
-        description = "用于\"定时触发\"功能，确保工作流可以在精确的时间被唤醒和执行。",
+        name = "Alarms and Reminders",
+        description = "Used for \"Time Trigger\" feature to ensure workflows can be awakened and executed at precise times.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_alarm,
         descriptionStringRes = R.string.permission_desc_alarm
     )
     val ROOT = Permission(
         id = "vflow.permission.ROOT",
-        name = "Root 权限",
-        description = "允许应用通过超级用户权限执行底层系统命令。",
+        name = "Root Permission",
+        description = "Allows the app to execute low-level system commands with superuser privileges.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_root,
         descriptionStringRes = R.string.permission_desc_root
@@ -234,8 +234,8 @@ object PermissionManager {
     // 使用情况访问权限
     val USAGE_STATS = Permission(
         id = Manifest.permission.PACKAGE_USAGE_STATS,
-        name = "使用情况访问",
-        description = "允许 vFlow 读取应用的使用统计信息（如使用时长、最后使用时间），提高 Agent 行为准确度。",
+        name = "Usage Access",
+        description = "Allows vFlow to read app usage statistics (like usage duration, last used time) for improved Agent accuracy.",
         type = PermissionType.SPECIAL,
         nameStringRes = R.string.permission_name_usage_stats,
         descriptionStringRes = R.string.permission_desc_usage_stats
@@ -244,8 +244,8 @@ object PermissionManager {
     // 电话状态权限
     val READ_PHONE_STATE = Permission(
         id = Manifest.permission.READ_PHONE_STATE,
-        name = "电话状态",
-        description = "用于监听电话状态变化，以实现电话触发器功能。",
+        name = "Phone State",
+        description = "Used to listen for phone state changes to implement the call trigger feature.",
         type = PermissionType.RUNTIME,
         nameStringRes = R.string.permission_name_read_phone_state,
         descriptionStringRes = R.string.permission_desc_read_phone_state

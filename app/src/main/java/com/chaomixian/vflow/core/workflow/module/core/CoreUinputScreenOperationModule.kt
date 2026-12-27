@@ -43,9 +43,9 @@ class CoreUinputScreenOperationModule : BaseModule() {
 
     override val id = "vflow.core.uinput_screen_operation"
     override val metadata = ActionMetadata(
-        name = "uinput屏幕操作",
+        name = "uinput Screen Operation",
         nameStringRes = R.string.module_vflow_core_uinput_screen_operation_name,
-        description = "通过 vFlow Core 创建 uinput 触摸设备执行点击、长按或滑动，需要 Root 权限。",
+        description = "Create a virtual touch device through vFlow Core and perform tap, long press, or swipe operations via uinput. Root is required.",
         descriptionStringRes = R.string.module_vflow_core_uinput_screen_operation_desc,
         iconRes = R.drawable.rounded_ads_click_24,
         category = "Core (Beta)",
@@ -71,7 +71,7 @@ class CoreUinputScreenOperationModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "operation_type",
-            name = "操作类型",
+            name = "Operation Type",
             staticType = ParameterType.ENUM,
             defaultValue = OP_CLICK,
             options = operationTypeOptions,
@@ -93,7 +93,7 @@ class CoreUinputScreenOperationModule : BaseModule() {
         ),
         InputDefinition(
             id = "target",
-            name = "目标位置/起点",
+            name = "Target Position/Start Point",
             staticType = ParameterType.STRING,
             defaultValue = "500,1000",
             acceptsMagicVariable = true,
@@ -102,7 +102,7 @@ class CoreUinputScreenOperationModule : BaseModule() {
         ),
         InputDefinition(
             id = "target_end",
-            name = "滑动终点",
+            name = "Swipe End Point",
             staticType = ParameterType.STRING,
             defaultValue = "",
             acceptsMagicVariable = true,
@@ -111,7 +111,7 @@ class CoreUinputScreenOperationModule : BaseModule() {
         ),
         InputDefinition(
             id = "duration",
-            name = "持续时间-毫秒",
+            name = "Duration (ms)",
             staticType = ParameterType.NUMBER,
             defaultValue = 0.0,
             acceptsMagicVariable = true,
@@ -123,7 +123,7 @@ class CoreUinputScreenOperationModule : BaseModule() {
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
         OutputDefinition(
             "success",
-            "是否成功",
+            "Success",
             VTypeRegistry.BOOLEAN.id,
             nameStringRes = R.string.output_vflow_core_screen_operation_success_name
         )

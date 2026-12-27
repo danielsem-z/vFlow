@@ -53,9 +53,9 @@ import java.util.UUID
 class CreateActivityModule : BaseBlockModule() {
     override val id = ACTIVITY_START_ID
     override val metadata = ActionMetadata(
-        name = "创建界面",  // Fallback
+        name = "Create Activity",  // Fallback
         nameStringRes = R.string.module_vflow_ui_activity_start_name,
-        description = "开始定义界面布局。",  // Fallback
+        description = "Start defining activity layout.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_activity_start_desc,
         iconRes = R.drawable.rounded_activity_zone_24,
         category = "UI 组件",
@@ -65,8 +65,8 @@ class CreateActivityModule : BaseBlockModule() {
     override val pairingId = ACTIVITY_PAIRING
 
     override fun getInputs() = listOf(
-        InputDefinition("title", "标题", ParameterType.STRING, "用户界面", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_activity_start_title_name),
-        InputDefinition("destroy_on_exit", "退出随即销毁页面", ParameterType.BOOLEAN, true, nameStringRes = R.string.param_vflow_ui_activity_start_destroy_on_exit_name)
+        InputDefinition("title", "Title", ParameterType.STRING, "User Interface", acceptsMagicVariable = true, nameStringRes = R.string.param_vflow_ui_activity_start_title_name),
+        InputDefinition("destroy_on_exit", "Destroy page on exit", ParameterType.BOOLEAN, true, nameStringRes = R.string.param_vflow_ui_activity_start_destroy_on_exit_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep) =
@@ -96,9 +96,9 @@ class CreateActivityModule : BaseBlockModule() {
 class ShowActivityModule : BaseModule() {
     override val id = ACTIVITY_SHOW_ID
     override val metadata = ActionMetadata(
-        name = "显示界面 (事件循环)",  // Fallback
+        name = "Show Activity (Event Loop)",  // Fallback
         nameStringRes = R.string.module_vflow_ui_activity_show_name,
-        description = "界面定义结束，启动界面并开始监听事件。",  // Fallback
+        description = "Activity definition complete, launch activity and start listening for events.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_activity_show_desc,
         iconRes = R.drawable.rounded_play_arrow_24,
         category = "UI 组件",
@@ -111,7 +111,7 @@ class ShowActivityModule : BaseModule() {
 
     override suspend fun execute(context: ExecutionContext, onProgress: suspend (ProgressUpdate) -> Unit): ExecutionResult {
         val sessionId = context.getVariableAsString(KEY_UI_SESSION_ID).ifEmpty {
-            return ExecutionResult.Failure("错误", appContext.getString(R.string.error_vflow_ui_session_missing))
+            return ExecutionResult.Failure("Error", appContext.getString(R.string.error_vflow_ui_session_missing))
         }
 
         // 获取 destroy_on_exit 参数
@@ -166,10 +166,10 @@ class ShowActivityModule : BaseModule() {
             val elements = context.getVariableAsUiElementList(KEY_UI_ELEMENTS_LIST)
                 .takeIf { context.getVariableAsList(KEY_UI_ELEMENTS_LIST) != null }
                 ?: run {
-                return ExecutionResult.Failure("配置错误", appContext.getString(R.string.error_vflow_ui_empty_list))
+                return ExecutionResult.Failure("Configuration Error", appContext.getString(R.string.error_vflow_ui_empty_list))
             }
 
-            val title = VariableResolver.resolve(context.getVariableAsString("title", "界面"), context)
+            val title = VariableResolver.resolve(context.getVariableAsString("title", "Interface"), context)
 
             onProgress(ProgressUpdate(appContext.getString(R.string.msg_vflow_ui_activity_starting)))
 
@@ -226,9 +226,9 @@ class ShowActivityModule : BaseModule() {
 class EndActivityModule : BaseModule() {
     override val id = ACTIVITY_END_ID
     override val metadata = ActionMetadata(
-        name = "结束界面",  // Fallback
+        name = "End Activity",  // Fallback
         nameStringRes = R.string.module_vflow_ui_activity_end_name,
-        description = "界面生命周期结束。",  // Fallback
+        description = "Activity lifecycle end.",  // Fallback
         descriptionStringRes = R.string.module_vflow_ui_activity_end_desc,
         iconRes = R.drawable.rounded_stop_circle_24,
         category = "UI 组件",

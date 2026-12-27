@@ -18,8 +18,8 @@ class BreakLoopModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_break_loop_name,
         descriptionStringRes = R.string.module_vflow_logic_break_loop_desc,
-        name = "跳出循环",  // Fallback
-        description = "立即终止当前循环的执行，并跳转到循环体之后的步骤",  // Fallback
+        name = "Break Loop",  // Fallback
+        description = "Immediately terminate current loop execution and jump to steps after the loop body",  // Fallback
         iconRes = R.drawable.rounded_logout_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -42,13 +42,13 @@ class BreakLoopModule : BaseModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("准备跳出循环..."))
+        onProgress(ProgressUpdate("Preparing to break loop..."))
 
         // 使用 BlockNavigator
         val currentLoopPairingId = BlockNavigator.findCurrentLoopPairingId(context.allSteps, context.currentStepIndex)
         if (currentLoopPairingId == null) {
-            onProgress(ProgressUpdate("无法跳出：当前不在循环中。"))
-            return ExecutionResult.Failure("无效操作", "‘跳出循环’模块必须放置在循环块内。")
+            onProgress(ProgressUpdate("Cannot break: not currently in a loop."))
+            return ExecutionResult.Failure("Invalid operation", "The 'Break loop' module must be inside a loop block.")
         }
 
         return ExecutionResult.Signal(ExecutionSignal.Break)

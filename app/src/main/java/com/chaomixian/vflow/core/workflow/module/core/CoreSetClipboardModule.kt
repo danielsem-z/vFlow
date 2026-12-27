@@ -23,9 +23,9 @@ class CoreSetClipboardModule : BaseModule() {
 
     override val id = "vflow.core.set_clipboard"
     override val metadata = ActionMetadata(
-        name = "设置剪贴板",  // Fallback
+        name = "Set Clipboard",  // Fallback
         nameStringRes = R.string.module_vflow_core_set_clipboard_name,
-        description = "使用 vFlow Core 设置剪贴板内容。",  // Fallback
+        description = "Use vFlow Core to set clipboard content.",  // Fallback
         descriptionStringRes = R.string.module_vflow_core_set_clipboard_desc,
         iconRes = R.drawable.rounded_content_copy_24,
         category = "Core (Beta)",
@@ -45,7 +45,7 @@ class CoreSetClipboardModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "text",
-            name = "文本内容",  // Fallback
+            name = "Text Content",  // Fallback
             nameStringRes = R.string.param_vflow_core_set_clipboard_text_name,
             staticType = ParameterType.STRING,
             defaultValue = "",
@@ -55,8 +55,8 @@ class CoreSetClipboardModule : BaseModule() {
     )
 
     override fun getOutputs(step: ActionStep?): List<OutputDefinition> = listOf(
-        OutputDefinition("success", "是否成功", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_set_clipboard_success_name),
-        OutputDefinition("text", "设置的文本内容", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_core_set_clipboard_text_name)
+        OutputDefinition("success", "Success", VTypeRegistry.BOOLEAN.id, nameStringRes = R.string.output_vflow_core_set_clipboard_success_name),
+        OutputDefinition("text", "Set Text Content", VTypeRegistry.STRING.id, nameStringRes = R.string.output_vflow_core_set_clipboard_text_name)
     )
 
     override fun getSummary(context: Context, step: ActionStep): CharSequence {

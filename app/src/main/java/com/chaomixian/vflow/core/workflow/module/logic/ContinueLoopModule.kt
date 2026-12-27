@@ -18,8 +18,8 @@ class ContinueLoopModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_logic_continue_loop_name,
         descriptionStringRes = R.string.module_vflow_logic_continue_loop_desc,
-        name = "继续循环",  // Fallback
-        description = "跳过当前循环的剩余步骤，直接进入下一次迭代",  // Fallback
+        name = "Continue Loop",  // Fallback
+        description = "Skip remaining steps of current loop and directly enter next iteration",  // Fallback
         iconRes = R.drawable.rounded_skip_next_24,
         category = "逻辑控制",
         categoryId = "logic"
@@ -40,7 +40,7 @@ class ContinueLoopModule : BaseModule() {
         context: ExecutionContext,
         onProgress: suspend (ProgressUpdate) -> Unit
     ): ExecutionResult {
-        onProgress(ProgressUpdate("正在继续下一次循环..."))
+        onProgress(ProgressUpdate("Continuing to next loop iteration..."))
         // 发出 Continue 信号，由执行器处理
         return ExecutionResult.Signal(ExecutionSignal.Continue)
     }

@@ -29,46 +29,46 @@ internal object DeviceMediaSupport {
     fun resolveSaveTarget(rawPath: String, defaultDir: File, defaultFileName: String): SaveTarget {
         val raw = rawPath.trim()
         if (raw.isEmpty()) {
-            return resolveDirectoryTarget(defaultDir, defaultFileName, "默认保存目录")
+            return resolveDirectoryTarget(defaultDir, defaultFileName, "Default save folder")
         }
         if (raw.contains('\u0000')) {
-            return SaveTarget.Invalid("保存路径包含非法字符（NUL）。")
+            return SaveTarget.Invalid("Save path contains an illegal character (NUL).")
         }
         if (raw.startsWith("content://", ignoreCase = true)) {
-            return SaveTarget.Invalid("保存路径仅支持本地文件系统路径，不支持 content:// URI：$raw")
+            return SaveTarget.Invalid("Save path must be a local file path, content:// URIs are not supported: $raw")
         }
 
         val localPath = if (raw.startsWith("file://", ignoreCase = true)) raw.substring(7) else raw
         val path = localPath.trim()
         if (path.isEmpty()) {
-            return SaveTarget.Invalid("保存路径为空。")
+            return SaveTarget.Invalid("Save path is empty.")
         }
 
         val file = File(path)
         if (!file.isAbsolute) {
-            return SaveTarget.Invalid("保存路径必须是绝对路径：$raw")
+            return SaveTarget.Invalid("Save path must be absolute: $raw")
         }
 
         val directoryLike = path.endsWith("/") || path.endsWith(File.separator) || file.isDirectory
         if (directoryLike) {
-            return resolveDirectoryTarget(file, defaultFileName, "保存目录")
+            return resolveDirectoryTarget(file, defaultFileName, "Save folder")
         }
 
         val name = file.name
         if (name.isBlank() || name == "." || name == "..") {
-            return SaveTarget.Invalid("保存路径缺少有效的文件名：$raw")
+            return SaveTarget.Invalid("Save path has no valid file name: $raw")
         }
         val parent = file.parentFile
-            ?: return SaveTarget.Invalid("保存路径必须包含目录：$raw")
+            ?: return SaveTarget.Invalid("Save path must include a folder: $raw")
         if (!ensureDirectory(parent)) {
-            return SaveTarget.Invalid("无法创建保存目录或该路径不是目录：${parent.absolutePath}")
+            return SaveTarget.Invalid("Could not create the save folder, or the path is not a folder: ${parent.absolutePath}")
         }
         return SaveTarget.FileTarget(file)
     }
 
     private fun resolveDirectoryTarget(dir: File, fileName: String, label: String): SaveTarget {
         if (!ensureDirectory(dir)) {
-            return SaveTarget.Invalid("无法创建${label}或该路径不是目录：${dir.absolutePath}")
+            return SaveTarget.Invalid("Could not create${label}or the path is not a folder: ${dir.absolutePath}")
         }
         return SaveTarget.FileTarget(File(dir, fileName))
     }
@@ -121,7 +121,7 @@ internal fun classifyDeviceAccessError(error: Throwable): DeviceAccessErrorKind 
 
 internal object DeviceCaptureMessages {
     const val BACKGROUND_HINT =
-        "Android 9+ 禁止后台应用访问相机/麦克风；请保持 vFlow 在前台，或通过前台服务执行该工作流。"
+        "Android 9+ blocks background camera/microphone access; keep vFlow in the foreground or run this workflow from a foreground service."
 
     fun cameraFailure(
         kind: DeviceAccessErrorKind,
@@ -131,11 +131,11 @@ internal object DeviceCaptureMessages {
         val suffix = detailSuffix(detail)
         return when (kind) {
             DeviceAccessErrorKind.SECURITY ->
-                "相机权限被拒绝或系统禁止访问相机，请检查相机权限。$BACKGROUND_HINT$suffix"
+                "Camera permission denied or camera access blocked by the system, check the camera permission.$BACKGROUND_HINT$suffix"
             DeviceAccessErrorKind.CAMERA_ACCESS ->
-                "无法访问${lensLabel}摄像头，请确认相机权限、相机未被其他应用占用，并且应用在前台。$BACKGROUND_HINT$suffix"
+                "No access${lensLabel}camera; check that the camera permission is granted, no other app is using it, and the app is in the foreground.$BACKGROUND_HINT$suffix"
             DeviceAccessErrorKind.UNKNOWN ->
-                "${lensLabel}摄像头拍照失败，请确认相机权限已授予且应用在前台。$BACKGROUND_HINT$suffix"
+                "${lensLabel}camera failed; check that the camera permission is granted and the app is in the foreground.$BACKGROUND_HINT$suffix"
         }
     }
 
@@ -143,11 +143,11 @@ internal object DeviceCaptureMessages {
         val suffix = detailSuffix(detail)
         return when (kind) {
             DeviceAccessErrorKind.SECURITY ->
-                "麦克风权限被拒绝或系统禁止录音，请检查录音权限。$BACKGROUND_HINT$suffix"
+                "Microphone permission denied or recording blocked by the system, check the recording permission.$BACKGROUND_HINT$suffix"
             DeviceAccessErrorKind.CAMERA_ACCESS ->
-                "系统限制了音频采集访问，请检查录音权限。$BACKGROUND_HINT$suffix"
+                "The system restricted audio capture, check the recording permission.$BACKGROUND_HINT$suffix"
             DeviceAccessErrorKind.UNKNOWN ->
-                "启动录音失败，请确认录音权限已授予且麦克风未被其他应用占用。$BACKGROUND_HINT$suffix"
+                "Failed to start recording; check that the permission is granted and no other app is using the microphone.$BACKGROUND_HINT$suffix"
         }
     }
 

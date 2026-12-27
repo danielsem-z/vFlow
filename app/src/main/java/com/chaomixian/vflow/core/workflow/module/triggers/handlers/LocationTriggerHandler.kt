@@ -121,7 +121,7 @@ class LocationTriggerHandler : ListeningTriggerHandler() {
                 }
             }
         } catch (e: SecurityException) {
-            DebugLogger.e(TAG, "缺少位置权限", e)
+            DebugLogger.e(TAG, "Missing location permission", e)
         } catch (e: Exception) {
             DebugLogger.e(TAG, "启动被动监听失败", e)
         }
@@ -176,7 +176,7 @@ class LocationTriggerHandler : ListeningTriggerHandler() {
                 switchToPassiveListening(context)
             }
         } catch (e: SecurityException) {
-            DebugLogger.e(TAG, "缺少位置权限", e)
+            DebugLogger.e(TAG, "Missing location permission", e)
         } catch (e: Exception) {
             DebugLogger.e(TAG, "启动网络定位失败", e)
         }
@@ -231,7 +231,7 @@ class LocationTriggerHandler : ListeningTriggerHandler() {
                 switchToNetworkListening(context)
             }
         } catch (e: SecurityException) {
-            DebugLogger.e(TAG, "缺少位置权限", e)
+            DebugLogger.e(TAG, "Missing location permission", e)
         } catch (e: Exception) {
             DebugLogger.e(TAG, "启动 GPS 失败", e)
         }

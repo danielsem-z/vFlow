@@ -12,8 +12,8 @@ class ScreenTriggerModule : BaseModule() {
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_trigger_screen_name,
         descriptionStringRes = R.string.module_vflow_trigger_screen_desc,
-        name = "屏幕触发",
-        description = "当屏幕亮起、解锁或熄灭时触发工作流",
+        name = "Screen Trigger",
+        description = "Trigger workflow when the screen turns on, unlocks, or turns off",
         iconRes = R.drawable.rounded_mobile_24,
         category = "触发器",
         categoryId = "trigger"
@@ -30,7 +30,7 @@ class ScreenTriggerModule : BaseModule() {
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition(
             id = "screen_event",
-            name = "触发条件",
+            name = "Trigger Condition",
             nameStringRes = R.string.param_vflow_trigger_screen_event_name,
             staticType = ParameterType.ENUM,
             defaultValue = VALUE_SCREEN_ON,
