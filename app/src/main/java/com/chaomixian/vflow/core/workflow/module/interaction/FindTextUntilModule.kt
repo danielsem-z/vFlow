@@ -3,20 +3,15 @@ package com.chaomixian.vflow.core.workflow.module.interaction
 
 import android.content.ContentValues.TAG
 import android.content.Context
-import android.graphics.Rect
-import android.net.Uri
 import android.view.accessibility.AccessibilityNodeInfo
 import com.chaomixian.vflow.R
 import com.chaomixian.vflow.core.execution.ExecutionContext
 import com.chaomixian.vflow.core.execution.VariableResolver
 import com.chaomixian.vflow.core.logging.DebugLogger
 import com.chaomixian.vflow.core.module.*
-import com.chaomixian.vflow.core.types.VObjectFactory
 import com.chaomixian.vflow.core.types.VTypeRegistry
 import com.chaomixian.vflow.core.types.basic.VBoolean
-import com.chaomixian.vflow.core.types.basic.VNumber
 import com.chaomixian.vflow.core.types.complex.VCoordinate
-import com.chaomixian.vflow.core.types.complex.VImage
 import com.chaomixian.vflow.core.types.complex.VScreenElement
 import com.chaomixian.vflow.core.workflow.model.ActionStep
 import com.chaomixian.vflow.permissions.Permission
@@ -24,11 +19,7 @@ import com.chaomixian.vflow.permissions.PermissionManager
 import com.chaomixian.vflow.services.ServiceStateBus
 import com.chaomixian.vflow.services.ShellManager
 import com.chaomixian.vflow.ui.workflow_editor.PillUtil
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.tasks.await
 import java.util.regex.Pattern
 
 /**
@@ -41,14 +32,13 @@ class FindTextUntilModule : BaseModule() {
         private const val MATCH_REGEX = "regex"
         private const val SEARCH_AUTO = "auto"
         private const val SEARCH_ACCESSIBILITY = "accessibility"
-        private const val SEARCH_OCR = "ocr"
     }
     override val id = "vflow.interaction.find_until"
     override val metadata = ActionMetadata(
         nameStringRes = R.string.module_vflow_interaction_find_until_name,
         descriptionStringRes = R.string.module_vflow_interaction_find_until_desc,
         name = "Find Until",
-        description = "Continuously find text on screen until it appears or timeout. Supports OCR fallback",
+        description = "Continuously find text on screen until it appears or timeout.",
         iconRes = R.drawable.rounded_search_24,
         category = "界面交互",
         categoryId = "interaction"
@@ -60,14 +50,14 @@ class FindTextUntilModule : BaseModule() {
     }
 
     private val matchModeOptions = listOf(MATCH_CONTAINS, MATCH_EXACT, MATCH_REGEX)
-    private val searchModeOptions = listOf(SEARCH_AUTO, SEARCH_ACCESSIBILITY, SEARCH_OCR)
+    private val searchModeOptions = listOf(SEARCH_AUTO, SEARCH_ACCESSIBILITY)
 
     override fun getInputs(): List<InputDefinition> = listOf(
         InputDefinition("targetText", "Target Text", ParameterType.STRING, "", acceptsMagicVariable = true, supportsRichText = true, nameStringRes = R.string.param_vflow_interaction_find_until_target_text_name),
         InputDefinition("matchMode", "匹配模式", ParameterType.ENUM, MATCH_CONTAINS, options = matchModeOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_until_match_contains, R.string.option_vflow_interaction_find_until_match_exact, R.string.option_vflow_interaction_find_until_match_regex), legacyValueMap = mapOf("包含" to MATCH_CONTAINS, "Contains" to MATCH_CONTAINS, "完全匹配" to MATCH_EXACT, "Exact Match" to MATCH_EXACT, "正则" to MATCH_REGEX, "Regex" to MATCH_REGEX), acceptsMagicVariable = false, nameStringRes = R.string.param_vflow_interaction_find_until_match_mode_name),
         InputDefinition("timeout", "Timeout (s)", ParameterType.NUMBER, 10.0, acceptsMagicVariable = true, acceptedMagicVariableTypes = setOf(VTypeRegistry.NUMBER.id), nameStringRes = R.string.param_vflow_interaction_find_until_timeout_name),
 
-        InputDefinition("searchMode", "查找模式", ParameterType.ENUM, SEARCH_AUTO, options = searchModeOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_until_search_auto, R.string.option_vflow_interaction_find_until_search_accessibility, R.string.option_vflow_interaction_find_until_search_ocr), legacyValueMap = mapOf("自动" to SEARCH_AUTO, "Auto" to SEARCH_AUTO, "无障碍" to SEARCH_ACCESSIBILITY, "Accessibility" to SEARCH_ACCESSIBILITY, "OCR" to SEARCH_OCR), acceptsMagicVariable = false, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_until_search_mode_name),
+        InputDefinition("searchMode", "查找模式", ParameterType.ENUM, SEARCH_AUTO, options = searchModeOptions, optionsStringRes = listOf(R.string.option_vflow_interaction_find_until_search_auto, R.string.option_vflow_interaction_find_until_search_accessibility), legacyValueMap = mapOf("自动" to SEARCH_AUTO, "Auto" to SEARCH_AUTO, "无障碍" to SEARCH_ACCESSIBILITY, "Accessibility" to SEARCH_ACCESSIBILITY, "OCR" to SEARCH_AUTO, "ocr" to SEARCH_AUTO), acceptsMagicVariable = false, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_until_search_mode_name),
         InputDefinition("interval", "Polling Interval (ms)", ParameterType.NUMBER, 1000.0, acceptsMagicVariable = true, isFolded = true, nameStringRes = R.string.param_vflow_interaction_find_until_interval_name)
     )
 
@@ -112,7 +102,7 @@ class FindTextUntilModule : BaseModule() {
         }
 
         val service = ServiceStateBus.getAccessibilityService()
-        if (service == null && searchMode != SEARCH_OCR) {
+        if (service == null) {
             return ExecutionResult.Failure(
                 appContext.getString(R.string.error_vflow_interaction_find_until_service_unavailable),
                 appContext.getString(R.string.error_vflow_interaction_find_until_accessibility_required)
@@ -144,10 +134,6 @@ class FindTextUntilModule : BaseModule() {
                         node.recycle()
                     }
                 }
-            }
-
-            if (foundElement == null && (searchMode == SEARCH_AUTO || searchMode == SEARCH_OCR)) {
-                foundElement = performOCR(context, targetText, matchMode)
             }
 
             if (foundElement != null) {
@@ -205,71 +191,9 @@ class FindTextUntilModule : BaseModule() {
         return null
     }
 
-    private suspend fun performOCR(context: ExecutionContext, targetText: String, matchMode: String): VScreenElement? {
-        val captureModule = ModuleRegistry.getModule("vflow.system.capture_screen") ?: return null
-        val tempContext = context.copy(variables = mutableMapOf("mode" to VObjectFactory.from("自动")))
-        val result = captureModule.execute(tempContext) { }
-
-        if (result is ExecutionResult.Success) {
-            val imageVar = result.outputs["image"] as? VImage ?: return null
-            val imageUri = Uri.parse(imageVar.uriString)
-
-            try {
-                val inputImage = InputImage.fromFilePath(context.applicationContext, imageUri)
-                val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
-                val visionText = recognizer.process(inputImage).await()
-                recognizer.close()
-
-                for (block in visionText.textBlocks) {
-                    for (line in block.lines) {
-                        val lineText = line.text
-                        val isMatch = when (matchMode) {
-                            MATCH_EXACT -> lineText == targetText
-                            MATCH_CONTAINS -> lineText.contains(targetText, ignoreCase = true)
-                            MATCH_REGEX -> try { Pattern.compile(targetText).matcher(lineText).find() } catch (e: Exception) { false }
-                            else -> lineText.contains(targetText, ignoreCase = true)
-                        }
-
-                        if (isMatch) {
-                            val rect = line.boundingBox
-                            if (rect != null) {
-                                // OCR 结果不是无障碍节点，创建最小化的 VScreenElement
-                                return VScreenElement(
-                                    bounds = rect,
-                                    text = lineText,
-                                    contentDescription = null,
-                                    allTexts = listOf(lineText),
-                                    viewId = null,
-                                    className = null,
-                                    isClickable = false,
-                                    isEnabled = true,
-                                    isCheckable = false,
-                                    isChecked = false,
-                                    isFocusable = false,
-                                    isFocused = false,
-                                    isScrollable = false,
-                                    isLongClickable = false,
-                                    isSelected = false,
-                                    isEditable = false,
-                                    depth = 0,
-                                    childCount = 0,
-                                    accessibilityId = null
-                                )
-                            }
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                DebugLogger.e(TAG,"OCR失败: ", e)
-            }
-        }
-        return null
-    }
-
     private fun getSearchModeDisplayName(mode: String): String {
         return when (mode) {
             SEARCH_ACCESSIBILITY -> appContext.getString(R.string.option_vflow_interaction_find_until_search_accessibility)
-            SEARCH_OCR -> appContext.getString(R.string.option_vflow_interaction_find_until_search_ocr)
             else -> appContext.getString(R.string.option_vflow_interaction_find_until_search_auto)
         }
     }

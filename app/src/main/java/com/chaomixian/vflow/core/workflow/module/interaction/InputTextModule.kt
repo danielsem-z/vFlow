@@ -14,14 +14,11 @@ import com.chaomixian.vflow.core.logging.LogManager
 import com.chaomixian.vflow.core.module.*
 import com.chaomixian.vflow.core.types.VTypeRegistry
 import com.chaomixian.vflow.core.types.basic.VBoolean
-import com.chaomixian.vflow.core.types.basic.VString
-import com.chaomixian.vflow.core.utils.VFlowImeManager
 import com.chaomixian.vflow.core.workflow.model.ActionStep
 import com.chaomixian.vflow.permissions.Permission
 import com.chaomixian.vflow.permissions.PermissionManager
 import com.chaomixian.vflow.services.ServiceStateBus
 import com.chaomixian.vflow.services.ShellManager
-import com.chaomixian.vflow.services.VFlowIME
 import com.chaomixian.vflow.ui.workflow_editor.PillUtil
 import kotlinx.coroutines.delay
 
@@ -235,39 +232,17 @@ class InputTextModule : BaseModule() {
         }
 
         // 2. Shell 输入 (如果无障碍失败或指定Shell)
-        // 策略2：Shell 输入 (集成 VFlowIME)
         if (!success && (mode == MODE_AUTO || mode == MODE_SHELL)) {
-            onProgress(ProgressUpdate("Trying to input via vFlow IME..."))
-
-            // 映射按键操作到 IME 支持的格式
-            val imeKeyAction = when (actionAfter) {
-                ACTION_ENTER -> VFlowIME.KEY_ACTION_ENTER
-                ACTION_TAB -> VFlowIME.KEY_ACTION_TAB
-                ACTION_NEXT -> VFlowIME.KEY_ACTION_NEXT
-                else -> VFlowIME.KEY_ACTION_NONE
-            }
-
-            // 尝试使用 IME 输入
-            success = VFlowImeManager.inputText(context.applicationContext, text, imeKeyAction)
-
-            if (success) {
-                onProgress(ProgressUpdate("Input via vFlow IME"))
-            } else {
-                // 如果 IME 失败 (例如没权限切换)，回退到 剪贴板+粘贴 方案
-                onProgress(ProgressUpdate("IME mode failed, falling back to clipboard+paste mode..."))
-                success = performClipboardPasteInput(context.applicationContext, text)
-
-                // 如果剪贴板模式成功，仍然需要发送按键
-                if (success && actionAfter != ACTION_NONE) {
-                    performShellKeyAction(context.applicationContext, actionAfter)
-                    onProgress(ProgressUpdate("Key sent"))
-                }
+            success = performClipboardPasteInput(context.applicationContext, text)
+            if (success && actionAfter != ACTION_NONE) {
+                performShellKeyAction(context.applicationContext, actionAfter)
+                onProgress(ProgressUpdate("Key sent"))
             }
 
             if (success) {
                 onProgress(ProgressUpdate("Input complete"))
             } else if (mode == MODE_SHELL) {
-                return ExecutionResult.Failure("Input failed", "Shell command failed, please check Root/Shizuku permissions and input method settings.")
+                return ExecutionResult.Failure("Input failed", "Shell command failed, please check Root/Shizuku permissions.")
             }
         }
 

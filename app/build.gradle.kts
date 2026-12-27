@@ -29,11 +29,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        externalNativeBuild {
-            cmake {
-                arguments += listOf("-DANDROID_STL=c++_shared")
-            }
-        }
     }
 
     signingConfigs {
@@ -112,13 +107,6 @@ android {
         viewBinding = true
         aidl = true           // 启用aidl
         compose = true
-        prefab = true
-    }
-
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-        }
     }
 
     splits {
@@ -166,11 +154,6 @@ dependencies {
     // 扩展图标库
     implementation("androidx.compose.material:material-icons-extended")
 
-    // Markdown 渲染
-    implementation(libs.multiplatform.markdown.renderer.android)
-    implementation(libs.multiplatform.markdown.renderer.m3)
-    implementation(libs.multiplatform.markdown.renderer.code)
-
     // 核心 UI 库
     implementation("androidx.core:core-ktx:1.18.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
@@ -183,19 +166,9 @@ dependencies {
     implementation("io.github.rosemoe:editor")
     implementation("io.github.rosemoe:language-textmate")
 
-    // 导航库
-    implementation("androidx.navigation:navigation-fragment-ktx:2.9.7")
-    implementation("androidx.navigation:navigation-ui-ktx:2.9.7")
-    implementation("androidx.navigation:navigation-compose:2.9.7")
-
-    // SwipeRefreshLayout
-    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0")
-
     // JSON 解析库，用于保存和读取工作流
     implementation("com.google.code.gson:gson:2.13.2")
 
-    // JSON5 解析库，用于解析 gkd 订阅规则
-    implementation("li.songe:json5:0.5.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.10.0")
     // Lua 脚本解释器引擎
     implementation("org.luaj:luaj-jse:3.0.1")
@@ -209,7 +182,6 @@ dependencies {
     // Shizuku API
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
-    implementation(libs.androidx.scenecore)
 
     // 图像处理
     implementation("io.coil-kt:coil:2.7.0")
@@ -225,23 +197,11 @@ dependencies {
 
     // 网络库
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("org.apache.commons:commons-compress:1.27.1")
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.17.1")
 
     // HTML 解析（解析 HTML 模块 / vflow.data.parse_html）
     // HTML parsing (the Parse HTML module / vflow.data.parse_html)
     implementation("org.jsoup:jsoup:1.23.1")
 
-    // Web 服务器
-    implementation("org.nanohttpd:nanohttpd-webserver:2.3.1")
-    implementation("org.nanohttpd:nanohttpd-websocket:2.3.1")
-
-    // Google ML Kit 文本识别库 (中文和英文)
-    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
-    implementation("com.google.mlkit:text-recognition:16.0.1")
-
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
-    implementation("org.bouncycastle:bcprov-jdk18on:1.80")
 
     // OpenCV for image matching
     implementation(libs.opencv)

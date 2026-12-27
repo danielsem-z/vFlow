@@ -35,8 +35,6 @@
     <string name="settings_switch_auto_check_updates_desc">进入设置时自动检查新版本。</string>
     <string name="settings_switch_allow_show_on_lock_screen">允许锁屏显示</string>
     <string name="settings_switch_allow_show_on_lock_screen_desc">允许弹窗等在锁屏界面显示。</string>
-    <string name="settings_switch_api_enabled">启用远程API</string>
-    <string name="settings_switch_api_enabled_desc">允许通过局域网访问和控制工作流</string>
 
 
     <string name="settings_section_debugging">调试</string>
@@ -358,12 +356,6 @@
     <string name="editor_toast_unknown_modules_removed">已自动移除 %d 个未知或已过时的模块。</string>
     <string name="editor_button_stop">停止</string>
     <string name="editor_toast_workflow_saved">工作流已保存</string>
-    <string name="editor_dialog_overwrite_title">覆盖现有步骤？</string>
-    <string name="editor_dialog_overwrite_message">AI 生成了新的工作流步骤。是否要清空当前编辑器的所有步骤并应用新生成的内容？</string>
-    <string name="editor_button_overwrite">覆盖</string>
-    <string name="editor_button_append_to_end">追加到末尾</string>
-    <string name="editor_toast_ai_workflow_applied">已应用 AI 生成的工作流</string>
-    <string name="editor_toast_steps_appended">已追加步骤</string>
 
     <!-- Permission Activity -->
     <string name="permission_toast_shizuku_not_started">Shizuku 未启动，请先启动 Shizuku 服务</string>
@@ -472,33 +464,7 @@
     <string name="overlay_ui_image_copied">图片已复制到剪贴板</string>
     <string name="overlay_ui_copy_image_failed">复制图片失败: %s</string>
     <string name="overlay_ui_workflow_chooser_title">选择要执行的工作流</string>
-    <string name="overlay_ui_speech_notification_content">点击开始语音转文字</string>
-    <string name="overlay_ui_speech_default_title">语音转文字</string>
-    <string name="overlay_ui_speech_placeholder">按住下方按钮开始说话</string>
-    <string name="overlay_ui_speech_status_idle">按住按钮开始录音，松手停止。</string>
-    <string name="overlay_ui_speech_status_idle_offline">本地识别模式：按住按钮开始录音，松手停止。</string>
-    <string name="overlay_ui_speech_status_initializing_local">正在初始化本地 Sherpa-ncnn 引擎…</string>
-    <string name="overlay_ui_speech_status_recording">正在聆听，请继续说话…</string>
-    <string name="overlay_ui_speech_status_processing">正在整理识别结果…</string>
-    <string name="overlay_ui_speech_status_ready">识别完成，可以继续按住补充或直接发送。</string>
-    <string name="overlay_ui_speech_status_no_match">没有识别到有效语音，按住重试。</string>
-    <string name="overlay_ui_speech_status_switched_offline">在线识别失败，已自动切换到本地识别，请重试。</string>
-    <string name="overlay_ui_speech_button_hold">按住说话</string>
-    <string name="overlay_ui_speech_button_release">松开结束</string>
-    <string name="overlay_ui_speech_button_preparing">准备中…</string>
-    <string name="overlay_ui_speech_button_processing">识别中…</string>
-    <string name="overlay_ui_speech_send">发送</string>
-    <string name="overlay_ui_speech_not_available">当前设备不支持语音识别</string>
-    <string name="overlay_ui_sherpa_model_missing">未安装本地 Sherpa-ncnn 模型。请前往 设置 -> 模块配置 -> Sherpa 语音模型 下载或导入模型后重试。</string>
-    <string name="overlay_ui_speech_permission_denied">未授予麦克风权限</string>
-    <string name="overlay_ui_speech_error_audio">录音失败，请检查麦克风</string>
-    <string name="overlay_ui_speech_error_network">网络异常，语音识别失败</string>
-    <string name="overlay_ui_speech_error_busy">语音识别服务忙，请稍后重试</string>
-    <string name="overlay_ui_speech_error_server">语音识别服务异常</string>
-    <string name="overlay_ui_speech_error_timeout">说话超时，请重试</string>
-    <string name="overlay_ui_speech_error_unknown">语音识别失败: %s</string>
     <string name="overlay_ui_speech_offline_pack_missing_title">缺少离线语音包</string>
-    <string name="overlay_ui_speech_offline_pack_missing_message">当前语言未安装离线语音包，请前往系统语音设置下载后重试。</string>
     <string name="pose_trigger_record_button">录制三轴姿态</string>
     <string name="pose_trigger_pose_not_recorded">尚未录制目标姿态</string>
     <string name="pose_trigger_gravity_not_recorded">尚未录制重力加速度，开启后请重新录制</string>
@@ -550,7 +516,6 @@
     <string name="ai_generate">AI 生成</string>
     <string name="editor_more_options">更多选项</string>
     <string name="editor_more_advanced_settings">高级设置</string>
-    <string name="editor_more_ai_generate">AI 生成</string>
     <string name="editor_more_ui_inspector">UI 检查器</string>
     <string name="add_workflow">添加工作流</string>
 
@@ -692,17 +657,6 @@
     <string name="magic_variable_type_notification">通知</string>
     <string name="magic_variable_type_event">事件</string>
     <string name="magic_variable_type_app">应用</string>
-    <string name="ai_generation_requirement_required">请输入需求</string>
-    <string name="ai_generation_api_key_required">请在配置中输入 API Key</string>
-    <string name="ai_generation_generating">AI 正在思考并生成工作流...</string>
-    <string name="ai_generation_invalid_api_key">API Key 无效</string>
-    <string name="ai_generation_failed">生成失败: %1$s</string>
-    <string name="ai_generation_stop_title">停止生成？</string>
-    <string name="ai_generation_stop_message">AI 正在生成中，确定要中断吗？</string>
-    <string name="ai_generation_continue_waiting">继续等待</string>
-    <string name="ai_generation_stop_and_close">停止并关闭</string>
-    <string name="hint_base_url">Base URL</string>
-    <string name="hint_api_key">API Key</string>
     <string name="text_ready">准备就绪</string>
     <string name="text_waiting_data">等待数据...</string>
     <string name="text_select_slot_1">选择插槽 1</string>
@@ -807,8 +761,6 @@
     <string name="text_shortcut_picker_empty">没有读取到可用快捷方式</string>
     <string name="text_shortcut_picker_requires_shell">快捷方式 Picker 需要 Root 或 Shizuku 才能读取系统快捷方式数据</string>
     <string name="text_close">关闭</string>
-    <string name="text_ai_assisted_generation">AI 辅助生成</string>
-    <string name="text_describe_requirements">描述您的需求，AI 将自动为您构建工作流。</string>
     <string name="text_deepseek">DeepSeek</string>
     <string name="text_flags_integer">Flags (整数，多个用 | 分隔)</string>
     <string name="text_openai">OpenAI</string>
@@ -871,7 +823,6 @@
     <string name="help_load_variables_copy">复制模式：从源工作流复制初始值</string>
     <string name="help_no_variables">该工作流中没有命名变量</string>
     <string name="button_clear">清除</string>
-    <string name="label_generate_workflow">生成工作流</string>
     <string name="label_select_action">选择一个动作</string>
     <string name="label_recent_modules">最近使用</string>
     <string name="label_featured_modules">精选模块</string>
@@ -940,7 +891,6 @@
     <string name="text_when_disconnected">断开时</string>
     <string name="hint_model_name">模型名称</string>
     <string name="hint_system_prompt">系统提示词 (System Prompt)</string>
-    <string name="hint_ai_prompt">我想...</string>
     <string name="text_launch_activity">启动活动(Activity)</string>
     <string name="text_send_broadcast">发送广播</string>
     <string name="text_start_service">启动服务(Service)</string>
@@ -1061,10 +1011,6 @@
     <string name="permission_desc_accessibility">实现自动化点击、查找、输入等核心功能所必需的权限。</string>
     <string name="permission_name_notifications">通知权限</string>
     <string name="permission_desc_notifications">用于显示Toast提示、发送任务结果通知等。</string>
-    <string name="permission_name_microphone">麦克风权限</string>
-    <string name="permission_desc_microphone">用于语音转文字等语音输入功能。</string>
-    <string name="permission_name_camera">相机权限</string>
-    <string name="permission_desc_camera">用于拍照等图像采集功能。</string>
     <string name="permission_name_overlay">悬浮窗权限</string>
     <string name="permission_desc_overlay">允许应用在后台执行时显示输入框等窗口，这是实现复杂自动化流程的关键。</string>
     <string name="permission_name_notification_listener">通知使用权</string>
@@ -1073,8 +1019,6 @@
     <string name="permission_desc_notification_policy">允许应用开启、关闭或切换系统免打扰模式。</string>
     <string name="permission_name_storage">文件访问权限</string>
     <string name="permission_desc_storage">允许应用读写 /sdcard/vFlow 下的脚本、资源和日志。无此权限时，执行日志保存在应用内部。</string>
-    <string name="permission_name_sms">短信权限</string>
-    <string name="permission_desc_sms">用于接收和读取短信，以触发相应的工作流。此权限组包含接收、读取短信。</string>
     <string name="permission_name_bluetooth">蓝牙权限</string>
     <string name="permission_desc_bluetooth">用于控制设备的蓝牙开关状态。</string>
     <string name="permission_name_write_settings">修改系统设置</string>
@@ -1288,49 +1232,7 @@
     <string name="key_tester_error">监听出错: %s</string>
 
     <!-- API Settings -->
-    <string name="api_settings_title">远程API设置</string>
-    <string name="api_settings_back">返回</string>
-    <string name="api_settings_server_status">服务器状态</string>
-    <string name="api_settings_status_running">运行中</string>
-    <string name="api_settings_status_stopped">已停止</string>
-    <string name="api_settings_status_error">错误</string>
-    <string name="api_settings_server_url">服务器地址: %s</string>
-    <string name="api_settings_server_config">服务器配置</string>
-    <string name="api_settings_port">端口: %d</string>
-    <string name="api_settings_access_tokens">访问令牌</string>
-    <string name="api_settings_generate_token">生成令牌</string>
-    <string name="api_settings_no_tokens">暂无活跃令牌</string>
-    <string name="api_settings_instructions">使用说明</string>
-    <string name="api_settings_instructions_text">
-1. 启用服务器开关
-2. 访问服务器地址查看API文档
-3. 生成令牌用于身份验证
-4. 在请求头中添加: Authorization: Bearer &lt;令牌&gt;
-
-注意: 请确保设备和Web编辑器在同一网络
-    </string>
     <string name="api_settings_unknown_device">未知设备</string>
-    <string name="api_settings_device_id">设备ID: %s</string>
-    <string name="api_settings_token">令牌: %s</string>
-    <string name="api_settings_expires_at">过期时间: %s</string>
-    <string name="api_settings_revoke_token">撤销令牌</string>
-    <string name="api_settings_port_label">端口:</string>
-    <string name="api_settings_port_hint">8080</string>
-    <string name="api_settings_save">保存</string>
-    <string name="api_settings_cancel">取消</string>
-    <string name="api_settings_device_id_label">设备ID</string>
-    <string name="api_settings_device_name_label">设备名称 (可选)</string>
-    <string name="api_settings_token_generated">令牌已生成</string>
-    <string name="api_settings_token_warning">请保存此令牌，关闭对话框后将无法再次查看</string>
-    <string name="api_settings_generate">生成</string>
-    <string name="api_settings_copy">复制</string>
-    <string name="api_settings_copied">已复制!</string>
-    <string name="api_settings_close">关闭</string>
-    <string name="api_settings_toast_started">远程API已启动</string>
-    <string name="api_settings_toast_start_failed">启动失败，端口可能被占用</string>
-    <string name="api_settings_toast_stopped">远程API已停止</string>
-    <string name="api_settings_label">API管理</string>
-    <string name="api_settings_desc">查看服务器状态和管理访问令牌</string>
     <string name="module_config_section_global_variables">全局变量</string>
     <string name="global_variable_config_title">全局变量</string>
     <string name="global_variable_config_desc">跨工作流共享的持久化全局变量。</string>

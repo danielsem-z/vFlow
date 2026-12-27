@@ -82,24 +82,6 @@ object PermissionManager {
         descriptionStringRes = R.string.permission_desc_notifications
     )
 
-    val MICROPHONE = Permission(
-        id = Manifest.permission.RECORD_AUDIO,
-        name = "Microphone Permission",
-        description = "Used for voice input features such as speech-to-text.",
-        type = PermissionType.RUNTIME,
-        nameStringRes = R.string.permission_name_microphone,
-        descriptionStringRes = R.string.permission_desc_microphone
-    )
-
-    val CAMERA = Permission(
-        id = Manifest.permission.CAMERA,
-        name = "Camera Permission",
-        description = "Used for capturing photos and other image collection features.",
-        type = PermissionType.RUNTIME,
-        nameStringRes = R.string.permission_name_camera,
-        descriptionStringRes = R.string.permission_desc_camera
-    )
-
     // 定义悬浮窗权限
     val OVERLAY = Permission(
         id = "vflow.permission.SYSTEM_ALERT_WINDOW",
@@ -141,18 +123,6 @@ object PermissionManager {
         descriptionStringRes = R.string.permission_desc_storage
     )
 
-
-    // 明确短信权限是一个权限组
-    val SMS = Permission(
-        id = Manifest.permission.RECEIVE_SMS,
-        name = "SMS Permission",
-        description = "Used to receive and read SMS messages to trigger workflows. Includes receive and read SMS permissions.",
-        type = PermissionType.RUNTIME,
-        // 定义此权限对象实际包含的系统权限列表
-        runtimePermissions = listOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.READ_SMS),
-        nameStringRes = R.string.permission_name_sms,
-        descriptionStringRes = R.string.permission_desc_sms
-    )
 
     // 蓝牙权限 (Android 12+)
     val BLUETOOTH = Permission(
@@ -254,8 +224,8 @@ object PermissionManager {
     // 所有已知特殊权限的列表，用于 UI 展示和快速查找
     val allKnownPermissions = listOf(
         CORE, CORE_ROOT,
-        ACCESSIBILITY, NOTIFICATIONS, MICROPHONE, CAMERA, OVERLAY, NOTIFICATION_LISTENER_SERVICE,
-        NOTIFICATION_POLICY, STORAGE, SMS, READ_PHONE_STATE, BLUETOOTH, WRITE_SETTINGS, WRITE_SECURE_SETTINGS, LOCATION, SHIZUKU,
+        ACCESSIBILITY, NOTIFICATIONS, OVERLAY, NOTIFICATION_LISTENER_SERVICE,
+        NOTIFICATION_POLICY, STORAGE, READ_PHONE_STATE, BLUETOOTH, WRITE_SETTINGS, WRITE_SECURE_SETTINGS, LOCATION, SHIZUKU,
         IGNORE_BATTERY_OPTIMIZATIONS, EXACT_ALARM, ROOT, USAGE_STATS
     )
 

@@ -23,8 +23,6 @@
     <string name="module_config_backtap_title">Module Config</string>
     <string name="module_config_backtap_desc">Tap the button below to configure back tap sensitivity and detection parameters</string>
     <string name="module_config_backtap_button">Open Module Config</string>
-    <string name="module_editor_action_open_feishu_config">Open Feishu Config</string>
-    <string name="module_editor_action_configure_sherpa_model">Configure Sherpa Model</string>
     <string name="module_editor_action_configure_app_start_trigger">Configure App Event Detection</string>
     <string name="module_editor_action_configure_voice_trigger">Configure Voice Trigger</string>
     <string name="module_config_section_app_start">App Events</string>
@@ -54,71 +52,10 @@
     <string name="module_config_screen_operation_pointer_style_silent_witch_short">Silent</string>
     <string name="module_config_screen_operation_pointer_preview_desc">Taps, long-presses, and swipes show matching pointer actions.</string>
     <string name="module_config_screen_operation_pointer_credit">Cursor assets from SamToki/Sam-Toki-Mouse-Cursors, licensed under CC BY-NC-SA 3.0.</string>
-    <string name="module_config_section_voice_trigger">Voice Trigger</string>
-    <string name="module_config_voice_trigger_desc">Manage the shared voice trigger template, model, and listening settings.</string>
-    <string name="module_config_voice_trigger_model_ready">Model status: Installed</string>
-    <string name="module_config_voice_trigger_model_missing">Model status: Not installed</string>
-    <string name="module_config_voice_trigger_download_model">Download model</string>
-    <string name="module_config_voice_trigger_delete_model">Delete model</string>
-    <string name="module_config_voice_trigger_open_page">Open model source page</string>
-    <string name="module_config_voice_trigger_status_starting_download">Preparing voice trigger model download…</string>
-    <string name="module_config_voice_trigger_status_downloading">Downloading voice trigger model, %1$s transferred…</string>
-    <string name="module_config_voice_trigger_status_downloading_progress">Downloading voice trigger model, %1$d%% (%2$s / %3$s)</string>
-    <string name="module_config_voice_trigger_status_installed">Voice trigger model installed</string>
-    <string name="module_config_voice_trigger_status_deleted">Voice trigger model deleted</string>
-    <string name="module_config_voice_trigger_status_failed">Voice trigger model operation failed: %1$s</string>
-    <string name="module_config_voice_trigger_audio_source">Recording audio source</string>
-    <string name="module_config_voice_trigger_audio_source_desc">“Voice recognition” is recommended by default. If a device records poorly in the background, try a different source here.</string>
-    <string name="module_config_voice_trigger_audio_source_voice_recognition">Voice recognition</string>
-    <string name="module_config_voice_trigger_audio_source_voice_communication">Voice communication</string>
-    <string name="module_config_voice_trigger_audio_source_mic">Microphone</string>
-    <string name="module_config_voice_trigger_retrigger_cooldown">Retrigger cooldown</string>
-    <string name="module_config_voice_trigger_retrigger_cooldown_value">%1$d ms</string>
-    <string name="module_config_voice_trigger_templates_title">Shared wake phrase templates</string>
-    <string name="module_config_voice_trigger_templates_desc">Record three voice templates.</string>
-    <string name="module_config_voice_trigger_templates_missing">Template status: %1$d/%2$d recorded</string>
-    <string name="module_config_voice_trigger_templates_ready">Template status: %1$d/%2$d recorded</string>
-    <string name="module_config_voice_trigger_record_templates">Record 3 templates</string>
-    <string name="module_config_voice_trigger_delete_templates">Clear templates</string>
-    <string name="module_config_voice_trigger_templates_saved">Voice trigger templates updated</string>
-    <string name="module_config_voice_trigger_templates_deleted">Voice trigger templates cleared</string>
-    <string name="module_config_voice_trigger_similarity_threshold">Match threshold</string>
-    <string name="module_config_voice_trigger_similarity_threshold_value">%1$d%%</string>
-    <string name="module_config_section_sherpa">Sherpa Speech Models</string>
-    <string name="module_config_sherpa_desc">Manage local Sherpa-ncnn speech-to-text models. You can pre-download models, switch mirrors, import a model archive you downloaded manually, or delete installed models.</string>
-    <string name="module_config_sherpa_source_current">Current download source: %1$s</string>
-    <string name="module_config_sherpa_source_direct">GitHub</string>
-    <string name="module_config_sherpa_source_ghproxy_net">ghproxy</string>
-    <string name="module_config_sherpa_source_gh_proxy_com">gh-proxy</string>
-    <string name="module_config_sherpa_import">Import local model</string>
-    <string name="module_config_sherpa_open_page">Open model download page</string>
-    <string name="module_config_sherpa_model_bilingual">Chinese-English bilingual streaming model</string>
-    <string name="module_config_sherpa_model_english">English streaming model</string>
-    <string name="module_config_sherpa_archive_name">Archive: %1$s</string>
-    <string name="module_config_sherpa_model_installed">Installed</string>
-    <string name="module_config_sherpa_model_missing">Not installed</string>
-    <string name="module_config_sherpa_download_model">Download model</string>
-    <string name="module_config_sherpa_delete_model">Delete model</string>
-    <string name="module_config_sherpa_status_starting_download">Preparing download…</string>
-    <string name="module_config_sherpa_status_starting_import">Preparing import…</string>
-    <string name="module_config_sherpa_status_downloading">Downloading model, %1$s transferred…</string>
-    <string name="module_config_sherpa_status_downloading_progress">Downloading model, %1$d%% (%2$s / %3$s)</string>
-    <string name="module_config_sherpa_status_importing">Importing model, %1$s copied…</string>
-    <string name="module_config_sherpa_status_importing_progress">Importing model, %1$d%% (%2$s / %3$s)</string>
-    <string name="module_config_sherpa_status_verifying">Verifying model archive…</string>
-    <string name="module_config_sherpa_status_extracting">Extracting model archive…</string>
-    <string name="module_config_sherpa_status_installed">Installed: %1$s</string>
-    <string name="module_config_sherpa_status_deleted">Deleted: %1$s</string>
-    <string name="module_config_sherpa_status_failed">Sherpa model operation failed: %1$s</string>
-    <string name="module_config_section_feishu">Feishu</string>
     <string name="module_config_section_network">Network</string>
     <string name="module_config_network_proxy">Custom Proxy</string>
     <string name="module_config_network_proxy_hint">host:port or socks5://host:port</string>
     <string name="module_config_network_proxy_desc">When set, all network modules send requests through this proxy. Leave empty to disable the proxy.</string>
-    <string name="module_config_feishu_app_id">App ID</string>
-    <string name="module_config_feishu_app_id_hint">Enter the app_id of your Feishu custom app</string>
-    <string name="module_config_feishu_app_secret">App Secret</string>
-    <string name="module_config_feishu_app_secret_hint">Enter the app_secret of your Feishu custom app</string>
     <string name="module_config_feishu_user_auth_code">User Authorization Code</string>
     <string name="module_config_feishu_user_auth_code_hint">Enter the latest OAuth authorization code to exchange a user_access_token on first user-mode send</string>
     <string name="module_config_feishu_user_redirect_uri">Redirect URI (Optional)</string>
@@ -129,16 +66,6 @@
     <string name="module_config_feishu_user_scope_hint">Optional space-separated scope list used to narrow user_access_token permissions</string>
     <string name="module_config_feishu_access_token">Access Token</string>
     <string name="module_config_feishu_access_token_hint">Paste the shared token used by Feishu modules</string>
-    <string name="module_config_feishu_desc">Feishu modules automatically fetch and cache both app_access_token and tenant_access_token with the App ID and App Secret. Cached tokens are reused until they expire, then refreshed automatically.</string>
-    <string name="module_config_feishu_user_auth_title">User Authentication</string>
-    <string name="module_config_feishu_user_redirect_label">Fixed Redirect URI</string>
-    <string name="module_config_feishu_user_redirect_note">If Feishu says the redirect URI is not configured, add the address above once in the developer console under Security Settings -> Redirect URL.</string>
-    <string name="module_config_feishu_user_auth_start">Start Authentication</string>
-    <string name="module_config_feishu_user_auth_restart">Re-authenticate</string>
-    <string name="module_config_feishu_user_auth_in_progress">Authenticating...</string>
-    <string name="module_config_feishu_user_auth_copy_redirect">Copy Redirect URI</string>
-    <string name="module_config_feishu_user_auth_clear">Clear User Authentication</string>
-    <string name="module_config_feishu_user_desc">Tap Start Authentication to jump to Feishu. After approval, the app automatically caches user_access_token; if offline_access is enabled and refresh is allowed, it also caches refresh_token.</string>
     <string name="module_config_section_chat_llm">Chat API Config</string>
     <string name="module_config_chat_llm_desc">These presets power ChatScreen. Save multiple providers, model names, API keys, base URLs, and system prompts, then choose a default preset for new conversations.</string>
     <string name="module_config_chat_saved_presets">Saved presets</string>
@@ -171,24 +98,8 @@
     <string name="module_config_chat_set_default">Set default</string>
     <string name="module_config_chat_usage_tip">After saving, the model menu in the upper-left corner of ChatScreen reads these presets immediately. New conversations use the preset marked as default.</string>
     <string name="module_config_chat_validation_tip">Enter at least a model name and base URL. Providers that require authentication must also include an API key.</string>
-    <string name="voice_trigger_record_title">Record Voice Templates</string>
-    <string name="voice_trigger_record_status_ready">Ready to record three voice templates</string>
-    <string name="voice_trigger_record_status_recording">Recording template %1$d…</string>
-    <string name="voice_trigger_record_hint_ready">Use the three buttons below to finish all three recordings.</string>
-    <string name="voice_trigger_record_hint_recording">Say the same short phrase clearly. Recording stops automatically after one complete speech segment is detected.</string>
-    <string name="voice_trigger_record_tip">Try to keep your speaking style and surrounding noise similar between recordings. You can adjust the audio source in Module Config -> Voice Trigger.</string>
-    <string name="voice_trigger_record_step_label">Record template %1$d</string>
-    <string name="voice_trigger_record_step_recording">Recording…</string>
-    <string name="voice_trigger_record_step_done">Recorded</string>
-    <string name="voice_trigger_record_failed">The captured speech was too weak or too short. Please try again.</string>
-    <string name="voice_trigger_model_missing_prompt">The voice trigger model is not downloaded yet. Please download it first in Module Config -> Voice Trigger.</string>
-    <string name="voice_trigger_templates_ready">Recorded 3/3 templates</string>
-    <string name="voice_trigger_templates_progress">Recorded %1$d/%2$d templates</string>
     <string name="voice_trigger_editor_global_template_hint">Open Module Config to review and adjust voice trigger settings.</string>
     <string name="voice_trigger_open_module_config">Open module config</string>
-    <string name="voice_trigger_service_notification_channel_name">Voice Trigger Listening</string>
-    <string name="voice_trigger_service_notification_title">vFlow Voice Trigger</string>
-    <string name="voice_trigger_service_notification_text">Listening for voice triggers in the background...</string>
     <string name="param_vflow_network_module_proxy_mode_name">Proxy mode</string>
     <string name="option_vflow_network_module_proxy_mode_follow_global">Follow global</string>
     <string name="option_vflow_network_module_proxy_mode_manual">Manual</string>
@@ -403,38 +314,9 @@
     <string name="option_vflow_data_input_type_date">Date</string>
 
     <!-- vflow.device.speech_to_text -->
-    <string name="module_vflow_device_speech_to_text_name">Speech to Text</string>
-    <string name="module_vflow_device_speech_to_text_desc">Show a hold-to-talk overlay and transcribe speech to text in real time.</string>
-    <string name="param_vflow_device_speech_to_text_prompt_name">Prompt</string>
-    <string name="param_vflow_device_speech_to_text_prompt_default">Hold to talk</string>
-    <string name="param_vflow_device_speech_to_text_engine_name">Recognition Engine</string>
-    <string name="param_vflow_device_speech_to_text_language_name">Language</string>
-    <string name="param_vflow_device_speech_to_text_prefer_offline_name">Offline Recognition</string>
-    <string name="param_vflow_device_speech_to_text_auto_start_name">Auto Start</string>
-    <string name="param_vflow_device_speech_to_text_auto_send_name">Auto Send</string>
-    <string name="output_vflow_device_speech_to_text_text_name">Transcript</string>
-    <string name="summary_vflow_device_speech_to_text_prefix">Speech to text, prompt is</string>
-    <string name="error_vflow_device_speech_to_text_service_missing">Service missing</string>
-    <string name="error_vflow_device_speech_to_text_user_cancelled">User cancelled</string>
-    <string name="error_vflow_device_speech_to_text_failed">Speech recognition failed</string>
-    <string name="error_vflow_device_speech_to_text_empty">No valid speech content was captured</string>
-    <string name="msg_vflow_device_speech_to_text_waiting">Waiting for speech input...</string>
-    <string name="msg_vflow_device_speech_to_text_received">Speech recognition result received</string>
-    <string name="option_vflow_device_speech_to_text_engine_system">System Speech Recognizer</string>
-    <string name="option_vflow_device_speech_to_text_engine_sherpa_ncnn">Local Sherpa-ncnn</string>
 
     <!-- vflow.trigger.voice_template -->
-    <string name="module_vflow_trigger_voice_template_name">Voice Trigger</string>
-    <string name="module_vflow_trigger_voice_template_desc">Use the shared 3-recording template from Module Config and keep listening in the background for similar speech segments.</string>
     <string name="param_vflow_trigger_voice_template_templates_name">Shared voice template</string>
-    <string name="output_vflow_trigger_voice_template_similarity_name">Similarity</string>
-    <string name="output_vflow_trigger_voice_template_segment_duration_name">Speech duration</string>
-    <string name="output_vflow_trigger_voice_template_hit_count_name">Matched template count</string>
-    <string name="summary_vflow_trigger_voice_template_prefix">Voice trigger</string>
-    <string name="summary_vflow_trigger_voice_template_not_recorded">The shared voice templates in Module Config have not been recorded yet</string>
-    <string name="summary_vflow_trigger_voice_template_templates_ready">Shared templates ready</string>
-    <string name="summary_vflow_trigger_voice_template_ready">%1$s · %2$s</string>
-    <string name="msg_vflow_trigger_voice_template_triggered">Voice trigger fired</string>
 
     <!-- vflow.device.click -->
     <string name="module_vflow_device_click_name">Click</string>
@@ -805,35 +687,8 @@
     <string name="summary_vflow_trigger_element_suffix"> appears</string>
 
     <!-- vflow.trigger.gkd -->
-    <string name="module_vflow_trigger_gkd_name">GKD Subscription Trigger</string>
-    <string name="module_vflow_trigger_gkd_desc">Parse GKD format subscription rules and trigger workflow</string>
-    <string name="summary_vflow_trigger_gkd_prefix">When matching </string>
-    <string name="summary_vflow_trigger_gkd_suffix"> rule</string>
 
     <!-- vflow.trigger.sms -->
-    <string name="module_vflow_trigger_sms_name">SMS Trigger</string>
-    <string name="module_vflow_trigger_sms_desc">Trigger workflow when SMS meeting specific criteria is received</string>
-    <string name="param_vflow_trigger_sms_sender_filter_type_name">Sender Condition</string>
-    <string name="param_vflow_trigger_sms_sender_filter_value_name">Sender Value</string>
-    <string name="param_vflow_trigger_sms_content_filter_type_name">Content Condition</string>
-    <string name="param_vflow_trigger_sms_content_filter_value_name">Content Value</string>
-    <string name="output_vflow_trigger_sms_sender_number_name">Sender Number</string>
-    <string name="output_vflow_trigger_sms_message_content_name">Message Content</string>
-    <string name="output_vflow_trigger_sms_verification_code_name">Verification Code</string>
-    <string name="summary_vflow_trigger_sms_prefix">When receiving SMS from </string>
-    <string name="summary_vflow_trigger_sms_middle"> with content </string>
-    <string name="summary_vflow_trigger_sms_suffix">When receiving an SMS from</string>
-    <string name="summary_vflow_trigger_sms_is_code">is verification code</string>
-    <string name="msg_vflow_trigger_sms_received">SMS received</string>
-    <string name="option_vflow_trigger_sms_sender_any">Any Number</string>
-    <string name="option_vflow_trigger_sms_sender_contains">Number Contains</string>
-    <string name="option_vflow_trigger_sms_sender_not_contains">Number Not Contains</string>
-    <string name="option_vflow_trigger_sms_sender_regex">Regex Match</string>
-    <string name="option_vflow_trigger_sms_content_any">Any Content</string>
-    <string name="option_vflow_trigger_sms_content_code">Detect Verification Code</string>
-    <string name="option_vflow_trigger_sms_content_contains">Content Contains</string>
-    <string name="option_vflow_trigger_sms_content_not_contains">Content Not Contains</string>
-    <string name="option_vflow_trigger_sms_content_regex">Regex Match</string>
 
     <!-- vflow.trigger.call -->
     <string name="module_vflow_trigger_call_name">Call Trigger</string>
@@ -1174,7 +1029,7 @@
 
     <!-- vflow.data.hash -->
     <string name="module_vflow_data_hash_name">Hash</string>
-    <string name="module_vflow_data_hash_desc">Calculate text hashes with MD5, SHA, SM3 and other algorithms</string>
+    <string name="module_vflow_data_hash_desc">Calculate text hashes with MD5 and SHA</string>
     <string name="param_vflow_data_hash_algorithm_name">Algorithm</string>
     <string name="param_vflow_data_hash_source_text_name">Source Text</string>
     <string name="param_vflow_data_hash_input_encoding_name">Input Encoding</string>
@@ -1187,7 +1042,6 @@
     <string name="option_vflow_data_hash_sha256">SHA-256</string>
     <string name="option_vflow_data_hash_sha384">SHA-384</string>
     <string name="option_vflow_data_hash_sha512">SHA-512</string>
-    <string name="option_vflow_data_hash_sm3">SM3</string>
 
     <!-- vflow.data.url_codec -->
     <string name="module_vflow_data_url_codec_name">URL Encode/Decode</string>
@@ -1197,25 +1051,12 @@
     <string name="param_vflow_data_url_codec_charset_name">Charset</string>
 
     <!-- vflow.data.aes -->
-    <string name="module_vflow_data_aes_name">AES Encrypt/Decrypt</string>
-    <string name="module_vflow_data_aes_desc">Encrypt or decrypt text using AES</string>
-    <string name="summary_vflow_data_aes_prefix">AES </string>
 
     <!-- vflow.data.des -->
-    <string name="module_vflow_data_des_name">DES Encrypt/Decrypt</string>
-    <string name="module_vflow_data_des_desc">Encrypt or decrypt text using DES</string>
-    <string name="summary_vflow_data_des_prefix">DES </string>
 
     <!-- vflow.data.rc4 -->
-    <string name="module_vflow_data_rc4_name">RC4 Encrypt/Decrypt</string>
-    <string name="module_vflow_data_rc4_desc">Encrypt or decrypt text using RC4</string>
-    <string name="summary_vflow_data_rc4_prefix">RC4 </string>
-    <string name="error_vflow_data_rc4_failed">RC4 processing failed</string>
 
     <!-- vflow.data.sm4 -->
-    <string name="module_vflow_data_sm4_name">SM4 Encrypt/Decrypt</string>
-    <string name="module_vflow_data_sm4_desc">Encrypt or decrypt text using SM4</string>
-    <string name="summary_vflow_data_sm4_prefix">SM4 </string>
 
     <!-- vflow.data.parse_json -->
     <string name="module_vflow_data_parse_json_name">Parse JSON</string>
@@ -1474,83 +1315,10 @@
     <string name="hint_vflow_network_telegram_push_thread_id">Optional, used for forum topic messages</string>
 
     <!-- vflow.feishu.send_message -->
-    <string name="module_vflow_feishu_send_message_name">Send Feishu Message</string>
-    <string name="module_vflow_feishu_send_message_desc">Send Feishu messages to users or chats as either the app or an authorized user</string>
-    <string name="param_vflow_feishu_send_message_auth_mode_name">Send As</string>
-    <string name="param_vflow_feishu_send_message_receive_id_type_name">Recipient Type</string>
-    <string name="param_vflow_feishu_send_message_receive_id_name">Recipient ID</string>
-    <string name="param_vflow_feishu_send_message_msg_type_name">Message Type</string>
-    <string name="param_vflow_feishu_send_message_text_name">Text Content</string>
-    <string name="param_vflow_feishu_send_message_content_json_name">Message Content JSON</string>
-    <string name="param_vflow_feishu_send_message_uuid_name">UUID (Optional)</string>
-    <string name="param_vflow_feishu_send_message_timeout_name">Timeout (Seconds)</string>
-    <string name="output_vflow_feishu_send_message_message_id_name">Message ID</string>
-    <string name="output_vflow_feishu_send_message_root_id_name">Root Message ID</string>
-    <string name="output_vflow_feishu_send_message_parent_id_name">Parent Message ID</string>
-    <string name="output_vflow_feishu_send_message_thread_id_name">Thread ID</string>
-    <string name="output_vflow_feishu_send_message_chat_id_name">Chat ID</string>
-    <string name="output_vflow_feishu_send_message_msg_type_name">Message Type</string>
-    <string name="output_vflow_feishu_send_message_create_time_name">Create Time</string>
-    <string name="output_vflow_feishu_send_message_code_name">Response Code</string>
-    <string name="output_vflow_feishu_send_message_msg_name">Response Message</string>
-    <string name="output_vflow_feishu_send_message_error_name">Error Message</string>
-    <string name="option_vflow_feishu_send_message_auth_mode_tenant">App Identity</string>
-    <string name="option_vflow_feishu_send_message_auth_mode_user">User Identity</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_open_id">open_id</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_union_id">union_id</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_user_id">user_id</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_email">email</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_chat_id">chat_id</string>
-    <string name="option_vflow_feishu_send_message_msg_type_text">text</string>
-    <string name="option_vflow_feishu_send_message_msg_type_post">post</string>
-    <string name="option_vflow_feishu_send_message_msg_type_image">image</string>
-    <string name="option_vflow_feishu_send_message_msg_type_file">file</string>
-    <string name="option_vflow_feishu_send_message_msg_type_audio">audio</string>
-    <string name="option_vflow_feishu_send_message_msg_type_media">media</string>
-    <string name="option_vflow_feishu_send_message_msg_type_sticker">sticker</string>
-    <string name="option_vflow_feishu_send_message_msg_type_interactive">interactive</string>
-    <string name="option_vflow_feishu_send_message_msg_type_share_chat">share_chat</string>
-    <string name="option_vflow_feishu_send_message_msg_type_share_user">share_user</string>
-    <string name="option_vflow_feishu_send_message_msg_type_system">system</string>
-    <string name="hint_vflow_feishu_send_message_receive_id">User open_id / user_id / email or chat_id</string>
-    <string name="hint_vflow_feishu_send_message_text">Used when sending text messages</string>
-    <string name="hint_vflow_feishu_send_message_content_json">Pass the JSON object used as Feishu content for non-text messages</string>
-    <string name="hint_vflow_feishu_send_message_uuid">Optional idempotency UUID</string>
 
     <!-- vflow.feishu.get_message_history -->
-    <string name="module_vflow_feishu_get_message_history_name">Get Feishu Message History</string>
-    <string name="module_vflow_feishu_get_message_history_desc">Get historical messages from a Feishu chat or thread</string>
-    <string name="param_vflow_feishu_get_message_history_container_id_type_name">Container Type</string>
-    <string name="param_vflow_feishu_get_message_history_container_id_name">Container ID</string>
-    <string name="param_vflow_feishu_get_message_history_start_time_name">Start Time</string>
-    <string name="param_vflow_feishu_get_message_history_end_time_name">End Time</string>
-    <string name="param_vflow_feishu_get_message_history_sort_type_name">Sort Type</string>
-    <string name="param_vflow_feishu_get_message_history_page_size_name">Page Size</string>
-    <string name="param_vflow_feishu_get_message_history_page_token_name">Page Token</string>
-    <string name="param_vflow_feishu_get_message_history_timeout_name">Timeout (Seconds)</string>
-    <string name="output_vflow_feishu_get_message_history_messages_name">Messages</string>
-    <string name="output_vflow_feishu_get_message_history_first_message_name">First Message</string>
-    <string name="output_vflow_feishu_get_message_history_count_name">Message Count</string>
-    <string name="output_vflow_feishu_get_message_history_has_more_name">Has More</string>
-    <string name="output_vflow_feishu_get_message_history_page_token_name">Next Page Token</string>
-    <string name="output_vflow_feishu_get_message_history_messages_json_name">Raw Messages JSON</string>
-    <string name="output_vflow_feishu_get_message_history_latest_message_text_name">Latest Message Text</string>
-    <string name="output_vflow_feishu_get_message_history_message_texts_name">Message Text List</string>
-    <string name="output_vflow_feishu_get_message_history_code_name">Response Code</string>
-    <string name="output_vflow_feishu_get_message_history_msg_name">Response Message</string>
-    <string name="output_vflow_feishu_get_message_history_error_name">Error Message</string>
-    <string name="option_vflow_feishu_get_message_history_container_id_type_chat">Chat (chat)</string>
-    <string name="option_vflow_feishu_get_message_history_container_id_type_thread">Thread (thread)</string>
-    <string name="option_vflow_feishu_get_message_history_sort_type_asc">Create time ascending</string>
-    <string name="option_vflow_feishu_get_message_history_sort_type_desc">Create time descending</string>
-    <string name="hint_vflow_feishu_get_message_history_container_id">chat_id or thread_id</string>
-    <string name="hint_vflow_feishu_get_message_history_start_time">Unix timestamp in seconds, chat only</string>
-    <string name="hint_vflow_feishu_get_message_history_end_time">Unix timestamp in seconds, chat only</string>
-    <string name="hint_vflow_feishu_get_message_history_page_token">Leave empty to start from the first page</string>
 
     <!-- vflow.network.feishu_upload -->
-    <string name="module_vflow_network_feishu_upload_name">Feishu Upload Media</string>
-    <string name="module_vflow_network_feishu_upload_desc">Upload files to Feishu cloud documents</string>
 
     <!-- vflow.device.send_key_event -->
     <string name="module_vflow_device_send_key_event_name">Global Action</string>
@@ -1579,24 +1347,8 @@
     <string name="option_vflow_file_apply_mask_shape_rounded_rect">Rounded Rectangle</string>
 
     <!-- vflow.ai.autoglm -->
-    <string name="module_vflow_ai_autoglm_name">AutoGLM Agent</string>
-    <string name="module_vflow_ai_autoglm_desc">Replicate AutoGLM project. Execute complex mobile operation tasks based on Chain of Thought (CoT) and custom instruction protocols</string>
 
     <!-- vflow.ai.agent -->
-    <string name="module_vflow_ai_agent_name">AI Agent</string>
-    <string name="module_vflow_ai_agent_desc">Fully autonomous AI assistant. Understands screen content based on vision and UI structure to automatically complete tasks</string>
-    <string name="param_vflow_ai_agent_provider_name">Provider</string>
-    <string name="param_vflow_ai_agent_display_mode_name">Execution Environment</string>
-    <string name="param_vflow_ai_agent_base_url_name">Base URL</string>
-    <string name="param_vflow_ai_agent_api_key_name">API Key</string>
-    <string name="param_vflow_ai_agent_model_name">Model</string>
-    <string name="param_vflow_ai_agent_tools_name">Tool Configuration</string>
-    <string name="output_vflow_ai_agent_result_name">Final Result</string>
-    <string name="output_vflow_ai_agent_success_name">Success</string>
-    <string name="option_vflow_ai_agent_provider_dashscope">Alibaba Cloud Bailian</string>
-    <string name="option_vflow_ai_agent_provider_zhipu">Zhipu</string>
-    <string name="option_vflow_ai_agent_display_mode_main">Main Screen</string>
-    <string name="option_vflow_ai_agent_display_mode_virtual">Virtual Screen (Background)</string>
 
     <!-- vflow.interaction.find_image -->
     <string name="module_vflow_interaction_find_image_name">Find Image</string>
@@ -1617,37 +1369,6 @@
     <string name="hint_vflow_interaction_find_image_screenshot_uri">Leave empty to use auto screenshot, or connect an image variable</string>
 
     <!-- vflow.interaction.ocr -->
-    <string name="module_vflow_interaction_ocr_name">OCR</string>
-    <string name="module_vflow_interaction_ocr_desc">Recognize text in image, or find coordinates of specified text</string>
-    <string name="param_vflow_interaction_ocr_image_name">Input Image</string>
-    <string name="param_vflow_interaction_ocr_engine_name">Recognition Engine</string>
-    <string name="param_vflow_interaction_ocr_engine_opt_ml_kit">ML Kit</string>
-    <string name="param_vflow_interaction_ocr_engine_opt_pp_ocr_v5">PP-OCRv5</string>
-    <string name="param_vflow_interaction_ocr_mode_name">Mode</string>
-    <string name="param_vflow_interaction_ocr_mode_opt_recognize">Recognize Full Text</string>
-    <string name="param_vflow_interaction_ocr_mode_opt_find">Find Text</string>
-    <string name="param_vflow_interaction_ocr_target_text_name">Target Text</string>
-    <string name="param_vflow_interaction_ocr_target_text_hint">Text to find</string>
-    <string name="param_vflow_interaction_ocr_language_name">Recognition Language</string>
-    <string name="param_vflow_interaction_ocr_language_opt_mixed">Chinese &amp; English</string>
-    <string name="param_vflow_interaction_ocr_language_opt_chinese">Chinese</string>
-    <string name="param_vflow_interaction_ocr_language_opt_english">English</string>
-    <string name="param_vflow_interaction_ocr_search_strategy_name">Search Strategy</string>
-    <string name="param_vflow_interaction_ocr_search_strategy_opt_default">Default (Top to Bottom)</string>
-    <string name="param_vflow_interaction_ocr_search_strategy_opt_center">Closest to Center</string>
-    <string name="param_vflow_interaction_ocr_search_strategy_opt_confidence">Highest Confidence</string>
-    <string name="param_vflow_interaction_ocr_region_name">Recognition Region (Optional)</string>
-    <string name="param_vflow_interaction_ocr_region_hint">Leave empty for full screen</string>
-    <string name="output_vflow_interaction_ocr_success_name">Success</string>
-    <string name="output_vflow_interaction_ocr_full_text_name">Recognized Text</string>
-    <string name="output_vflow_interaction_ocr_text_list_name">Text List</string>
-    <string name="output_vflow_interaction_ocr_structured_json_name">Structured JSON</string>
-    <string name="output_vflow_interaction_ocr_found_name">Found</string>
-    <string name="output_vflow_interaction_ocr_count_name">Count</string>
-    <string name="output_vflow_interaction_ocr_first_match_name">First Match (Region)</string>
-    <string name="output_vflow_interaction_ocr_first_center_name">First Match (Center)</string>
-    <string name="output_vflow_interaction_ocr_all_matches_name">All Matches (Region List)</string>
-    <string name="output_vflow_interaction_ocr_all_centers_name">All Matches (Center List)</string>
 
     <!-- vflow.interaction.screen_operation -->
     <string name="module_vflow_interaction_screen_operation_name">Screen Operation</string>
@@ -1683,7 +1404,6 @@
     <string name="option_vflow_interaction_find_until_match_regex">Regex</string>
     <string name="option_vflow_interaction_find_until_search_auto">Auto</string>
     <string name="option_vflow_interaction_find_until_search_accessibility">Accessibility</string>
-    <string name="option_vflow_interaction_find_until_search_ocr">OCR</string>
 
     <!-- vflow.interaction.ui_selector -->
     <string name="module_vflow_interaction_ui_selector_name">UI Selector</string>
@@ -1711,8 +1431,6 @@
     <string name="summary_vflow_snippet_find_until">Find until appears</string>
 
     <!-- vflow.ai.completion -->
-    <string name="module_vflow_ai_completion_desc">Call LLM API (OpenAI/DeepSeek) for intelligent conversation.</string>
-    <string name="module_vflow_ai_completion_name">AI Chat</string>
     <string name="param_vflow_ai_completion_api_key_name">API Key</string>
     <string name="param_vflow_ai_completion_base_url_name">Base URL</string>
     <string name="param_vflow_ai_completion_model_name">Model</string>
@@ -1721,8 +1439,6 @@
     <string name="param_vflow_ai_completion_show_advanced_name">Show Advanced</string>
     <string name="param_vflow_ai_completion_system_prompt_name">System Prompt</string>
     <string name="param_vflow_ai_completion_temperature_name">Temperature</string>
-    <string name="output_vflow_ai_completion_result_name">Response Content</string>
-    <string name="output_vflow_ai_completion_success_name">Success</string>
     <string name="summary_vflow_ai_completion_request"> request</string>
     <string name="summary_vflow_ai_completion_send">Send request to </string>
     <string name="summary_vflow_ai_completion_with"> Send to $provider: </string>
@@ -1736,9 +1452,6 @@
     <string name="error_vflow_ai_completion_request_failed">Request Failed</string>
     <string name="error_vflow_ai_completion_server_returned">Server returned empty content</string>
     <string name="msg_vflow_ai_completion_thinking">Thinking (%s)...</string>
-    <string name="option_vflow_ai_completion_provider_custom">Custom</string>
-    <string name="option_vflow_ai_completion_provider_deepseek">DeepSeek</string>
-    <string name="option_vflow_ai_completion_provider_openai">OpenAI</string>
 
     <!-- vflow.system.capture_screen -->
     <string name="module_vflow_system_capture_screen_desc">Capture current screen content.</string>
@@ -1923,27 +1636,6 @@
     <string name="option_vflow_interaction_find_element_selection_top">Closest to Top</string>
 
     <!-- vflow.interaction.operit -->
-    <string name="module_vflow_interaction_operit_desc">Interact with Operit AI assistant: send messages or trigger workflows.</string>
-    <string name="module_vflow_interaction_operit_name">Operit Interaction</string>
-    <string name="param_vflow_interaction_operit_auto_exit_after_ms_name">Auto Exit Time (ms)</string>
-    <string name="param_vflow_interaction_operit_chat_id_name">Chat ID</string>
-    <string name="param_vflow_interaction_operit_create_new_chat_name">Create New Chat</string>
-    <string name="param_vflow_interaction_operit_group_name">Group Name</string>
-    <string name="param_vflow_interaction_operit_message_name">Message Content</string>
-    <string name="param_vflow_interaction_operit_mode_name">Interaction Mode</string>
-    <string name="param_vflow_interaction_operit_request_id_name">Request ID</string>
-    <string name="param_vflow_interaction_operit_show_floating_name">Show Float Window</string>
-    <string name="param_vflow_interaction_operit_stop_after_name">Stop After Execution</string>
-    <string name="param_vflow_interaction_operit_timeout_ms_name">Timeout (ms)</string>
-    <string name="param_vflow_interaction_operit_wait_for_result_name">Wait for Result</string>
-    <string name="param_vflow_interaction_operit_workflow_action_name">Workflow Action</string>
-    <string name="param_vflow_interaction_operit_workflow_extras_name">Workflow Parameters</string>
-    <string name="output_vflow_interaction_operit_ai_response_name">AI Response</string>
-    <string name="output_vflow_interaction_operit_chat_id_name">Chat ID</string>
-    <string name="output_vflow_interaction_operit_error_name">Error Message</string>
-    <string name="output_vflow_interaction_operit_success_name">Success</string>
-    <string name="summary_vflow_interaction_operit_send">Send message to Operit</string>
-    <string name="summary_vflow_interaction_operit_trigger">Trigger Operit workflow </string>
     <string name="error_vflow_interaction_operit_action_empty">Workflow Action cannot be empty</string>
     <string name="error_vflow_interaction_operit_broadcast_failed">Broadcast send failed: %s</string>
     <string name="error_vflow_interaction_operit_error">Operit returned error</string>
@@ -1955,8 +1647,6 @@
     <string name="msg_vflow_interaction_operit_timeout">Wait for result timeout, but message was sent</string>
     <string name="msg_vflow_interaction_operit_triggered">Workflow triggered</string>
     <string name="msg_vflow_interaction_operit_triggering">Triggering workflow: %s</string>
-    <string name="option_vflow_interaction_operit_mode_chat">Send Message</string>
-    <string name="option_vflow_interaction_operit_mode_workflow">Trigger Workflow</string>
 
     <!-- vflow.logic.call_workflow -->
     <string name="module_vflow_logic_call_workflow_desc">Execute another workflow as subroutine</string>
@@ -2105,29 +1795,11 @@
     <string name="msg_vflow_scripted_executing">Executing script...</string>
 
     <!-- vflow.shizuku.alipay_shortcuts -->
-    <string name="module_vflow_shizuku_alipay_shortcuts_desc">Quick access to Alipay\'s scan, payment code, collection code, etc.</string>
-    <string name="module_vflow_shizuku_alipay_shortcuts_name">Alipay</string>
-    <string name="param_vflow_shizuku_alipay_shortcuts_action_name">Action</string>
-    <string name="output_vflow_shizuku_alipay_shortcuts_result_name">Command Output</string>
-    <string name="error_vflow_shizuku_alipay_shortcuts_invalid">Invalid action</string>
-    <string name="error_vflow_shizuku_alipay_shortcuts_no_action">No action selected</string>
-    <string name="msg_vflow_shizuku_alipay_shortcuts_executing">Executing shortcut...</string>
-    <string name="option_vflow_shizuku_alipay_shortcuts_action_pay">Payment Code</string>
-    <string name="option_vflow_shizuku_alipay_shortcuts_action_receive">Collection Code</string>
-    <string name="option_vflow_shizuku_alipay_shortcuts_action_scan">Scan</string>
 
     <!-- vflow.shizuku.coloros_shortcuts -->
-    <string name="module_vflow_shizuku_coloros_shortcuts_desc">Execute ColorOS system-related shortcuts.</string>
-    <string name="module_vflow_shizuku_coloros_shortcuts_name">ColorOS</string>
-    <string name="param_vflow_shizuku_coloros_shortcuts_action_name">Action</string>
     <string name="output_vflow_shizuku_coloros_shortcuts_result_name">Command Output</string>
-    <string name="option_vflow_shizuku_coloros_shortcuts_action_assistant">Xiaobu Assistant</string>
-    <string name="option_vflow_shizuku_coloros_shortcuts_action_memory">Xiaobu Memory</string>
-    <string name="option_vflow_shizuku_coloros_shortcuts_action_record">Start Recording</string>
 
     <!-- vflow.shizuku.gemini_shortcut -->
-    <string name="module_vflow_shizuku_gemini_shortcut_desc">Launch Google Gemini voice assistant.</string>
-    <string name="module_vflow_shizuku_gemini_shortcut_name">Gemini Assistant</string>
     <string name="output_vflow_shizuku_gemini_shortcut_result_name">Command Output</string>
 
     <!-- vflow.shizuku.shell_command -->
@@ -2148,13 +1820,8 @@
     <string name="option_vflow_shizuku_shell_command_mode_core_root">Core(Root)</string>
 
     <!-- vflow.shizuku.wechat_shortcuts -->
-    <string name="module_vflow_shizuku_wechat_shortcuts_desc">Quick access to WeChat\'s collection code, payment code.</string>
-    <string name="module_vflow_shizuku_wechat_shortcuts_name">WeChat</string>
-    <string name="param_vflow_shizuku_wechat_shortcuts_action_name">Action</string>
     <string name="output_vflow_shizuku_wechat_shortcuts_result_name">Command Output</string>
-    <string name="option_vflow_shizuku_wechat_shortcuts_action_pay">Payment Code</string>
     <string name="option_vflow_shizuku_wechat_shortcuts_action_receive">Collection Code</string>
-    <string name="option_vflow_shizuku_wechat_shortcuts_action_scan">Scan</string>
 
     <!-- vflow.system.bluetooth -->
     <string name="module_vflow_system_bluetooth_desc">Turn on, off, or toggle Bluetooth state.</string>
@@ -2220,31 +1887,11 @@
     <string name="option_vflow_system_invoke_mode_uri">Link/Uri</string>
 
     <!-- vflow.system.read_sms -->
-    <string name="module_vflow_system_read_sms_desc">Find SMS from inbox by conditions, support verification code extraction.</string>
-    <string name="module_vflow_system_read_sms_name">Read SMS</string>
-    <string name="param_vflow_system_read_sms_content_name">Content Contains</string>
-    <string name="param_vflow_system_read_sms_extract_code_name">Extract Verification Code</string>
-    <string name="param_vflow_system_read_sms_filter_by_name">Filter By</string>
-    <string name="param_vflow_system_read_sms_max_scan_name">Max Scan Count</string>
-    <string name="param_vflow_system_read_sms_sender_name">Sender Number</string>
     <string name="output_vflow_system_read_sms_content_name">SMS Full Text</string>
     <string name="output_vflow_system_read_sms_found_name">Found</string>
     <string name="output_vflow_system_read_sms_sender_name">Sender Number</string>
     <string name="output_vflow_system_read_sms_timestamp_name">Received Time</string>
     <string name="output_vflow_system_read_sms_verification_code_name">Extracted Verification Code</string>
-    <string name="summary_vflow_system_read_sms_prefix">Read SMS</string>
-    <string name="summary_vflow_system_read_sms_from">from</string>
-    <string name="summary_vflow_system_read_sms_content">content</string>
-    <string name="summary_vflow_system_read_sms_code">code</string>
-    <string name="summary_vflow_system_read_sms_suffix">SMS</string>
-    <string name="summary_vflow_system_read_sms_latest">latest SMS</string>
-    <string name="msg_vflow_system_read_sms_found">Found matching SMS: from %s</string>
-    <string name="msg_vflow_system_read_sms_not_found">No matching SMS found</string>
-    <string name="msg_vflow_system_read_sms_scanning">Scanning last %d SMS messages...</string>
-    <string name="option_vflow_system_read_sms_filter_both">Sender and Content</string>
-    <string name="option_vflow_system_read_sms_filter_content">Contains Content</string>
-    <string name="option_vflow_system_read_sms_filter_latest">Latest One</string>
-    <string name="option_vflow_system_read_sms_filter_sender">From Sender</string>
 
     <!-- vflow.system.share -->
     <string name="module_vflow_system_share_desc">Use system share function to share text or images.</string>
@@ -2263,28 +1910,6 @@
     <!-- vflow.system.wifi -->
     <string name="module_vflow_system_wifi_desc">Turn on, off, or toggle Wi-Fi state.</string>
     <string name="module_vflow_system_wifi_name">Wi-Fi Settings</string>
-    <string name="module_vflow_integration_flclash_name">FlClash</string>
-    <string name="module_vflow_integration_flclash_desc">Send a broadcast to FlClash to start, stop, or toggle proxy state.</string>
-    <string name="param_vflow_integration_flclash_action_name">Action</string>
-    <string name="option_vflow_integration_flclash_action_start">Start</string>
-    <string name="option_vflow_integration_flclash_action_stop">Stop</string>
-    <string name="option_vflow_integration_flclash_action_toggle">Toggle</string>
-    <string name="output_vflow_integration_flclash_success_name">Success</string>
-    <string name="output_vflow_integration_flclash_action_name">Action</string>
-    <string name="summary_vflow_integration_flclash_prefix">FlClash</string>
-    <string name="module_vflow_integration_clash_meta_name">Clash Meta</string>
-    <string name="module_vflow_integration_clash_meta_desc">Send a control intent to Clash Meta for Android to start, stop, or toggle proxy state.</string>
-    <string name="param_vflow_integration_clash_meta_action_name">Action</string>
-    <string name="option_vflow_integration_clash_meta_action_start">Start</string>
-    <string name="option_vflow_integration_clash_meta_action_stop">Stop</string>
-    <string name="option_vflow_integration_clash_meta_action_toggle">Toggle</string>
-    <string name="output_vflow_integration_clash_meta_success_name">Success</string>
-    <string name="output_vflow_integration_clash_meta_action_name">Action</string>
-    <string name="summary_vflow_integration_clash_meta_prefix">Clash Meta</string>
-    <string name="module_vflow_integration_ithome_check_in_name">IT Home Check-in</string>
-    <string name="module_vflow_integration_ithome_check_in_desc">Open IT Home and complete the daily check-in.</string>
-    <string name="output_vflow_integration_ithome_check_in_success_name">Success</string>
-    <string name="summary_vflow_integration_ithome_check_in">IT Home check-in</string>
     <string name="param_vflow_system_wifi_state_name">State</string>
     <string name="output_vflow_system_wifi_success_name">Success</string>
     <string name="summary_vflow_system_wifi_suffix">WiFi</string>
@@ -3096,45 +2721,10 @@
     <string name="output_vflow_system_battery_temperature_name">Battery Temperature</string>
 
     <!-- vflow.device.take_photo -->
-    <string name="module_vflow_device_take_photo_name">Take Photo</string>
-    <string name="module_vflow_device_take_photo_desc">Take a photo using the front or rear camera and save as an image file.</string>
-    <string name="param_vflow_device_take_photo_camera_name">Camera</string>
-    <string name="option_vflow_device_take_photo_camera_back">Rear Camera</string>
-    <string name="option_vflow_device_take_photo_camera_front">Front Camera</string>
-    <string name="param_vflow_device_take_photo_flash_name">Flash</string>
-    <string name="option_vflow_device_take_photo_flash_off">Off</string>
-    <string name="option_vflow_device_take_photo_flash_auto">Auto</string>
-    <string name="option_vflow_device_take_photo_flash_on">On</string>
-    <string name="option_vflow_device_take_photo_flash_torch">Torch</string>
-    <string name="param_vflow_device_take_photo_quality_name">Image Quality (10-100)</string>
-    <string name="param_vflow_device_take_photo_save_path_name">Save Path (empty for auto-generate)</string>
-    <string name="output_vflow_device_take_photo_success_name">Is Success</string>
-    <string name="output_vflow_device_take_photo_image_name">Image Object</string>
-    <string name="output_vflow_device_take_photo_file_name">File Object</string>
-    <string name="output_vflow_device_take_photo_path_name">File Path</string>
-    <string name="summary_vflow_device_take_photo">Take Photo (%1$s)</string>
-    <string name="msg_vflow_device_take_photo_opening">Opening camera...</string>
     <string name="msg_vflow_device_take_photo_capturing">Capturing photo...</string>
     <string name="msg_vflow_device_take_photo_saving">Saving photo...</string>
 
     <!-- vflow.device.record_audio -->
-    <string name="module_vflow_device_record_audio_name">Record Audio</string>
-    <string name="module_vflow_device_record_audio_desc">Record audio for a specified duration using the microphone and save as a file.</string>
-    <string name="param_vflow_device_record_audio_duration_name">Duration (seconds)</string>
-    <string name="param_vflow_device_record_audio_save_path_name">Save Path (empty for auto-generate)</string>
-    <string name="param_vflow_device_record_audio_source_name">Audio Source</string>
-    <string name="option_vflow_device_record_audio_source_mic">Microphone</string>
-    <string name="option_vflow_device_record_audio_source_camcorder">Camcorder Mic</string>
-    <string name="option_vflow_device_record_audio_source_voice_recognition">Voice Recognition</string>
-    <string name="param_vflow_device_record_audio_format_name">Audio Format</string>
-    <string name="option_vflow_device_record_audio_format_m4a">M4A (AAC)</string>
-    <string name="option_vflow_device_record_audio_format_3gp">3GP (AMR)</string>
-    <string name="output_vflow_device_record_audio_success_name">Is Success</string>
-    <string name="output_vflow_device_record_audio_file_name">File Object</string>
-    <string name="output_vflow_device_record_audio_path_name">File Path</string>
-    <string name="output_vflow_device_record_audio_duration_name">Actual Duration</string>
-    <string name="summary_vflow_device_record_audio">Record Audio (%1$s s)</string>
-    <string name="msg_vflow_device_record_audio_recording">Recording: %1$ds / %2$ds</string>
 
     <!-- Shared Summaries -->
     <string name="summary_unknown_workflow">Unknown workflow</string>
@@ -3199,14 +2789,8 @@
     <string name="gkd_subscription_url">Subscription URL</string>
     <string name="gkd_subscription_url_hint">GKD subscription rule URL (e.g. https://raw.githubusercontent.com/...)</string>
     <string name="gkd_download_button">Download/Update Subscription</string>
-    <string name="gkd_downloading">Downloading...</string>
-    <string name="gkd_download_success">Download successful</string>
-    <string name="gkd_download_empty">Subscription content is empty</string>
-    <string name="gkd_download_failed">Download failed: %d</string>
-    <string name="gkd_download_error">Download error: %s</string>
     <string name="gkd_subscription_file">Rule file path</string>
     <string name="gkd_subscription_file_hint">Local rule file path (optional)</string>
-    <string name="gkd_rules_dir_hint">Rules directory: %s</string>
     <string name="gkd_rules_dir_hint_default">Rules directory: /sdcard/vFlow/temp/gkd_rules</string>
 
     <!-- Shared Notification Labels -->
@@ -3238,63 +2822,16 @@
     <string name="summary_vflow_logic_loop_between">between</string>
     <string name="summary_vflow_logic_loop_between_suffix">and</string>
     <string name="button_edit_gkd_rules">Edit rule file</string>
-    <string name="param_vflow_data_crypto_operation_name">Operation</string>
-    <string name="param_vflow_data_crypto_source_text_name">Content</string>
-    <string name="param_vflow_data_crypto_text_encoding_name">Text Encoding</string>
-    <string name="param_vflow_data_crypto_key_name">Key</string>
-    <string name="param_vflow_data_crypto_key_encoding_name">Key Encoding</string>
-    <string name="param_vflow_data_crypto_cipher_mode_name">Mode</string>
-    <string name="param_vflow_data_crypto_padding_name">Padding</string>
-    <string name="param_vflow_data_crypto_iv_name">IV</string>
-    <string name="param_vflow_data_crypto_iv_encoding_name">IV Encoding</string>
-    <string name="param_vflow_data_crypto_ciphertext_encoding_name">Ciphertext Encoding</string>
     <string name="output_vflow_data_crypto_result_text_name">Result Text</string>
-    <string name="option_vflow_data_crypto_encrypt">Encrypt</string>
-    <string name="option_vflow_data_crypto_decrypt">Decrypt</string>
-    <string name="option_vflow_data_crypto_mode_ecb">ECB</string>
-    <string name="option_vflow_data_crypto_mode_cbc">CBC</string>
-    <string name="option_vflow_data_crypto_padding_pkcs5">PKCS5Padding</string>
-    <string name="option_vflow_data_crypto_padding_no">NoPadding</string>
     <string name="option_vflow_data_crypto_binary_encoding_base64">Base64</string>
     <string name="option_vflow_data_crypto_binary_encoding_hex">Hex</string>
     <string name="option_vflow_data_crypto_text_encoding_utf8">UTF-8</string>
     <string name="option_vflow_data_crypto_text_encoding_hex">Hex</string>
     <string name="option_vflow_data_crypto_text_encoding_base64">Base64</string>
     <string name="option_vflow_data_crypto_text_encoding_latin1">Latin1</string>
-    <string name="label_vflow_data_crypto_plain_text">Plaintext</string>
-    <string name="label_vflow_data_crypto_cipher_text">Ciphertext</string>
-    <string name="error_vflow_data_crypto_param_error">Parameter Error</string>
     <string name="error_vflow_data_crypto_execution_error">Execution Error</string>
-    <string name="error_vflow_data_crypto_invalid_key_length">Invalid key length, expected %1$s bytes.</string>
-    <string name="error_vflow_data_crypto_invalid_iv_length">IV length must be %1$d bytes in CBC mode.</string>
-    <string name="error_vflow_data_crypto_invalid_block_size">%1$s length must be a multiple of %2$d bytes.</string>
-    <string name="error_vflow_data_crypto_key_required">Key cannot be empty.</string>
-    <string name="error_vflow_data_crypto_failed">Encryption or decryption failed</string>
     <string name="error_vflow_data_url_encode_failed">URL encoding failed</string>
     <string name="error_vflow_data_url_decode_failed">URL decoding failed</string>
-    <string name="param_vflow_feishu_upload_access_token_name">Access Token</string>
-    <string name="param_vflow_feishu_upload_file_name">File</string>
-    <string name="param_vflow_feishu_upload_file_name_name">File Name</string>
-    <string name="param_vflow_feishu_upload_parent_type_name">Parent Type</string>
-    <string name="param_vflow_feishu_upload_parent_node_name">Document Token</string>
-    <string name="param_vflow_feishu_upload_extra_name">Extra Parameters</string>
-    <string name="param_vflow_feishu_upload_timeout_name">Timeout (Seconds)</string>
-    <string name="hint_vflow_feishu_upload_access_token">Leave empty to use the auto-fetched cached token from settings</string>
-    <string name="hint_vflow_feishu_upload_file">Select or reference the image file to upload</string>
-    <string name="hint_vflow_feishu_upload_file_name">Leave empty to use the original filename</string>
-    <string name="hint_vflow_feishu_upload_parent_node">The document token used as upload target</string>
-    <string name="hint_vflow_feishu_upload_extra">JSON format, for example {\"drive_route_token\":\"xxx\"}</string>
-    <string name="option_vflow_feishu_upload_parent_type_doc_image">Legacy Doc Image</string>
-    <string name="option_vflow_feishu_upload_parent_type_docx_image">Docx Image</string>
-    <string name="option_vflow_feishu_upload_parent_type_sheet_image">Sheet Image</string>
-    <string name="option_vflow_feishu_upload_parent_type_doc_file">Legacy Doc File</string>
-    <string name="option_vflow_feishu_upload_parent_type_docx_file">Docx File</string>
-    <string name="option_vflow_feishu_upload_parent_type_sheet_file">Sheet File</string>
-    <string name="option_vflow_feishu_upload_parent_type_bitable_image">Bitable Image</string>
-    <string name="option_vflow_feishu_upload_parent_type_bitable_file">Bitable File</string>
-    <string name="output_vflow_feishu_upload_file_token_name">File Token</string>
-    <string name="output_vflow_feishu_upload_code_name">Response Code</string>
-    <string name="output_vflow_feishu_upload_msg_name">Response Message</string>
     <string name="option_vflow_logic_condition_exists">Exists</string>
     <string name="option_vflow_logic_condition_not_exists">Not Exists</string>
     <string name="option_vflow_logic_condition_is_empty">Is Empty</string>
@@ -3315,11 +2852,6 @@
     <string name="option_vflow_logic_condition_is_true">Is True</string>
     <string name="option_vflow_logic_condition_is_false">Is False</string>
     <string name="summary_vflow_interaction_and_output">and output coordinates</string>
-    <string name="summary_vflow_agent_background_prefix">Virtual Screen</string>
-    <string name="summary_vflow_device_ocr_find_in">Find</string>
-    <string name="summary_vflow_device_ocr_find_middle">in image</string>
-    <string name="summary_vflow_device_ocr_recognize">Recognize text in image</string>
-    <string name="summary_vflow_device_ocr_text_in_image">text in</string>
     <string name="summary_vflow_device_swipe_from">Swipe from</string>
     <string name="summary_vflow_device_swipe_to">to</string>
     <string name="summary_vflow_device_long_press">Long press</string>
@@ -3344,22 +2876,7 @@
     <string name="summary_vflow_data_create_value_separator">=</string>
     <string name="summary_vflow_data_get_variable">Read variable </string>
     <string name="param_vflow_file_source_image">Source Image</string>
-    <string name="param_vflow_network_ai_provider">Provider</string>
-    <string name="param_vflow_network_ai_model">Model</string>
-    <string name="param_vflow_network_ai_prompt">Prompt</string>
-    <string name="param_vflow_network_ai_system_prompt">System Prompt</string>
-    <string name="param_vflow_network_ai_temperature">Randomness</string>
-    <string name="param_vflow_network_ai_show_advanced">Show Advanced Options</string>
-    <string name="summary_vflow_network_ai_prefix">Send to </string>
-    <string name="summary_vflow_network_ai_middle"> request</string>
-    <string name="summary_vflow_network_ai_with">AI: </string>
-    <string name="summary_vflow_shizuku_alipay">Open Alipay</string>
-    <string name="summary_vflow_shizuku_wechat">Open WeChat</string>
-    <string name="summary_vflow_shizuku_coloros" translatable="false">ColorOS: </string>
-    <string name="summary_vflow_shizuku_gemini">Open Gemini</string>
     <string name="summary_vflow_shizuku_shell">Execute Shell command</string>
-    <string name="param_vflow_network_ai_base_url">Base URL</string>
-    <string name="param_vflow_network_ai_api_key">API Key</string>
     <string name="output_vflow_ui_component_base_component_name">Component Object</string>
     <string name="output_vflow_ui_component_base_id_name">Component ID</string>
     <string name="label_vflow_core_swipe_from">From</string>

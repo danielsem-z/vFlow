@@ -72,25 +72,6 @@ class TriggerHandlerEnumNormalizationTest {
     }
 
     @Test
-    fun `normalizes sms trigger values`() {
-        val senderInput = SmsTriggerModule().getInputs().first { it.id == "sender_filter_type" }
-        val contentInput = SmsTriggerModule().getInputs().first { it.id == "content_filter_type" }
-
-        assertEquals(
-            SmsTriggerModule.SENDER_NOT_CONTAINS,
-            senderInput.normalizeEnumValueOrNull("号码不包含")
-        )
-        assertEquals(
-            SmsTriggerModule.CONTENT_CODE,
-            contentInput.normalizeEnumValueOrNull("识别验证码")
-        )
-        assertEquals(
-            SmsTriggerModule.CONTENT_REGEX,
-            contentInput.normalizeEnumValueOrNull("正则匹配")
-        )
-    }
-
-    @Test
     fun `normalizes location trigger values`() {
         val input = LocationTriggerModule().getInputs().first { it.id == "event" }
 

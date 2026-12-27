@@ -23,8 +23,6 @@
     <string name="module_config_backtap_title">模块配置</string>
     <string name="module_config_backtap_desc">点击下方按钮可配置轻敲背面灵敏度和检测参数</string>
     <string name="module_config_backtap_button">打开模块配置</string>
-    <string name="module_editor_action_open_feishu_config">打开飞书配置</string>
-    <string name="module_editor_action_configure_sherpa_model">配置Sherpa模型</string>
     <string name="module_editor_action_configure_app_start_trigger">配置应用事件检测</string>
     <string name="module_editor_action_configure_voice_trigger">配置语音触发器</string>
     <string name="module_config_section_app_start">应用事件</string>
@@ -54,71 +52,10 @@
     <string name="module_config_screen_operation_pointer_style_silent_witch_short">Silent</string>
     <string name="module_config_screen_operation_pointer_preview_desc">点击、长按和滑动时会展示对应的指针动作。</string>
     <string name="module_config_screen_operation_pointer_credit">光标资源来自 SamToki/Sam-Toki-Mouse-Cursors，遵循 CC BY-NC-SA 3.0。</string>
-    <string name="module_config_section_voice_trigger">语音触发器</string>
-    <string name="module_config_voice_trigger_desc">管理语音触发器使用的全局模板、模型和监听参数。</string>
-    <string name="module_config_voice_trigger_model_ready">模型状态：已安装</string>
-    <string name="module_config_voice_trigger_model_missing">模型状态：未安装</string>
-    <string name="module_config_voice_trigger_download_model">下载模型</string>
-    <string name="module_config_voice_trigger_delete_model">删除模型</string>
-    <string name="module_config_voice_trigger_open_page">打开模型来源页</string>
-    <string name="module_config_voice_trigger_status_starting_download">正在准备下载语音触发模型…</string>
-    <string name="module_config_voice_trigger_status_downloading">正在下载语音触发模型，已下载 %1$s…</string>
-    <string name="module_config_voice_trigger_status_downloading_progress">正在下载语音触发模型，%1$d%%（%2$s / %3$s）</string>
-    <string name="module_config_voice_trigger_status_installed">语音触发模型已安装</string>
-    <string name="module_config_voice_trigger_status_deleted">语音触发模型已删除</string>
-    <string name="module_config_voice_trigger_status_failed">语音触发模型操作失败：%1$s</string>
-    <string name="module_config_voice_trigger_audio_source">录音音频源</string>
-    <string name="module_config_voice_trigger_audio_source_desc">默认推荐“语音识别”。如果个别机型后台拾音异常，可以改成其他音频源再试。</string>
-    <string name="module_config_voice_trigger_audio_source_voice_recognition">语音识别</string>
-    <string name="module_config_voice_trigger_audio_source_voice_communication">语音通话</string>
-    <string name="module_config_voice_trigger_audio_source_mic">麦克风</string>
-    <string name="module_config_voice_trigger_retrigger_cooldown">重复触发冷却</string>
-    <string name="module_config_voice_trigger_retrigger_cooldown_value">%1$d ms</string>
-    <string name="module_config_voice_trigger_templates_title">全局触发短语模板</string>
-    <string name="module_config_voice_trigger_templates_desc">录制三次语音模板。</string>
-    <string name="module_config_voice_trigger_templates_missing">模板状态：已录制 %1$d/%2$d</string>
-    <string name="module_config_voice_trigger_templates_ready">模板状态：已录制 %1$d/%2$d</string>
-    <string name="module_config_voice_trigger_record_templates">录制三次模板</string>
-    <string name="module_config_voice_trigger_delete_templates">清空模板</string>
-    <string name="module_config_voice_trigger_templates_saved">语音触发模板已更新</string>
-    <string name="module_config_voice_trigger_templates_deleted">语音触发模板已清空</string>
-    <string name="module_config_voice_trigger_similarity_threshold">匹配阈值</string>
-    <string name="module_config_voice_trigger_similarity_threshold_value">%1$d%%</string>
-    <string name="module_config_section_sherpa">Sherpa 语音模型</string>
-    <string name="module_config_sherpa_desc">管理本地 Sherpa-ncnn 语音转文字模型。可以提前下载、切换镜像源、导入手动下载的模型文件，或删除已安装模型。</string>
-    <string name="module_config_sherpa_source_current">当前下载源：%1$s</string>
-    <string name="module_config_sherpa_source_direct">GitHub</string>
-    <string name="module_config_sherpa_source_ghproxy_net">ghproxy</string>
-    <string name="module_config_sherpa_source_gh_proxy_com">gh-proxy</string>
-    <string name="module_config_sherpa_import">导入本地模型</string>
-    <string name="module_config_sherpa_open_page">打开模型下载页</string>
-    <string name="module_config_sherpa_model_bilingual">中英双语流式模型</string>
-    <string name="module_config_sherpa_model_english">英文流式模型</string>
-    <string name="module_config_sherpa_archive_name">归档文件：%1$s</string>
-    <string name="module_config_sherpa_model_installed">已安装</string>
-    <string name="module_config_sherpa_model_missing">未安装</string>
-    <string name="module_config_sherpa_download_model">下载模型</string>
-    <string name="module_config_sherpa_delete_model">删除模型</string>
-    <string name="module_config_sherpa_status_starting_download">正在准备下载…</string>
-    <string name="module_config_sherpa_status_starting_import">正在准备导入…</string>
-    <string name="module_config_sherpa_status_downloading">正在下载模型，已下载 %1$s…</string>
-    <string name="module_config_sherpa_status_downloading_progress">正在下载模型，%1$d%%（%2$s / %3$s）</string>
-    <string name="module_config_sherpa_status_importing">正在导入模型，已读取 %1$s…</string>
-    <string name="module_config_sherpa_status_importing_progress">正在导入模型，%1$d%%（%2$s / %3$s）</string>
-    <string name="module_config_sherpa_status_verifying">正在校验模型文件…</string>
-    <string name="module_config_sherpa_status_extracting">正在解压模型文件…</string>
-    <string name="module_config_sherpa_status_installed">已安装：%1$s</string>
-    <string name="module_config_sherpa_status_deleted">已删除：%1$s</string>
-    <string name="module_config_sherpa_status_failed">Sherpa 模型操作失败：%1$s</string>
-    <string name="module_config_section_feishu">飞书</string>
     <string name="module_config_section_network">网络</string>
     <string name="module_config_network_proxy">自定义代理</string>
     <string name="module_config_network_proxy_hint">host:port 或 socks5://host:port</string>
     <string name="module_config_network_proxy_desc">设置后所有网络模块将通过此代理发送请求，留空则不使用代理。</string>
-    <string name="module_config_feishu_app_id">App ID</string>
-    <string name="module_config_feishu_app_id_hint">填写飞书自建应用的 app_id</string>
-    <string name="module_config_feishu_app_secret">App Secret</string>
-    <string name="module_config_feishu_app_secret_hint">填写飞书自建应用的 app_secret</string>
     <string name="module_config_feishu_user_auth_code">用户授权码</string>
     <string name="module_config_feishu_user_auth_code_hint">填写最新的 OAuth 授权码，首次用户发送时会自动换取 user_access_token</string>
     <string name="module_config_feishu_user_redirect_uri">回调地址(可选)</string>
@@ -129,16 +66,6 @@
     <string name="module_config_feishu_user_scope_hint">可选，用空格分隔，用于缩减 user_access_token 权限范围</string>
     <string name="module_config_feishu_access_token">访问令牌</string>
     <string name="module_config_feishu_access_token_hint">粘贴飞书访问令牌，飞书模块会共享使用</string>
-    <string name="module_config_feishu_desc">飞书模块会使用 App ID 和 App Secret 自动获取并缓存 app_access_token 与 tenant_access_token。缓存未过期时直接复用，过期后自动刷新。</string>
-    <string name="module_config_feishu_user_auth_title">用户身份认证</string>
-    <string name="module_config_feishu_user_redirect_label">固定回调地址</string>
-    <string name="module_config_feishu_user_redirect_note">如果飞书首次提示回调地址未配置，只需在开发者后台 -> 安全设置 -> 重定向 URL 中添加上面的地址一次。</string>
-    <string name="module_config_feishu_user_auth_start">开始认证</string>
-    <string name="module_config_feishu_user_auth_restart">重新认证</string>
-    <string name="module_config_feishu_user_auth_in_progress">认证中...</string>
-    <string name="module_config_feishu_user_auth_copy_redirect">复制回调地址</string>
-    <string name="module_config_feishu_user_auth_clear">清除用户认证</string>
-    <string name="module_config_feishu_user_desc">点击开始认证后会跳转到飞书授权页，成功后应用会自动缓存 user_access_token；若应用具备 offline_access 权限且已开启刷新开关，也会自动缓存 refresh_token。</string>
     <string name="module_config_section_chat_llm">聊天 API 配置</string>
     <string name="module_config_chat_llm_desc">这里保存 ChatScreen 使用的模型预设。支持多个 provider、模型名、API Key、Base URL 和系统提示词，并可设置默认预设。</string>
     <string name="module_config_chat_saved_presets">已保存预设</string>
@@ -171,24 +98,8 @@
     <string name="module_config_chat_set_default">设为默认</string>
     <string name="module_config_chat_usage_tip">保存后，ChatScreen 左上角的模型菜单会立即读取这里的预设；新对话默认使用标记为默认的配置。</string>
     <string name="module_config_chat_validation_tip">请至少填写可用的模型名和 Base URL；需要鉴权的 provider 还必须填写 API Key。</string>
-    <string name="voice_trigger_record_title">录入语音模板</string>
-    <string name="voice_trigger_record_status_ready">准备录制三次语音模板</string>
-    <string name="voice_trigger_record_status_recording">正在录制第 %1$d 次模板…</string>
-    <string name="voice_trigger_record_hint_ready">点击下方三个按钮，依次完成三次录制。</string>
-    <string name="voice_trigger_record_hint_recording">请清晰说出同一句短语，录制会在检测到一段完整语音后自动结束。</string>
-    <string name="voice_trigger_record_tip">录制时尽量保持相似的说话方式和环境噪声。录音音频源可在“模块配置 -> 语音触发器”里调整。</string>
-    <string name="voice_trigger_record_step_label">录制第 %1$d 次</string>
-    <string name="voice_trigger_record_step_recording">录制中…</string>
-    <string name="voice_trigger_record_step_done">已录制</string>
-    <string name="voice_trigger_record_failed">没有录到足够清晰的语音，请重试。</string>
-    <string name="voice_trigger_model_missing_prompt">语音触发模型尚未下载，请先到“模块配置 -> 语音触发器”里下载模型。</string>
-    <string name="voice_trigger_templates_ready">已录制 3/3 个模板</string>
-    <string name="voice_trigger_templates_progress">已录制 %1$d/%2$d 个模板</string>
     <string name="voice_trigger_editor_global_template_hint">前往模块配置查看和调整语音触发设置。</string>
     <string name="voice_trigger_open_module_config">前往模块配置录制</string>
-    <string name="voice_trigger_service_notification_channel_name">语音触发监听</string>
-    <string name="voice_trigger_service_notification_title">vFlow 语音触发</string>
-    <string name="voice_trigger_service_notification_text">正在后台监听语音触发...</string>
     <string name="param_vflow_network_module_proxy_mode_name">代理模式</string>
     <string name="option_vflow_network_module_proxy_mode_follow_global">跟随全局</string>
     <string name="option_vflow_network_module_proxy_mode_manual">手动设置</string>
@@ -422,38 +333,9 @@
     <string name="option_vflow_data_input_type_date">日期</string>
 
     <!-- vflow.device.speech_to_text -->
-    <string name="module_vflow_device_speech_to_text_name">语音转文字</string>
-    <string name="module_vflow_device_speech_to_text_desc">弹出按住说话的悬浮输入界面，实时将语音转成文本。</string>
-    <string name="param_vflow_device_speech_to_text_prompt_name">提示信息</string>
-    <string name="param_vflow_device_speech_to_text_prompt_default">按住说话</string>
-    <string name="param_vflow_device_speech_to_text_engine_name">识别引擎</string>
-    <string name="param_vflow_device_speech_to_text_language_name">语言</string>
-    <string name="param_vflow_device_speech_to_text_prefer_offline_name">离线识别</string>
-    <string name="param_vflow_device_speech_to_text_auto_start_name">自动开始</string>
-    <string name="param_vflow_device_speech_to_text_auto_send_name">自动发送</string>
-    <string name="output_vflow_device_speech_to_text_text_name">识别文本</string>
-    <string name="summary_vflow_device_speech_to_text_prefix">语音转文字，提示信息为</string>
-    <string name="error_vflow_device_speech_to_text_service_missing">服务缺失</string>
-    <string name="error_vflow_device_speech_to_text_user_cancelled">用户取消</string>
-    <string name="error_vflow_device_speech_to_text_failed">语音识别失败</string>
-    <string name="error_vflow_device_speech_to_text_empty">没有获取到有效语音内容</string>
-    <string name="msg_vflow_device_speech_to_text_waiting">等待用户语音输入...</string>
-    <string name="msg_vflow_device_speech_to_text_received">已获取语音识别结果</string>
-    <string name="option_vflow_device_speech_to_text_engine_system">系统语音识别</string>
-    <string name="option_vflow_device_speech_to_text_engine_sherpa_ncnn">本地 Sherpa-ncnn</string>
 
     <!-- vflow.trigger.voice_template -->
-    <string name="module_vflow_trigger_voice_template_name">语音触发器</string>
-    <string name="module_vflow_trigger_voice_template_desc">使用模块配置里的全局三次语音模板，在后台持续监听相似语音片段并触发工作流。</string>
     <string name="param_vflow_trigger_voice_template_templates_name">全局语音模板</string>
-    <string name="output_vflow_trigger_voice_template_similarity_name">相似度</string>
-    <string name="output_vflow_trigger_voice_template_segment_duration_name">语音时长</string>
-    <string name="output_vflow_trigger_voice_template_hit_count_name">命中模板数</string>
-    <string name="summary_vflow_trigger_voice_template_prefix">语音触发</string>
-    <string name="summary_vflow_trigger_voice_template_not_recorded">模块配置中尚未录入全局语音模板</string>
-    <string name="summary_vflow_trigger_voice_template_templates_ready">全局模板已就绪</string>
-    <string name="summary_vflow_trigger_voice_template_ready">%1$s · %2$s</string>
-    <string name="msg_vflow_trigger_voice_template_triggered">语音触发器已触发</string>
 
     <!-- vflow.device.click -->
     <string name="module_vflow_device_click_name">点击</string>
@@ -824,35 +706,8 @@
     <string name="summary_vflow_trigger_element_suffix"> 时触发</string>
 
     <!-- vflow.trigger.gkd -->
-    <string name="module_vflow_trigger_gkd_name">GKD订阅触发</string>
-    <string name="module_vflow_trigger_gkd_desc">解析 gkd 格式的订阅规则并触发工作流</string>
-    <string name="summary_vflow_trigger_gkd_prefix">当匹配 </string>
-    <string name="summary_vflow_trigger_gkd_suffix"> 规则时</string>
 
     <!-- vflow.trigger.sms -->
-    <string name="module_vflow_trigger_sms_name">短信触发</string>
-    <string name="module_vflow_trigger_sms_desc">当收到满足特定条件的短信时触发工作流</string>
-    <string name="param_vflow_trigger_sms_sender_filter_type_name">发件人条件</string>
-    <string name="param_vflow_trigger_sms_sender_filter_value_name">发件人值</string>
-    <string name="param_vflow_trigger_sms_content_filter_type_name">内容条件</string>
-    <string name="param_vflow_trigger_sms_content_filter_value_name">内容值</string>
-    <string name="output_vflow_trigger_sms_sender_number_name">发件人号码</string>
-    <string name="output_vflow_trigger_sms_message_content_name">短信内容</string>
-    <string name="output_vflow_trigger_sms_verification_code_name">验证码</string>
-    <string name="summary_vflow_trigger_sms_prefix">当收到发件人 </string>
-    <string name="summary_vflow_trigger_sms_middle"> 且内容 </string>
-    <string name="summary_vflow_trigger_sms_suffix"> 的短信时</string>
-    <string name="summary_vflow_trigger_sms_is_code">是验证码</string>
-    <string name="msg_vflow_trigger_sms_received">短信已收到</string>
-    <string name="option_vflow_trigger_sms_sender_any">任意号码</string>
-    <string name="option_vflow_trigger_sms_sender_contains">号码包含</string>
-    <string name="option_vflow_trigger_sms_sender_not_contains">号码不包含</string>
-    <string name="option_vflow_trigger_sms_sender_regex">正则匹配</string>
-    <string name="option_vflow_trigger_sms_content_any">任意内容</string>
-    <string name="option_vflow_trigger_sms_content_code">识别验证码</string>
-    <string name="option_vflow_trigger_sms_content_contains">内容包含</string>
-    <string name="option_vflow_trigger_sms_content_not_contains">内容不包含</string>
-    <string name="option_vflow_trigger_sms_content_regex">正则匹配</string>
 
     <!-- vflow.trigger.call -->
     <string name="module_vflow_trigger_call_name">电话触发</string>
@@ -1206,7 +1061,6 @@
     <string name="option_vflow_data_hash_sha256">SHA-256</string>
     <string name="option_vflow_data_hash_sha384">SHA-384</string>
     <string name="option_vflow_data_hash_sha512">SHA-512</string>
-    <string name="option_vflow_data_hash_sm3">SM3</string>
 
     <!-- vflow.data.url_codec -->
     <string name="module_vflow_data_url_codec_name">URL 编解码</string>
@@ -1216,25 +1070,12 @@
     <string name="param_vflow_data_url_codec_charset_name">字符集</string>
 
     <!-- vflow.data.aes -->
-    <string name="module_vflow_data_aes_name">AES 加解密</string>
-    <string name="module_vflow_data_aes_desc">使用 AES 对文本进行加密或解密</string>
-    <string name="summary_vflow_data_aes_prefix">AES </string>
 
     <!-- vflow.data.des -->
-    <string name="module_vflow_data_des_name">DES 加解密</string>
-    <string name="module_vflow_data_des_desc">使用 DES 对文本进行加密或解密</string>
-    <string name="summary_vflow_data_des_prefix">DES </string>
 
     <!-- vflow.data.rc4 -->
-    <string name="module_vflow_data_rc4_name">RC4 加解密</string>
-    <string name="module_vflow_data_rc4_desc">使用 RC4 对文本进行加密或解密</string>
-    <string name="summary_vflow_data_rc4_prefix">RC4 </string>
-    <string name="error_vflow_data_rc4_failed">RC4 处理失败</string>
 
     <!-- vflow.data.sm4 -->
-    <string name="module_vflow_data_sm4_name">SM4 加解密</string>
-    <string name="module_vflow_data_sm4_desc">使用 SM4 对文本进行加密或解密</string>
-    <string name="summary_vflow_data_sm4_prefix">SM4 </string>
 
     <!-- vflow.data.parse_json -->
     <string name="module_vflow_data_parse_json_name">解析 JSON</string>
@@ -1493,83 +1334,10 @@
     <string name="hint_vflow_network_telegram_push_thread_id">可选，群组话题消息使用</string>
 
     <!-- vflow.feishu.send_message -->
-    <string name="module_vflow_feishu_send_message_name">发送飞书消息</string>
-    <string name="module_vflow_feishu_send_message_desc">支持以应用身份或用户身份向用户或群聊发送飞书消息</string>
-    <string name="param_vflow_feishu_send_message_auth_mode_name">发送身份</string>
-    <string name="param_vflow_feishu_send_message_receive_id_type_name">接收者类型</string>
-    <string name="param_vflow_feishu_send_message_receive_id_name">接收者 ID</string>
-    <string name="param_vflow_feishu_send_message_msg_type_name">消息类型</string>
-    <string name="param_vflow_feishu_send_message_text_name">文本内容</string>
-    <string name="param_vflow_feishu_send_message_content_json_name">消息内容 JSON</string>
-    <string name="param_vflow_feishu_send_message_uuid_name">UUID(可选)</string>
-    <string name="param_vflow_feishu_send_message_timeout_name">超时(秒)</string>
-    <string name="output_vflow_feishu_send_message_message_id_name">消息 ID</string>
-    <string name="output_vflow_feishu_send_message_root_id_name">根消息 ID</string>
-    <string name="output_vflow_feishu_send_message_parent_id_name">父消息 ID</string>
-    <string name="output_vflow_feishu_send_message_thread_id_name">话题 ID</string>
-    <string name="output_vflow_feishu_send_message_chat_id_name">群聊 ID</string>
-    <string name="output_vflow_feishu_send_message_msg_type_name">消息类型</string>
-    <string name="output_vflow_feishu_send_message_create_time_name">创建时间</string>
-    <string name="output_vflow_feishu_send_message_code_name">响应码</string>
-    <string name="output_vflow_feishu_send_message_msg_name">响应消息</string>
-    <string name="output_vflow_feishu_send_message_error_name">错误信息</string>
-    <string name="option_vflow_feishu_send_message_auth_mode_tenant">应用身份</string>
-    <string name="option_vflow_feishu_send_message_auth_mode_user">用户身份</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_open_id">open_id</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_union_id">union_id</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_user_id">user_id</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_email">email</string>
-    <string name="option_vflow_feishu_send_message_receive_id_type_chat_id">chat_id</string>
-    <string name="option_vflow_feishu_send_message_msg_type_text">text</string>
-    <string name="option_vflow_feishu_send_message_msg_type_post">post</string>
-    <string name="option_vflow_feishu_send_message_msg_type_image">image</string>
-    <string name="option_vflow_feishu_send_message_msg_type_file">file</string>
-    <string name="option_vflow_feishu_send_message_msg_type_audio">audio</string>
-    <string name="option_vflow_feishu_send_message_msg_type_media">media</string>
-    <string name="option_vflow_feishu_send_message_msg_type_sticker">sticker</string>
-    <string name="option_vflow_feishu_send_message_msg_type_interactive">interactive</string>
-    <string name="option_vflow_feishu_send_message_msg_type_share_chat">share_chat</string>
-    <string name="option_vflow_feishu_send_message_msg_type_share_user">share_user</string>
-    <string name="option_vflow_feishu_send_message_msg_type_system">system</string>
-    <string name="hint_vflow_feishu_send_message_receive_id">用户 open_id / user_id / email 或群 chat_id</string>
-    <string name="hint_vflow_feishu_send_message_text">发送文本消息时填写</string>
-    <string name="hint_vflow_feishu_send_message_content_json">非文本消息传入 content 对应的 JSON 对象</string>
-    <string name="hint_vflow_feishu_send_message_uuid">可选，用于请求去重</string>
 
     <!-- vflow.feishu.get_message_history -->
-    <string name="module_vflow_feishu_get_message_history_name">获取飞书会话历史</string>
-    <string name="module_vflow_feishu_get_message_history_desc">获取飞书单聊、群聊或话题中的历史消息</string>
-    <string name="param_vflow_feishu_get_message_history_container_id_type_name">容器类型</string>
-    <string name="param_vflow_feishu_get_message_history_container_id_name">容器 ID</string>
-    <string name="param_vflow_feishu_get_message_history_start_time_name">开始时间</string>
-    <string name="param_vflow_feishu_get_message_history_end_time_name">结束时间</string>
-    <string name="param_vflow_feishu_get_message_history_sort_type_name">排序方式</string>
-    <string name="param_vflow_feishu_get_message_history_page_size_name">分页大小</string>
-    <string name="param_vflow_feishu_get_message_history_page_token_name">分页标记</string>
-    <string name="param_vflow_feishu_get_message_history_timeout_name">超时(秒)</string>
-    <string name="output_vflow_feishu_get_message_history_messages_name">消息列表</string>
-    <string name="output_vflow_feishu_get_message_history_first_message_name">第一条消息</string>
-    <string name="output_vflow_feishu_get_message_history_count_name">消息数量</string>
-    <string name="output_vflow_feishu_get_message_history_has_more_name">是否还有更多</string>
-    <string name="output_vflow_feishu_get_message_history_page_token_name">下一页标记</string>
-    <string name="output_vflow_feishu_get_message_history_messages_json_name">原始消息 JSON</string>
-    <string name="output_vflow_feishu_get_message_history_latest_message_text_name">最新消息文本</string>
-    <string name="output_vflow_feishu_get_message_history_message_texts_name">消息文本列表</string>
-    <string name="output_vflow_feishu_get_message_history_code_name">响应码</string>
-    <string name="output_vflow_feishu_get_message_history_msg_name">响应消息</string>
-    <string name="output_vflow_feishu_get_message_history_error_name">错误信息</string>
-    <string name="option_vflow_feishu_get_message_history_container_id_type_chat">会话(chat)</string>
-    <string name="option_vflow_feishu_get_message_history_container_id_type_thread">话题(thread)</string>
-    <string name="option_vflow_feishu_get_message_history_sort_type_asc">按创建时间升序</string>
-    <string name="option_vflow_feishu_get_message_history_sort_type_desc">按创建时间降序</string>
-    <string name="hint_vflow_feishu_get_message_history_container_id">chat_id 或 thread_id</string>
-    <string name="hint_vflow_feishu_get_message_history_start_time">秒级时间戳，仅 chat 可用</string>
-    <string name="hint_vflow_feishu_get_message_history_end_time">秒级时间戳，仅 chat 可用</string>
-    <string name="hint_vflow_feishu_get_message_history_page_token">留空表示从第一页开始</string>
 
     <!-- vflow.network.feishu_upload -->
-    <string name="module_vflow_network_feishu_upload_name">飞书上传素材</string>
-    <string name="module_vflow_network_feishu_upload_desc">上传文件到飞书云文档</string>
 
     <!-- vflow.device.send_key_event -->
     <string name="module_vflow_device_send_key_event_name">执行全局操作</string>
@@ -1598,24 +1366,8 @@
     <string name="option_vflow_file_apply_mask_shape_rounded_rect">圆角矩形</string>
 
     <!-- vflow.ai.autoglm -->
-    <string name="module_vflow_ai_autoglm_name">AutoGLM 智能体</string>
-    <string name="module_vflow_ai_autoglm_desc">复刻 AutoGLM 项目。基于思维链(CoT)和自定义指令协议，执行复杂的手机操作任务</string>
 
     <!-- vflow.ai.agent -->
-    <string name="module_vflow_ai_agent_name">AI 智能体</string>
-    <string name="module_vflow_ai_agent_desc">全自动 AI 助手。基于视觉和UI结构理解屏幕，自动完成任务</string>
-    <string name="param_vflow_ai_agent_provider_name">服务商</string>
-    <string name="param_vflow_ai_agent_display_mode_name">执行环境</string>
-    <string name="param_vflow_ai_agent_base_url_name">Base URL</string>
-    <string name="param_vflow_ai_agent_api_key_name">API Key</string>
-    <string name="param_vflow_ai_agent_model_name">模型</string>
-    <string name="param_vflow_ai_agent_tools_name">工具配置</string>
-    <string name="output_vflow_ai_agent_result_name">最终结果</string>
-    <string name="output_vflow_ai_agent_success_name">是否成功</string>
-    <string name="option_vflow_ai_agent_provider_dashscope">阿里云百炼</string>
-    <string name="option_vflow_ai_agent_provider_zhipu">智谱</string>
-    <string name="option_vflow_ai_agent_display_mode_main">主屏幕</string>
-    <string name="option_vflow_ai_agent_display_mode_virtual">虚拟屏幕 (后台)</string>
 
     <!-- vflow.interaction.find_image -->
     <string name="module_vflow_interaction_find_image_name">查找图片</string>
@@ -1636,37 +1388,6 @@
     <string name="hint_vflow_interaction_find_image_screenshot_uri">留空则使用自动截图，或连接图片变量</string>
 
     <!-- vflow.interaction.ocr -->
-    <string name="module_vflow_interaction_ocr_name">文字识别 (OCR)</string>
-    <string name="module_vflow_interaction_ocr_desc">识别图片中的文字，或查找指定文字的坐标</string>
-    <string name="param_vflow_interaction_ocr_image_name">输入图片</string>
-    <string name="param_vflow_interaction_ocr_engine_name">识别引擎</string>
-    <string name="param_vflow_interaction_ocr_engine_opt_ml_kit">ML Kit</string>
-    <string name="param_vflow_interaction_ocr_engine_opt_pp_ocr_v5">PP-OCRv5</string>
-    <string name="param_vflow_interaction_ocr_mode_name">模式</string>
-    <string name="param_vflow_interaction_ocr_mode_opt_recognize">识别全文</string>
-    <string name="param_vflow_interaction_ocr_mode_opt_find">查找文本</string>
-    <string name="param_vflow_interaction_ocr_target_text_name">查找内容</string>
-    <string name="param_vflow_interaction_ocr_target_text_hint">要查找的文本</string>
-    <string name="param_vflow_interaction_ocr_language_name">识别语言</string>
-    <string name="param_vflow_interaction_ocr_language_opt_mixed">中英混合</string>
-    <string name="param_vflow_interaction_ocr_language_opt_chinese">中文</string>
-    <string name="param_vflow_interaction_ocr_language_opt_english">英文</string>
-    <string name="param_vflow_interaction_ocr_search_strategy_name">查找策略</string>
-    <string name="param_vflow_interaction_ocr_search_strategy_opt_default">默认 (从上到下)</string>
-    <string name="param_vflow_interaction_ocr_search_strategy_opt_center">最接近中心</string>
-    <string name="param_vflow_interaction_ocr_search_strategy_opt_confidence">置信度最高</string>
-    <string name="param_vflow_interaction_ocr_region_name">识别区域（可选）</string>
-    <string name="param_vflow_interaction_ocr_region_hint">留空则识别全屏</string>
-    <string name="output_vflow_interaction_ocr_success_name">是否成功</string>
-    <string name="output_vflow_interaction_ocr_full_text_name">识别到的文字</string>
-    <string name="output_vflow_interaction_ocr_text_list_name">文本列表</string>
-    <string name="output_vflow_interaction_ocr_structured_json_name">结构化 JSON</string>
-    <string name="output_vflow_interaction_ocr_found_name">是否找到</string>
-    <string name="output_vflow_interaction_ocr_count_name">找到数量</string>
-    <string name="output_vflow_interaction_ocr_first_match_name">第一个结果 (区域)</string>
-    <string name="output_vflow_interaction_ocr_first_center_name">第一个结果 (中心坐标)</string>
-    <string name="output_vflow_interaction_ocr_all_matches_name">所有结果 (区域列表)</string>
-    <string name="output_vflow_interaction_ocr_all_centers_name">所有结果 (中心坐标列表)</string>
 
     <!-- vflow.interaction.screen_operation -->
     <string name="module_vflow_interaction_screen_operation_name">屏幕操作</string>
@@ -1702,7 +1423,6 @@
     <string name="option_vflow_interaction_find_until_match_regex">正则</string>
     <string name="option_vflow_interaction_find_until_search_auto">自动</string>
     <string name="option_vflow_interaction_find_until_search_accessibility">无障碍</string>
-    <string name="option_vflow_interaction_find_until_search_ocr">OCR</string>
 
     <!-- vflow.interaction.ui_selector -->
     <string name="module_vflow_interaction_ui_selector_name">UI选择器</string>
@@ -1730,8 +1450,6 @@
     <string name="summary_vflow_snippet_find_until">查找直到找到文本 </string>
 
     <!-- vflow.ai.completion -->
-    <string name="module_vflow_ai_completion_desc">调用大模型 API (OpenAI/DeepSeek) 进行智能对话。</string>
-    <string name="module_vflow_ai_completion_name">AI 对话</string>
     <string name="param_vflow_ai_completion_api_key_name">API Key</string>
     <string name="param_vflow_ai_completion_base_url_name">Base URL</string>
     <string name="param_vflow_ai_completion_model_name">模型</string>
@@ -1740,8 +1458,6 @@
     <string name="param_vflow_ai_completion_show_advanced_name">显示高级</string>
     <string name="param_vflow_ai_completion_system_prompt_name">系统提示词</string>
     <string name="param_vflow_ai_completion_temperature_name">随机性</string>
-    <string name="output_vflow_ai_completion_result_name">回答内容</string>
-    <string name="output_vflow_ai_completion_success_name">是否成功</string>
     <string name="summary_vflow_ai_completion_request"> 发送请求</string>
     <string name="summary_vflow_ai_completion_send">向 </string>
     <string name="summary_vflow_ai_completion_with"> 向 $provider 发送：</string>
@@ -1755,9 +1471,6 @@
     <string name="error_vflow_ai_completion_request_failed">请求失败</string>
     <string name="error_vflow_ai_completion_server_returned">服务器返回了空内容</string>
     <string name="msg_vflow_ai_completion_thinking">正在思考 (%s)...</string>
-    <string name="option_vflow_ai_completion_provider_custom">自定义</string>
-    <string name="option_vflow_ai_completion_provider_deepseek">DeepSeek</string>
-    <string name="option_vflow_ai_completion_provider_openai">OpenAI</string>
 
     <!-- vflow.system.capture_screen -->
     <string name="module_vflow_system_capture_screen_desc">捕获当前屏幕内容。</string>
@@ -1942,27 +1655,6 @@
     <string name="option_vflow_interaction_find_element_selection_top">最接近顶部</string>
 
     <!-- vflow.interaction.operit -->
-    <string name="module_vflow_interaction_operit_desc">与 Operit AI 助手交互：发送消息或触发工作流。</string>
-    <string name="module_vflow_interaction_operit_name">Operit 交互</string>
-    <string name="param_vflow_interaction_operit_auto_exit_after_ms_name">自动退出时间(毫秒)</string>
-    <string name="param_vflow_interaction_operit_chat_id_name">对话ID</string>
-    <string name="param_vflow_interaction_operit_create_new_chat_name">创建新对话</string>
-    <string name="param_vflow_interaction_operit_group_name">分组名称</string>
-    <string name="param_vflow_interaction_operit_message_name">消息内容</string>
-    <string name="param_vflow_interaction_operit_mode_name">交互模式</string>
-    <string name="param_vflow_interaction_operit_request_id_name">请求ID</string>
-    <string name="param_vflow_interaction_operit_show_floating_name">显示悬浮窗</string>
-    <string name="param_vflow_interaction_operit_stop_after_name">执行后停止</string>
-    <string name="param_vflow_interaction_operit_timeout_ms_name">超时时间(毫秒)</string>
-    <string name="param_vflow_interaction_operit_wait_for_result_name">等待结果</string>
-    <string name="param_vflow_interaction_operit_workflow_action_name">工作流Action</string>
-    <string name="param_vflow_interaction_operit_workflow_extras_name">工作流参数</string>
-    <string name="output_vflow_interaction_operit_ai_response_name">AI回复</string>
-    <string name="output_vflow_interaction_operit_chat_id_name">对话ID</string>
-    <string name="output_vflow_interaction_operit_error_name">错误信息</string>
-    <string name="output_vflow_interaction_operit_success_name">是否成功</string>
-    <string name="summary_vflow_interaction_operit_send">向 Operit 发送消息</string>
-    <string name="summary_vflow_interaction_operit_trigger">触发 Operit 工作流 </string>
     <string name="error_vflow_interaction_operit_action_empty">工作流Action不能为空</string>
     <string name="error_vflow_interaction_operit_broadcast_failed">发送广播失败：%s</string>
     <string name="error_vflow_interaction_operit_error">Operit 返回错误</string>
@@ -1974,8 +1666,6 @@
     <string name="msg_vflow_interaction_operit_timeout">等待结果超时，但消息已发送</string>
     <string name="msg_vflow_interaction_operit_triggered">工作流已触发</string>
     <string name="msg_vflow_interaction_operit_triggering">正在触发工作流：%s</string>
-    <string name="option_vflow_interaction_operit_mode_chat">发送消息</string>
-    <string name="option_vflow_interaction_operit_mode_workflow">触发工作流</string>
 
     <!-- vflow.logic.call_workflow -->
     <string name="module_vflow_logic_call_workflow_desc">将另一个工作流作为子程序执行</string>
@@ -2124,29 +1814,11 @@
     <string name="msg_vflow_scripted_executing">正在执行脚本...</string>
 
     <!-- vflow.shizuku.alipay_shortcuts -->
-    <string name="module_vflow_shizuku_alipay_shortcuts_desc">快速访问支付宝的扫一扫、付款码、收款码等功能。</string>
-    <string name="module_vflow_shizuku_alipay_shortcuts_name">支付宝</string>
-    <string name="param_vflow_shizuku_alipay_shortcuts_action_name">操作</string>
-    <string name="output_vflow_shizuku_alipay_shortcuts_result_name">命令输出</string>
-    <string name="error_vflow_shizuku_alipay_shortcuts_invalid">无效操作</string>
-    <string name="error_vflow_shizuku_alipay_shortcuts_no_action">未选择操作</string>
-    <string name="msg_vflow_shizuku_alipay_shortcuts_executing">正在执行快捷操作...</string>
-    <string name="option_vflow_shizuku_alipay_shortcuts_action_pay">付款码</string>
-    <string name="option_vflow_shizuku_alipay_shortcuts_action_receive">收款码</string>
-    <string name="option_vflow_shizuku_alipay_shortcuts_action_scan">扫一扫</string>
 
     <!-- vflow.shizuku.coloros_shortcuts -->
-    <string name="module_vflow_shizuku_coloros_shortcuts_desc">执行 ColorOS 系统相关的快捷操作。</string>
-    <string name="module_vflow_shizuku_coloros_shortcuts_name">ColorOS</string>
-    <string name="param_vflow_shizuku_coloros_shortcuts_action_name">操作</string>
     <string name="output_vflow_shizuku_coloros_shortcuts_result_name">命令输出</string>
-    <string name="option_vflow_shizuku_coloros_shortcuts_action_assistant">小布助手</string>
-    <string name="option_vflow_shizuku_coloros_shortcuts_action_memory">小布记忆</string>
-    <string name="option_vflow_shizuku_coloros_shortcuts_action_record">开始录制</string>
 
     <!-- vflow.shizuku.gemini_shortcut -->
-    <string name="module_vflow_shizuku_gemini_shortcut_desc">启动 Google Gemini 语音助手。</string>
-    <string name="module_vflow_shizuku_gemini_shortcut_name">Gemini 助手</string>
     <string name="output_vflow_shizuku_gemini_shortcut_result_name">命令输出</string>
 
     <!-- vflow.shizuku.shell_command -->
@@ -2167,13 +1839,8 @@
     <string name="option_vflow_shizuku_shell_command_mode_core_root">Core(Root)</string>
 
     <!-- vflow.shizuku.wechat_shortcuts -->
-    <string name="module_vflow_shizuku_wechat_shortcuts_desc">快速访问微信的收款码、付款码等功能。</string>
-    <string name="module_vflow_shizuku_wechat_shortcuts_name">微信</string>
-    <string name="param_vflow_shizuku_wechat_shortcuts_action_name">操作</string>
     <string name="output_vflow_shizuku_wechat_shortcuts_result_name">命令输出</string>
-    <string name="option_vflow_shizuku_wechat_shortcuts_action_pay">付款码</string>
     <string name="option_vflow_shizuku_wechat_shortcuts_action_receive">收款码</string>
-    <string name="option_vflow_shizuku_wechat_shortcuts_action_scan">扫一扫</string>
 
     <!-- vflow.system.bluetooth -->
     <string name="module_vflow_system_bluetooth_desc">开启、关闭或切换蓝牙状态。</string>
@@ -2239,31 +1906,11 @@
     <string name="option_vflow_system_invoke_mode_uri">链接/Uri</string>
 
     <!-- vflow.system.read_sms -->
-    <string name="module_vflow_system_read_sms_desc">按条件查找短信，支持验证码提取。</string>
-    <string name="module_vflow_system_read_sms_name">读取短信</string>
-    <string name="param_vflow_system_read_sms_content_name">内容包含</string>
-    <string name="param_vflow_system_read_sms_extract_code_name">提取验证码</string>
-    <string name="param_vflow_system_read_sms_filter_by_name">筛选方式</string>
-    <string name="param_vflow_system_read_sms_max_scan_name">最大扫描数量</string>
-    <string name="param_vflow_system_read_sms_sender_name">发件人号码</string>
     <string name="output_vflow_system_read_sms_content_name">短信全文</string>
     <string name="output_vflow_system_read_sms_found_name">找到</string>
     <string name="output_vflow_system_read_sms_sender_name">发件人号码</string>
     <string name="output_vflow_system_read_sms_timestamp_name">接收时间</string>
     <string name="output_vflow_system_read_sms_verification_code_name">提取的验证码</string>
-    <string name="summary_vflow_system_read_sms_prefix">读取短信</string>
-    <string name="summary_vflow_system_read_sms_from">来自</string>
-    <string name="summary_vflow_system_read_sms_content">内容</string>
-    <string name="summary_vflow_system_read_sms_code">验证码</string>
-    <string name="summary_vflow_system_read_sms_suffix">的短信</string>
-    <string name="summary_vflow_system_read_sms_latest">最新短信</string>
-    <string name="msg_vflow_system_read_sms_found">找到匹配短信: 来自 %s</string>
-    <string name="msg_vflow_system_read_sms_not_found">未找到匹配的短信</string>
-    <string name="msg_vflow_system_read_sms_scanning">正在扫描最近 %d 条短信...</string>
-    <string name="option_vflow_system_read_sms_filter_both">发件人与内容</string>
-    <string name="option_vflow_system_read_sms_filter_content">包含内容</string>
-    <string name="option_vflow_system_read_sms_filter_latest">最新一条</string>
-    <string name="option_vflow_system_read_sms_filter_sender">来自发件人</string>
 
     <!-- vflow.system.share -->
     <string name="module_vflow_system_share_desc">使用系统分享功能分享文本或图片。</string>
@@ -2282,28 +1929,6 @@
     <!-- vflow.system.wifi -->
     <string name="module_vflow_system_wifi_desc">开启、关闭或切换 Wi-Fi 状态。</string>
     <string name="module_vflow_system_wifi_name">Wi-Fi 设置</string>
-    <string name="module_vflow_integration_flclash_name">FlClash</string>
-    <string name="module_vflow_integration_flclash_desc">向 FlClash 发送启动、停止或切换代理状态的广播。</string>
-    <string name="param_vflow_integration_flclash_action_name">操作</string>
-    <string name="option_vflow_integration_flclash_action_start">启动</string>
-    <string name="option_vflow_integration_flclash_action_stop">停止</string>
-    <string name="option_vflow_integration_flclash_action_toggle">切换</string>
-    <string name="output_vflow_integration_flclash_success_name">成功</string>
-    <string name="output_vflow_integration_flclash_action_name">Action</string>
-    <string name="summary_vflow_integration_flclash_prefix">FlClash</string>
-    <string name="module_vflow_integration_clash_meta_name">Clash Meta</string>
-    <string name="module_vflow_integration_clash_meta_desc">向 Clash Meta for Android 发送启动、停止或切换代理状态的控制 Intent。</string>
-    <string name="param_vflow_integration_clash_meta_action_name">操作</string>
-    <string name="option_vflow_integration_clash_meta_action_start">启动</string>
-    <string name="option_vflow_integration_clash_meta_action_stop">停止</string>
-    <string name="option_vflow_integration_clash_meta_action_toggle">切换</string>
-    <string name="output_vflow_integration_clash_meta_success_name">成功</string>
-    <string name="output_vflow_integration_clash_meta_action_name">Action</string>
-    <string name="summary_vflow_integration_clash_meta_prefix">Clash Meta</string>
-    <string name="module_vflow_integration_ithome_check_in_name">IT之家签到</string>
-    <string name="module_vflow_integration_ithome_check_in_desc">打开 IT之家并完成每日签到。</string>
-    <string name="output_vflow_integration_ithome_check_in_success_name">成功</string>
-    <string name="summary_vflow_integration_ithome_check_in">IT之家签到</string>
     <string name="param_vflow_system_wifi_state_name">状态</string>
     <string name="output_vflow_system_wifi_success_name">成功</string>
     <string name="summary_vflow_system_wifi_suffix">WiFi</string>
@@ -3114,45 +2739,10 @@
     <string name="output_vflow_system_battery_temperature_name">电池温度</string>
 
     <!-- vflow.device.take_photo -->
-    <string name="module_vflow_device_take_photo_name">拍照</string>
-    <string name="module_vflow_device_take_photo_desc">使用前置或后置摄像头拍照并保存为图片文件。</string>
-    <string name="param_vflow_device_take_photo_camera_name">摄像头</string>
-    <string name="option_vflow_device_take_photo_camera_back">后置摄像头</string>
-    <string name="option_vflow_device_take_photo_camera_front">前置摄像头</string>
-    <string name="param_vflow_device_take_photo_flash_name">闪光灯</string>
-    <string name="option_vflow_device_take_photo_flash_off">关闭</string>
-    <string name="option_vflow_device_take_photo_flash_auto">自动</string>
-    <string name="option_vflow_device_take_photo_flash_on">开启</string>
-    <string name="option_vflow_device_take_photo_flash_torch">常亮</string>
-    <string name="param_vflow_device_take_photo_quality_name">图片质量 (10-100)</string>
-    <string name="param_vflow_device_take_photo_save_path_name">保存路径 (留空自动生成)</string>
-    <string name="output_vflow_device_take_photo_success_name">是否成功</string>
-    <string name="output_vflow_device_take_photo_image_name">图片对象</string>
-    <string name="output_vflow_device_take_photo_file_name">文件对象</string>
-    <string name="output_vflow_device_take_photo_path_name">文件路径</string>
-    <string name="summary_vflow_device_take_photo">拍照 (%1$s)</string>
-    <string name="msg_vflow_device_take_photo_opening">正在打开相机...</string>
     <string name="msg_vflow_device_take_photo_capturing">正在拍照...</string>
     <string name="msg_vflow_device_take_photo_saving">正在保存照片...</string>
 
     <!-- vflow.device.record_audio -->
-    <string name="module_vflow_device_record_audio_name">录音</string>
-    <string name="module_vflow_device_record_audio_desc">使用麦克风录制指定时长的音频并保存为文件。</string>
-    <string name="param_vflow_device_record_audio_duration_name">录音时长 (秒)</string>
-    <string name="param_vflow_device_record_audio_save_path_name">保存路径 (留空自动生成)</string>
-    <string name="param_vflow_device_record_audio_source_name">音频源</string>
-    <string name="option_vflow_device_record_audio_source_mic">麦克风</string>
-    <string name="option_vflow_device_record_audio_source_camcorder">摄像机麦克风</string>
-    <string name="option_vflow_device_record_audio_source_voice_recognition">语音识别源</string>
-    <string name="param_vflow_device_record_audio_format_name">音频格式</string>
-    <string name="option_vflow_device_record_audio_format_m4a">M4A (AAC)</string>
-    <string name="option_vflow_device_record_audio_format_3gp">3GP (AMR)</string>
-    <string name="output_vflow_device_record_audio_success_name">是否成功</string>
-    <string name="output_vflow_device_record_audio_file_name">文件对象</string>
-    <string name="output_vflow_device_record_audio_path_name">文件路径</string>
-    <string name="output_vflow_device_record_audio_duration_name">实际录制时长</string>
-    <string name="summary_vflow_device_record_audio">录音 (%1$s 秒)</string>
-    <string name="msg_vflow_device_record_audio_recording">正在录音: %1$d秒 / %2$d秒</string>
 
     <!-- Shared Summaries -->
     <string name="summary_unknown_workflow">未知工作流</string>
@@ -3217,14 +2807,8 @@
     <string name="gkd_subscription_url">订阅链接</string>
     <string name="gkd_subscription_url_hint">gkd 订阅规则的 URL (如 https://raw.githubusercontent.com/...)</string>
     <string name="gkd_download_button">下载/更新订阅</string>
-    <string name="gkd_downloading">下载中...</string>
-    <string name="gkd_download_success">下载成功</string>
-    <string name="gkd_download_empty">订阅内容为空</string>
-    <string name="gkd_download_failed">下载失败: %d</string>
-    <string name="gkd_download_error">下载错误: %s</string>
     <string name="gkd_subscription_file">规则文件路径</string>
     <string name="gkd_subscription_file_hint">本地规则文件路径 (可选)</string>
-    <string name="gkd_rules_dir_hint">规则目录: %s</string>
     <string name="gkd_rules_dir_hint_default">规则目录: /sdcard/vFlow/temp/gkd_rules</string>
 
     <!-- Shared Notification Labels -->
@@ -3256,63 +2840,16 @@
     <string name="summary_vflow_logic_loop_between">之间</string>
     <string name="summary_vflow_logic_loop_between_suffix">次</string>
     <string name="button_edit_gkd_rules">编辑规则文件</string>
-    <string name="param_vflow_data_crypto_operation_name">操作</string>
-    <string name="param_vflow_data_crypto_source_text_name">内容</string>
-    <string name="param_vflow_data_crypto_text_encoding_name">文本编码</string>
-    <string name="param_vflow_data_crypto_key_name">密钥</string>
-    <string name="param_vflow_data_crypto_key_encoding_name">密钥编码</string>
-    <string name="param_vflow_data_crypto_cipher_mode_name">模式</string>
-    <string name="param_vflow_data_crypto_padding_name">填充</string>
-    <string name="param_vflow_data_crypto_iv_name">IV</string>
-    <string name="param_vflow_data_crypto_iv_encoding_name">IV 编码</string>
-    <string name="param_vflow_data_crypto_ciphertext_encoding_name">密文编码</string>
     <string name="output_vflow_data_crypto_result_text_name">结果文本</string>
-    <string name="option_vflow_data_crypto_encrypt">加密</string>
-    <string name="option_vflow_data_crypto_decrypt">解密</string>
-    <string name="option_vflow_data_crypto_mode_ecb">ECB</string>
-    <string name="option_vflow_data_crypto_mode_cbc">CBC</string>
-    <string name="option_vflow_data_crypto_padding_pkcs5">PKCS5Padding</string>
-    <string name="option_vflow_data_crypto_padding_no">NoPadding</string>
     <string name="option_vflow_data_crypto_binary_encoding_base64">Base64</string>
     <string name="option_vflow_data_crypto_binary_encoding_hex">Hex</string>
     <string name="option_vflow_data_crypto_text_encoding_utf8">UTF-8</string>
     <string name="option_vflow_data_crypto_text_encoding_hex">Hex</string>
     <string name="option_vflow_data_crypto_text_encoding_base64">Base64</string>
     <string name="option_vflow_data_crypto_text_encoding_latin1">Latin1</string>
-    <string name="label_vflow_data_crypto_plain_text">明文</string>
-    <string name="label_vflow_data_crypto_cipher_text">密文</string>
-    <string name="error_vflow_data_crypto_param_error">参数错误</string>
     <string name="error_vflow_data_crypto_execution_error">执行出错</string>
-    <string name="error_vflow_data_crypto_invalid_key_length">密钥长度不正确，需要 %1$s 字节。</string>
-    <string name="error_vflow_data_crypto_invalid_iv_length">CBC 模式下 IV 长度必须为 %1$d 字节。</string>
-    <string name="error_vflow_data_crypto_invalid_block_size">%1$s长度必须是 %2$d 字节的整数倍。</string>
-    <string name="error_vflow_data_crypto_key_required">密钥不能为空。</string>
-    <string name="error_vflow_data_crypto_failed">加解密失败</string>
     <string name="error_vflow_data_url_encode_failed">URL 编码失败</string>
     <string name="error_vflow_data_url_decode_failed">URL 解码失败</string>
-    <string name="param_vflow_feishu_upload_access_token_name">访问令牌</string>
-    <string name="param_vflow_feishu_upload_file_name">文件</string>
-    <string name="param_vflow_feishu_upload_file_name_name">文件名</string>
-    <string name="param_vflow_feishu_upload_parent_type_name">上传点类型</string>
-    <string name="param_vflow_feishu_upload_parent_node_name">文档 Token</string>
-    <string name="param_vflow_feishu_upload_extra_name">额外参数</string>
-    <string name="param_vflow_feishu_upload_timeout_name">超时(秒)</string>
-    <string name="hint_vflow_feishu_upload_access_token">留空则使用设置中自动获取并缓存的飞书访问令牌</string>
-    <string name="hint_vflow_feishu_upload_file">选择或引用要上传的图片文件</string>
-    <string name="hint_vflow_feishu_upload_file_name">留空则使用原始文件名</string>
-    <string name="hint_vflow_feishu_upload_parent_node">要上传到的云文档 token</string>
-    <string name="hint_vflow_feishu_upload_extra">JSON 格式，如 {\"drive_route_token\":\"xxx\"}</string>
-    <string name="option_vflow_feishu_upload_parent_type_doc_image">旧版文档图片</string>
-    <string name="option_vflow_feishu_upload_parent_type_docx_image">新版文档图片</string>
-    <string name="option_vflow_feishu_upload_parent_type_sheet_image">电子表格图片</string>
-    <string name="option_vflow_feishu_upload_parent_type_doc_file">旧版文档文件</string>
-    <string name="option_vflow_feishu_upload_parent_type_docx_file">新版文档文件</string>
-    <string name="option_vflow_feishu_upload_parent_type_sheet_file">电子表格文件</string>
-    <string name="option_vflow_feishu_upload_parent_type_bitable_image">多维表格图片</string>
-    <string name="option_vflow_feishu_upload_parent_type_bitable_file">多维表格文件</string>
-    <string name="output_vflow_feishu_upload_file_token_name">文件 Token</string>
-    <string name="output_vflow_feishu_upload_code_name">响应码</string>
-    <string name="output_vflow_feishu_upload_msg_name">响应消息</string>
     <string name="option_vflow_logic_condition_exists">存在</string>
     <string name="option_vflow_logic_condition_not_exists">不存在</string>
     <string name="option_vflow_logic_condition_is_empty">为空</string>
@@ -3333,11 +2870,6 @@
     <string name="option_vflow_logic_condition_is_true">为真</string>
     <string name="option_vflow_logic_condition_is_false">为假</string>
     <string name="summary_vflow_interaction_and_output">并输出坐标</string>
-    <string name="summary_vflow_agent_background_prefix">虚拟屏幕</string>
-    <string name="summary_vflow_device_ocr_find_in">在图片中</string>
-    <string name="summary_vflow_device_ocr_find_middle">查找</string>
-    <string name="summary_vflow_device_ocr_recognize">识别图片中的文字</string>
-    <string name="summary_vflow_device_ocr_text_in_image">中的文字</string>
     <string name="summary_vflow_device_swipe_from">从</string>
     <string name="summary_vflow_device_swipe_to">滑动到</string>
     <string name="summary_vflow_device_long_press">长按</string>
@@ -3362,22 +2894,7 @@
     <string name="summary_vflow_data_create_value_separator">=</string>
     <string name="summary_vflow_data_get_variable">读取变量 </string>
     <string name="param_vflow_file_source_image">源图片</string>
-    <string name="param_vflow_network_ai_provider">服务商</string>
-    <string name="param_vflow_network_ai_model">模型</string>
-    <string name="param_vflow_network_ai_prompt">提示词</string>
-    <string name="param_vflow_network_ai_system_prompt">系统提示词</string>
-    <string name="param_vflow_network_ai_temperature">随机性</string>
-    <string name="param_vflow_network_ai_show_advanced">显示高级</string>
-    <string name="summary_vflow_network_ai_prefix">向 </string>
-    <string name="summary_vflow_network_ai_middle"> 发送请求</string>
-    <string name="summary_vflow_network_ai_with">向 %s 发送: </string>
-    <string name="summary_vflow_shizuku_alipay">支付宝: </string>
-    <string name="summary_vflow_shizuku_wechat">微信: </string>
-    <string name="summary_vflow_shizuku_coloros" translatable="false">ColorOS: </string>
-    <string name="summary_vflow_shizuku_gemini">启动 Gemini 助理</string>
     <string name="summary_vflow_shizuku_shell">使用 %s 执行命令 </string>
-    <string name="param_vflow_network_ai_base_url">Base URL</string>
-    <string name="param_vflow_network_ai_api_key">API Key</string>
     <string name="output_vflow_ui_component_base_component_name">组件对象</string>
     <string name="output_vflow_ui_component_base_id_name">组件ID</string>
     <string name="label_vflow_core_swipe_from">从</string>

@@ -66,8 +66,6 @@
 # 8. 忽略 XR/javax 警告
 -dontwarn javax.script.**
 -dontwarn org.luaj.vm2.script.**
--dontwarn com.android.extensions.xr.**
--dontwarn com.google.androidxr.**
 -dontwarn org.apache.bcel.classfile.**
 -dontwarn org.apache.bcel.generic.**
 
@@ -76,18 +74,9 @@
 -keep class com.chaomixian.vflow.data.update.** { *; }
 -keep class com.chaomixian.vflow.data.repository.api.** { *; }
 
-# 9.1 保留 API 协议模型与认证持久化模型
--keep class com.chaomixian.vflow.api.model.** { *; }
--keep class com.chaomixian.vflow.api.auth.** { *; }
-
 # 9.2 保留日志与轻量本地持久化 DTO
 -keep class com.chaomixian.vflow.core.logging.** { *; }
 -keep class com.chaomixian.vflow.core.module.RecentModulesManager$RecentModuleRecord { *; }
-
-# 9.3 保留定义在 handler 文件中的请求 DTO
--keep class com.chaomixian.vflow.api.handler.BatchExportRequest { *; }
--keep class com.chaomixian.vflow.api.handler.ImportWorkflowDataRequest { *; }
--keep class com.chaomixian.vflow.api.handler.WorkflowImportData { *; }
 
 # 10. 保留 Shizuku & AIDL 相关
 -keep class com.chaomixian.vflow.services.IShizukuUserService { *; }
@@ -95,10 +84,6 @@
 -keep class com.chaomixian.vflow.services.ShizukuUserService { *; }
 # 保留 Shizuku 官方库的 provider
 -keep class dev.rikka.shizuku.** { *; }
-
-# 11. 保留 ML Kit (文字识别)
--keep class com.google.mlkit.** { *; }
--keep class com.google.android.gms.tasks.** { *; }
 
 # 12. 保留 Kotlin Coroutines (协程) 内部组件
 -keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
@@ -182,22 +167,9 @@
 -keepclassmembers class org.opencv.** { *; }
 -dontwarn org.opencv.**
 
-# 26. PP-OCRv5 JNI / Gson bridge
-# PpOcrV5Native is called by static JNI symbol names, and Gson fills the
-# PpOcrV5NativeResponse data classes by field name.
--keep class com.chaomixian.vflow.ocr.** { *; }
 -keepclasseswithmembernames class * {
     native <methods>;
 }
-
-# 27. Sherpa-ncnn JNI 通过固定字段名读取 Kotlin 配置对象
-# release 混淆改名后会在 GetObjectField 时出现 fid == null
--keep class com.k2fsa.sherpa.ncnn.** { *; }
-
-# 28. ONNX Runtime JNI 会按固定签名反射/构造 Java 类型
-# release 混淆 ai.onnxruntime 包后会在 NodeInfo/ValueInfo 等桥接类型上触发 NoSuchMethodError
--keep class ai.onnxruntime.** { *; }
--keep interface ai.onnxruntime.** { *; }
 
 # 29. Netty / Reactor / Lettuce 可选依赖 (Android 不需要)
 -dontwarn io.netty.util.internal.logging.Log4J**

@@ -35,8 +35,6 @@
     <string name="settings_switch_auto_check_updates_desc">Automatically check for new versions when opening Settings.</string>
     <string name="settings_switch_allow_show_on_lock_screen">Allow on lock screen</string>
     <string name="settings_switch_allow_show_on_lock_screen_desc">Allow dialogs and similar surfaces to appear on the lock screen.</string>
-    <string name="settings_switch_api_enabled">Enable Remote API</string>
-    <string name="settings_switch_api_enabled_desc">Allow workflow access and control through LAN</string>
 
 
     <string name="settings_section_debugging">Debugging</string>
@@ -358,12 +356,6 @@
     <string name="editor_toast_unknown_modules_removed">Automatically removed %d unknown or deprecated modules.</string>
     <string name="editor_button_stop">Stop</string>
     <string name="editor_toast_workflow_saved">Workflow saved</string>
-    <string name="editor_dialog_overwrite_title">Overwrite existing steps?</string>
-    <string name="editor_dialog_overwrite_message">AI has generated new workflow steps. Do you want to clear all current steps in the editor and apply the newly generated content?</string>
-    <string name="editor_button_overwrite">Overwrite</string>
-    <string name="editor_button_append_to_end">Append to end</string>
-    <string name="editor_toast_ai_workflow_applied">Applied AI-generated workflow</string>
-    <string name="editor_toast_steps_appended">Steps appended</string>
 
     <!-- Permission Activity -->
     <string name="permission_toast_shizuku_not_started">Shizuku is not started, please start Shizuku service first</string>
@@ -472,33 +464,7 @@
     <string name="overlay_ui_image_copied">Image copied to clipboard</string>
     <string name="overlay_ui_copy_image_failed">Failed to copy image: %s</string>
     <string name="overlay_ui_workflow_chooser_title">Choose Workflow to Run</string>
-    <string name="overlay_ui_speech_notification_content">Tap to start speech to text</string>
-    <string name="overlay_ui_speech_default_title">Speech to Text</string>
-    <string name="overlay_ui_speech_placeholder">Hold the button below to start speaking</string>
-    <string name="overlay_ui_speech_status_idle">Hold the button to record, release to stop.</string>
-    <string name="overlay_ui_speech_status_idle_offline">Offline recognition mode: hold the button to record, release to stop.</string>
-    <string name="overlay_ui_speech_status_initializing_local">Initializing the local Sherpa-ncnn recognizer…</string>
-    <string name="overlay_ui_speech_status_recording">Listening, keep speaking…</string>
-    <string name="overlay_ui_speech_status_processing">Processing recognition result…</string>
-    <string name="overlay_ui_speech_status_ready">Recognition complete. Hold again to continue or send now.</string>
-    <string name="overlay_ui_speech_status_no_match">No speech recognized. Hold to try again.</string>
-    <string name="overlay_ui_speech_status_switched_offline">Online recognition failed. Switched to offline recognition, please try again.</string>
-    <string name="overlay_ui_speech_button_hold">Hold to Talk</string>
-    <string name="overlay_ui_speech_button_release">Release to Stop</string>
-    <string name="overlay_ui_speech_button_preparing">Preparing…</string>
-    <string name="overlay_ui_speech_button_processing">Recognizing…</string>
-    <string name="overlay_ui_speech_send">Send</string>
-    <string name="overlay_ui_speech_not_available">Speech recognition is not available on this device</string>
-    <string name="overlay_ui_sherpa_model_missing">Local Sherpa-ncnn model is not installed. Go to Settings -> Module Config -> Sherpa Speech Models to download or import a model, then try again.</string>
-    <string name="overlay_ui_speech_permission_denied">Microphone permission not granted</string>
-    <string name="overlay_ui_speech_error_audio">Recording failed. Check microphone access.</string>
-    <string name="overlay_ui_speech_error_network">Network error. Speech recognition failed.</string>
-    <string name="overlay_ui_speech_error_busy">Speech recognition is busy. Try again later.</string>
-    <string name="overlay_ui_speech_error_server">Speech recognition service error</string>
-    <string name="overlay_ui_speech_error_timeout">Speech timeout. Try again.</string>
-    <string name="overlay_ui_speech_error_unknown">Speech recognition failed: %s</string>
     <string name="overlay_ui_speech_offline_pack_missing_title">Offline speech pack missing</string>
-    <string name="overlay_ui_speech_offline_pack_missing_message">The selected language does not have an offline speech pack installed. Download it in system voice settings and try again.</string>
     <string name="pose_trigger_record_button">Record 3-Axis Pose</string>
     <string name="pose_trigger_pose_not_recorded">No target pose recorded yet</string>
     <string name="pose_trigger_gravity_not_recorded">Gravity data not recorded yet. Re-record after enabling it.</string>
@@ -550,7 +516,6 @@
     <string name="ai_generate">AI Generate</string>
     <string name="editor_more_options">More options</string>
     <string name="editor_more_advanced_settings">Advanced Settings</string>
-    <string name="editor_more_ai_generate">AI Generate</string>
     <string name="editor_more_ui_inspector">UI Inspector</string>
     <string name="add_workflow">Add workflow</string>
 
@@ -692,17 +657,6 @@
     <string name="magic_variable_type_notification">Notification</string>
     <string name="magic_variable_type_event">Event</string>
     <string name="magic_variable_type_app">App</string>
-    <string name="ai_generation_requirement_required">Please enter your requirement</string>
-    <string name="ai_generation_api_key_required">Please enter an API key in settings</string>
-    <string name="ai_generation_generating">AI is thinking and generating the workflow...</string>
-    <string name="ai_generation_invalid_api_key">Invalid API key</string>
-    <string name="ai_generation_failed">Generation failed: %1$s</string>
-    <string name="ai_generation_stop_title">Stop generation?</string>
-    <string name="ai_generation_stop_message">AI is generating. Do you want to interrupt it?</string>
-    <string name="ai_generation_continue_waiting">Keep waiting</string>
-    <string name="ai_generation_stop_and_close">Stop and close</string>
-    <string name="hint_base_url">Base URL</string>
-    <string name="hint_api_key">API Key</string>
     <string name="text_ready">Ready</string>
     <string name="text_waiting_data">Waiting for data...</string>
     <string name="text_select_slot_1">Select Slot 1</string>
@@ -807,8 +761,6 @@
     <string name="text_shortcut_picker_empty">No shortcuts found</string>
     <string name="text_shortcut_picker_requires_shell">The shortcut picker needs Root or Shizuku to read system shortcut data</string>
     <string name="text_close">Close</string>
-    <string name="text_ai_assisted_generation">AI Assisted Generation</string>
-    <string name="text_describe_requirements">Describe your requirements, AI will automatically build the workflow for you.</string>
     <string name="text_deepseek">DeepSeek</string>
     <string name="text_flags_integer">Flags (integer, separate with |)</string>
     <string name="text_openai">OpenAI</string>
@@ -871,7 +823,6 @@
     <string name="help_load_variables_copy">Copy mode: Copy initial values from source workflow</string>
     <string name="help_no_variables">No named variables in this workflow</string>
     <string name="button_clear">Clear</string>
-    <string name="label_generate_workflow">Generate Workflow</string>
     <string name="label_select_action">Select Action</string>
     <string name="label_recent_modules">Recently Used</string>
     <string name="label_featured_modules">Featured Modules</string>
@@ -940,7 +891,6 @@
     <string name="text_when_disconnected">When Disconnected</string>
     <string name="hint_model_name">Model Name</string>
     <string name="hint_system_prompt">System Prompt</string>
-    <string name="hint_ai_prompt">I want to...</string>
     <string name="text_launch_activity">Launch Activity</string>
     <string name="text_send_broadcast">Send Broadcast</string>
     <string name="text_start_service">Start Service</string>
@@ -1061,10 +1011,6 @@
     <string name="permission_desc_accessibility">Required for core automation features like clicks, find, and input.</string>
     <string name="permission_name_notifications">Notification Permission</string>
     <string name="permission_desc_notifications">Used to display Toast messages and send task result notifications.</string>
-    <string name="permission_name_microphone">Microphone Permission</string>
-    <string name="permission_desc_microphone">Used for voice input features such as speech-to-text.</string>
-    <string name="permission_name_camera">Camera Permission</string>
-    <string name="permission_desc_camera">Used for capturing photos and other image collection features.</string>
     <string name="permission_name_overlay">Overlay Permission</string>
     <string name="permission_desc_overlay">Allows the app to display input boxes and other windows while running in the background, essential for complex automation flows.</string>
     <string name="permission_name_notification_listener">Notification Listener</string>
@@ -1073,8 +1019,6 @@
     <string name="permission_desc_notification_policy">Allows the app to turn Android Do Not Disturb mode on, off, or toggle it.</string>
     <string name="permission_name_storage">Storage Access</string>
     <string name="permission_desc_storage">Allows vFlow to read and write scripts, resources, and logs in /sdcard/vFlow. Without this permission, execution logs are stored inside the app.</string>
-    <string name="permission_name_sms">SMS Permission</string>
-    <string name="permission_desc_sms">Used to receive and read SMS messages to trigger workflows. Includes receive and read SMS permissions.</string>
     <string name="permission_name_bluetooth">Bluetooth Permission</string>
     <string name="permission_desc_bluetooth">Used to control device Bluetooth on/off state.</string>
     <string name="permission_name_write_settings">Modify System Settings</string>
@@ -1288,49 +1232,7 @@
     <string name="key_tester_error">Error: %s</string>
 
     <!-- API Settings -->
-    <string name="api_settings_title">Remote API Settings</string>
-    <string name="api_settings_back">Back</string>
-    <string name="api_settings_server_status">Server Status</string>
-    <string name="api_settings_status_running">Running</string>
-    <string name="api_settings_status_stopped">Stopped</string>
-    <string name="api_settings_status_error">Error</string>
-    <string name="api_settings_server_url">Server URL: %s</string>
-    <string name="api_settings_server_config">Server Configuration</string>
-    <string name="api_settings_port">Port: %d</string>
-    <string name="api_settings_access_tokens">Access Tokens</string>
-    <string name="api_settings_generate_token">Generate Token</string>
-    <string name="api_settings_no_tokens">No active tokens</string>
-    <string name="api_settings_instructions">Instructions</string>
-    <string name="api_settings_instructions_text">
-1. Enable the server switch
-2. Visit the server URL to view API documentation
-3. Generate a token for authentication
-4. Add to request header: Authorization: Bearer &lt;token&gt;
-
-Note: Ensure device and web editor are on the same network
-    </string>
     <string name="api_settings_unknown_device">Unknown Device</string>
-    <string name="api_settings_device_id">Device ID: %s</string>
-    <string name="api_settings_token">Token: %s</string>
-    <string name="api_settings_expires_at">Expires: %s</string>
-    <string name="api_settings_revoke_token">Revoke Token</string>
-    <string name="api_settings_port_label">Port:</string>
-    <string name="api_settings_port_hint">8080</string>
-    <string name="api_settings_save">Save</string>
-    <string name="api_settings_cancel">Cancel</string>
-    <string name="api_settings_device_id_label">Device ID</string>
-    <string name="api_settings_device_name_label">Device Name (Optional)</string>
-    <string name="api_settings_token_generated">Token Generated</string>
-    <string name="api_settings_token_warning">Please save this token, it cannot be viewed again after closing</string>
-    <string name="api_settings_generate">Generate</string>
-    <string name="api_settings_copy">Copy</string>
-    <string name="api_settings_copied">Copied!</string>
-    <string name="api_settings_close">Close</string>
-    <string name="api_settings_toast_started">Remote API started</string>
-    <string name="api_settings_toast_start_failed">Failed to start, port may be in use</string>
-    <string name="api_settings_toast_stopped">Remote API stopped</string>
-    <string name="api_settings_label">API Settings</string>
-    <string name="api_settings_desc">View server status and manage access tokens</string>
     <string name="module_config_section_global_variables">Global Variables</string>
     <string name="global_variable_config_title">Global Variables</string>
     <string name="global_variable_config_desc">Persistent global variables shared across workflows.</string>

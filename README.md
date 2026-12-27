@@ -1,5 +1,5 @@
 > [!NOTE]
-> This is a modified fork of [ChaoMixian/vFlow](https://github.com/ChaoMixian/vFlow), based on v1.5.5 (December 2026). Changes: Umeng telemetry removed, AI chat removed, English as the default language with hard-coded Chinese text translated, `BLUETOOTH_SCAN` declared, and update checks pointed at this repository. Licensed under GPL-2.0 like the original.
+> This is a modified fork of [ChaoMixian/vFlow](https://github.com/ChaoMixian/vFlow), based on v1.5.5 (December 2026). Changes: Umeng telemetry removed, AI chat, AI modules, OCR, speech recognition, voice triggers, app-specific integrations (Feishu, WeChat, Alipay, ColorOS, ITHome, Clash, Gemini, Operit), remote API server, vFlow keyboard, SMS, camera, audio recording, GKD subscriptions and encryption modules removed, English as the default language with hard-coded Chinese text translated, `BLUETOOTH_SCAN` declared, and update checks pointed at this repository. Licensed under GPL-2.0 like the original.
 
 <p align="center">
   <img src="docs/readme_app_icon.svg" width="112" alt="vFlow App Icon" />

@@ -5,7 +5,6 @@ import com.chaomixian.vflow.core.workflow.model.ActionStep
 import com.chaomixian.vflow.core.workflow.module.data.FileOperationModule
 import com.chaomixian.vflow.core.workflow.module.data.TextProcessingModule
 import com.chaomixian.vflow.core.workflow.module.interaction.FindTextModule
-import com.chaomixian.vflow.core.workflow.module.interaction.OCRModule
 import com.chaomixian.vflow.core.workflow.module.system.GetAppUsageStatsModule
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -46,31 +45,6 @@ class ModuleOutputEnumNormalizationTest {
         val allResults = outputs.first { it.id == "all_results" }
         assertEquals(VTypeRegistry.COORDINATE.id, firstResult.typeName)
         assertEquals(VTypeRegistry.COORDINATE.id, allResults.listElementType)
-    }
-
-    @Test
-    fun `ocr outputs normalize legacy find mode`() {
-        val outputs = OCRModule().getOutputs(
-            step("vflow.interaction.ocr", "mode", "查找文本")
-        )
-
-        assertTrue(outputs.any { it.id == "found" })
-        assertTrue(outputs.any { it.id == "all_matches" })
-    }
-
-    @Test
-    fun `ocr recognize outputs include structured json`() {
-        val outputs = OCRModule().getOutputs(
-            step("vflow.interaction.ocr", "mode", "识别全文")
-        )
-
-        assertTrue(outputs.any { it.id == "full_text" && it.typeName == VTypeRegistry.STRING.id })
-        assertTrue(outputs.any {
-            it.id == "text_list" &&
-                it.typeName == VTypeRegistry.LIST.id &&
-                it.listElementType == VTypeRegistry.STRING.id
-        })
-        assertTrue(outputs.any { it.id == "structured_json" && it.typeName == VTypeRegistry.STRING.id })
     }
 
     @Test

@@ -11,8 +11,6 @@ import com.chaomixian.vflow.core.workflow.model.Workflow
  * 它负责构建 Intent 并启动服务来传递指令。
  */
 object TriggerServiceProxy {
-    private const val VOICE_TRIGGER_MODULE_ID = "vflow.trigger.voice_template"
-
     private const val ACTION_WORKFLOW_CHANGED = "com.chaomixian.vflow.ACTION_WORKFLOW_CHANGED"
     private const val ACTION_WORKFLOW_REMOVED = "com.chaomixian.vflow.ACTION_WORKFLOW_REMOVED"
     private const val ACTION_RELOAD_TRIGGERS = "com.chaomixian.vflow.ACTION_RELOAD_TRIGGERS"
@@ -31,12 +29,6 @@ object TriggerServiceProxy {
             putExtra(EXTRA_TRIGGER_DELTA, delta)
         }
         context.startService(intent)
-
-        if (newWorkflow.hasTriggerType(VOICE_TRIGGER_MODULE_ID) ||
-            oldWorkflow?.hasTriggerType(VOICE_TRIGGER_MODULE_ID) == true
-        ) {
-            VoiceTriggerService.notifyWorkflowChanged(context, newWorkflow, oldWorkflow)
-        }
     }
 
     fun notifyWorkflowRemoved(context: Context, removedWorkflow: Workflow) {
@@ -51,10 +43,6 @@ object TriggerServiceProxy {
             putExtra(EXTRA_TRIGGER_DELTA, delta)
         }
         context.startService(intent)
-
-        if (removedWorkflow.hasTriggerType(VOICE_TRIGGER_MODULE_ID)) {
-            VoiceTriggerService.notifyWorkflowRemoved(context, removedWorkflow)
-        }
     }
 
     fun reloadTriggers(context: Context) {
@@ -62,7 +50,5 @@ object TriggerServiceProxy {
             action = ACTION_RELOAD_TRIGGERS
         }
         context.startService(intent)
-
-        VoiceTriggerService.reloadTriggers(context)
     }
 }

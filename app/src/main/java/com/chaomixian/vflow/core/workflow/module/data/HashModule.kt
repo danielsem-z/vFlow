@@ -23,7 +23,6 @@ class HashModule : BaseModule() {
         private const val ALG_SHA256 = "SHA-256"
         private const val ALG_SHA384 = "SHA-384"
         private const val ALG_SHA512 = "SHA-512"
-        private const val ALG_SM3 = "SM3"
 
         private val algorithmLegacyMap = mapOf(
             "md5" to ALG_MD5,
@@ -31,8 +30,7 @@ class HashModule : BaseModule() {
             "sha224" to ALG_SHA224,
             "sha256" to ALG_SHA256,
             "sha384" to ALG_SHA384,
-            "sha512" to ALG_SHA512,
-            "sm3" to ALG_SM3
+            "sha512" to ALG_SHA512
         )
     }
 
@@ -41,7 +39,7 @@ class HashModule : BaseModule() {
         nameStringRes = R.string.module_vflow_data_hash_name,
         descriptionStringRes = R.string.module_vflow_data_hash_desc,
         name = "Hash",
-        description = "Calculate text hashes with MD5, SHA, SM3 and other algorithms",
+        description = "Calculate text hashes with MD5 and SHA",
         iconRes = R.drawable.rounded_chef_hat_24,
         category = "数据处理",
         categoryId = "data"
@@ -50,16 +48,16 @@ class HashModule : BaseModule() {
     override val aiMetadata = AiModuleMetadata(
         usageScopes = setOf(AiModuleUsageScope.TEMPORARY_WORKFLOW),
         riskLevel = AiModuleRiskLevel.READ_ONLY,
-        workflowStepDescription = "Hash text with common algorithms such as MD5, SHA-256, SHA-512, or SM3.",
+        workflowStepDescription = "Hash text with common algorithms such as MD5, SHA-256, or SHA-512.",
         inputHints = mapOf(
-            "algorithm" to "Use one of MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, or SM3.",
+            "algorithm" to "Use one of MD5, SHA-1, SHA-224, SHA-256, SHA-384, or SHA-512.",
             "source_text" to "Text to hash."
         ),
         requiredInputIds = setOf("algorithm", "source_text")
     )
 
     private val algorithms = listOf(
-        ALG_MD5, ALG_SHA1, ALG_SHA224, ALG_SHA256, ALG_SHA384, ALG_SHA512, ALG_SM3
+        ALG_MD5, ALG_SHA1, ALG_SHA224, ALG_SHA256, ALG_SHA384, ALG_SHA512
     )
 
     override fun getInputs(): List<InputDefinition> = listOf(
@@ -76,8 +74,7 @@ class HashModule : BaseModule() {
                 R.string.option_vflow_data_hash_sha224,
                 R.string.option_vflow_data_hash_sha256,
                 R.string.option_vflow_data_hash_sha384,
-                R.string.option_vflow_data_hash_sha512,
-                R.string.option_vflow_data_hash_sm3
+                R.string.option_vflow_data_hash_sha512
             ),
             legacyValueMap = algorithmLegacyMap,
             inputStyle = InputStyle.CHIP_GROUP

@@ -34,8 +34,6 @@
     <string name="settings_switch_auto_check_updates_desc">設定を入力すると、新しいバージョンが自動的にチェックされます。</string>
     <string name="settings_switch_allow_show_on_lock_screen">ロック画面の表示を許可する</string>
     <string name="settings_switch_allow_show_on_lock_screen_desc">ロック画面にポップアップが表示されるようにします。</string>
-    <string name="settings_switch_api_enabled">リモート API を有効にする</string>
-    <string name="settings_switch_api_enabled_desc">LAN経由でのワークフローへのアクセスと制御が可能</string>
     <string name="settings_section_debugging">デバッグ</string>
     <string name="settings_switch_enable_logging">デバッグログを記録する</string>
     <string name="settings_switch_enable_logging_desc">有効にすると、アプリケーションが強制終了されるまで、アプリケーションのすべてのログがメモリに記録されます。これにより、メモリ使用量がわずかに増加します。</string>
@@ -333,12 +331,6 @@
     <string name="editor_toast_unknown_modules_removed">%d 不明なモジュールまたは廃止されたモジュールは自動的に削除されました。</string>
     <string name="editor_button_stop">停止</string>
     <string name="editor_toast_workflow_saved">ワークフローが保存されました</string>
-    <string name="editor_dialog_overwrite_title">既存のステップを上書きしますか?</string>
-    <string name="editor_dialog_overwrite_message">AI が新しいワークフロー ステップを生成します。現在のエディターのすべてのステップをクリアして、新しく生成されたコンテンツを適用しますか?</string>
-    <string name="editor_button_overwrite">カバー</string>
-    <string name="editor_button_append_to_end">最後に追加</string>
-    <string name="editor_toast_ai_workflow_applied">AI が生成したワークフローを適用</string>
-    <string name="editor_toast_steps_appended">追加されたステップ</string>
     <string name="permission_toast_shizuku_not_started">Shizuku が開始されていません。最初に Shizuku サービスを開始してください。</string>
     <string name="toast_overlay_permission_required">クイック コントロール パネルを表示するには、フローティング ウィンドウの権限が必要です</string>
     <string name="toast_export_success">エクスポートに成功しました</string>
@@ -435,33 +427,7 @@
     <string name="overlay_ui_image_copied">画像をクリップボードにコピーしました</string>
     <string name="overlay_ui_copy_image_failed">画像のコピーに失敗しました: %s</string>
     <string name="overlay_ui_workflow_chooser_title">実行するワークフローを選択します</string>
-    <string name="overlay_ui_speech_notification_content">クリックして音声テキスト変換を開始します</string>
-    <string name="overlay_ui_speech_default_title">音声をテキストに変換</string>
-    <string name="overlay_ui_speech_placeholder">下のボタンを押し続けると話し始めます</string>
-    <string name="overlay_ui_speech_status_idle">ボタンを押し続けると録音が開始され、放すと停止します。</string>
-    <string name="overlay_ui_speech_status_idle_offline">ローカル認識モード: ボタンを押し続けると録音が開始され、放すと停止します。</string>
-    <string name="overlay_ui_speech_status_initializing_local">ローカルの Sherpa-ncnn エンジンを初期化しています...</string>
-    <string name="overlay_ui_speech_status_recording">聞いてください、話を続けてください...</string>
-    <string name="overlay_ui_speech_status_processing">認識結果を照合中...</string>
-    <string name="overlay_ui_speech_status_ready">認識が完了したら、押し続けて追加または直接送信できます。</string>
-    <string name="overlay_ui_speech_status_no_match">有効な音声が認識されませんでした。長押しして再試行してください。</string>
-    <string name="overlay_ui_speech_status_switched_offline">オンライン認識に失敗したため、自動的にローカル認識に切り替わりました。もう一度試してください。</string>
-    <string name="overlay_ui_speech_button_hold">押し続けて話す</string>
-    <string name="overlay_ui_speech_button_release">リリースして終了する</string>
-    <string name="overlay_ui_speech_button_preparing">準備中…</string>
-    <string name="overlay_ui_speech_button_processing">認識中…</string>
-    <string name="overlay_ui_speech_send">送信</string>
-    <string name="overlay_ui_speech_not_available">現在のデバイスは音声認識をサポートしていません</string>
-    <string name="overlay_ui_sherpa_model_missing">ローカルの Sherpa-ncnn モデルがインストールされていません。 [設定] -&gt; [モジュール構成] -&gt; [Sherpa Speech Model] に移動してモデルをダウンロードまたはインポートし、再試行してください。</string>
-    <string name="overlay_ui_speech_permission_denied">マイクの許可が与えられていません</string>
-    <string name="overlay_ui_speech_error_audio">録音に失敗しました。マイクを確認してください</string>
-    <string name="overlay_ui_speech_error_network">ネットワーク異常、音声認識失敗</string>
-    <string name="overlay_ui_speech_error_busy">音声認識サービスがビジー状態です。後でもう一度お試しください。</string>
-    <string name="overlay_ui_speech_error_server">音声認識サービス異常</string>
-    <string name="overlay_ui_speech_error_timeout">通話がタイムアウトしました。もう一度お試しください</string>
-    <string name="overlay_ui_speech_error_unknown">音声認識に失敗しました: %s</string>
     <string name="overlay_ui_speech_offline_pack_missing_title">オフライン音声パックがありません</string>
-    <string name="overlay_ui_speech_offline_pack_missing_message">現在の言語にはオフライン音声パッケージがインストールされていません。システムの音声設定に移動してダウンロードし、もう一度試してください。</string>
     <string name="pose_trigger_record_button">3軸姿勢を記録</string>
     <string name="pose_trigger_pose_not_recorded">ターゲットポーズがまだ記録されていません</string>
     <string name="pose_trigger_gravity_not_recorded">重力加速度はまだ記録されていません。開いたら再度録音してください。</string>
@@ -507,7 +473,6 @@
     <string name="ai_generate">AIが生成した</string>
     <string name="editor_more_options">その他のオプション</string>
     <string name="editor_more_advanced_settings">詳細設定</string>
-    <string name="editor_more_ai_generate">AIが生成した</string>
     <string name="editor_more_ui_inspector">UI 検査官</string>
     <string name="add_workflow">ワークフローの追加</string>
     <string name="workflow_metadata">メタデータ</string>
@@ -636,17 +601,6 @@
     <string name="magic_variable_type_notification">お知らせ</string>
     <string name="magic_variable_type_event">イベント</string>
     <string name="magic_variable_type_app">アプリケーション</string>
-    <string name="ai_generation_requirement_required">要件を入力してください</string>
-    <string name="ai_generation_api_key_required">構成に API キーを入力してください</string>
-    <string name="ai_generation_generating">AI が考えてワークフローを生成します...</string>
-    <string name="ai_generation_invalid_api_key">API キーが無効です</string>
-    <string name="ai_generation_failed">ビルドに失敗しました: %1$s</string>
-    <string name="ai_generation_stop_title">生成を停止しますか?</string>
-    <string name="ai_generation_stop_message">AI が生成されています。中断してもよろしいですか?</string>
-    <string name="ai_generation_continue_waiting">待ってください</string>
-    <string name="ai_generation_stop_and_close">停止して閉じる</string>
-    <string name="hint_base_url">ベースURL</string>
-    <string name="hint_api_key">API キー</string>
     <string name="text_ready">準備完了</string>
     <string name="text_waiting_data">データを待っています...</string>
     <string name="text_select_slot_1">スロット 1 を選択します</string>
@@ -751,8 +705,6 @@
     <string name="text_shortcut_picker_empty">利用可能なショートカットが見つかりません</string>
     <string name="text_shortcut_picker_requires_shell">ショートカット ピッカーでシステム ショートカット データを読み取るには、Root または Shizuku が必要です</string>
     <string name="text_close">オフ</string>
-    <string name="text_ai_assisted_generation">AI支援による発電</string>
-    <string name="text_describe_requirements">ニーズを説明すると、AI が自動的にワークフローを構築します。</string>
     <string name="text_deepseek">ディープシーク</string>
     <string name="text_flags_integer">フラグ (整数、| で区切られた複数)</string>
     <string name="text_openai">OpenAI</string>
@@ -815,7 +767,6 @@
     <string name="help_load_variables_copy">コピー モード: ソース ワークフローから初期値をコピーします。</string>
     <string name="help_no_variables">このワークフローには名前付き変数がありません</string>
     <string name="button_clear">クリア</string>
-    <string name="label_generate_workflow">ワークフローの生成</string>
     <string name="label_select_action">アクションを選択してください</string>
     <string name="label_recent_modules">最近使用した</string>
     <string name="label_featured_modules">注目のモジュール</string>
@@ -884,7 +835,6 @@
     <string name="text_when_disconnected">切断時</string>
     <string name="hint_model_name">機種名</string>
     <string name="hint_system_prompt">システムプロンプト</string>
-    <string name="hint_ai_prompt">したいです...</string>
     <string name="text_launch_activity">アクティビティの開始</string>
     <string name="text_send_broadcast">ブロードキャストを送信する</string>
     <string name="text_start_service">サービスの開始(サービス)</string>
@@ -1001,10 +951,6 @@
     <string name="permission_desc_accessibility">自動クリック、検索、入力などのコア機能を実装するために必要な権限。</string>
     <string name="permission_name_notifications">通知権限</string>
     <string name="permission_desc_notifications">トースト プロンプトの表示、タスク結果通知の送信などに使用されます。</string>
-    <string name="permission_name_microphone">マイクの許可</string>
-    <string name="permission_desc_microphone">音声テキスト変換などの音声入力機能に使用されます。</string>
-    <string name="permission_name_camera">カメラの許可</string>
-    <string name="permission_desc_camera">写真撮影などの画像取得機能に使用されます。</string>
     <string name="permission_name_overlay">フローティングウィンドウの権限</string>
     <string name="permission_desc_overlay">アプリケーションがバックグラウンドで実行中に入力ボックスなどのウィンドウを表示できるようにすることが、複雑な自動化プロセスを実現する鍵となります。</string>
     <string name="permission_name_notification_listener">使用権に関する通知</string>
@@ -1013,8 +959,6 @@
     <string name="permission_desc_notification_policy">アプリがシステムの「おやすみモード」をオン、オフ、または切り替えることを許可します。</string>
     <string name="permission_name_storage">ファイルアクセス権限</string>
     <string name="permission_desc_storage">vFlow が /sdcard/vFlow 内のスクリプト、リソース、ログを読み書きできるようにします。権限がない場合、実行ログはアプリ内に保存されます。</string>
-    <string name="permission_name_sms">SMS 権限</string>
-    <string name="permission_desc_sms">テキスト メッセージを受信して読み取って、対応するワークフローをトリガーするために使用されます。この権限グループには、テキスト メッセージの受信と読み取りが含まれます。</string>
     <string name="permission_name_bluetooth">Bluetooth の許可</string>
     <string name="permission_desc_bluetooth">デバイスの Bluetooth スイッチのステータスを制御するために使用されます。</string>
     <string name="permission_name_write_settings">システム設定を変更する</string>
@@ -1208,49 +1152,7 @@
     <string name="key_tester_deploy_tmp_failed">/data/local/tmp への展開が失敗しました: %s</string>
     <string name="key_tester_listening_hint">監視中...いずれかの物理ボタンを押します</string>
     <string name="key_tester_error">監視エラー: %s</string>
-    <string name="api_settings_title">リモートAPI設定</string>
-    <string name="api_settings_back">戻る</string>
-    <string name="api_settings_server_status">サーバーのステータス</string>
-    <string name="api_settings_status_running">ランニング</string>
-    <string name="api_settings_status_stopped">停止しました</string>
-    <string name="api_settings_status_error">エラー</string>
-    <string name="api_settings_server_url">サーバーアドレス: %s</string>
-    <string name="api_settings_server_config">サーバー構成</string>
-    <string name="api_settings_port">ポート: %d</string>
-    <string name="api_settings_access_tokens">アクセストークン</string>
-    <string name="api_settings_generate_token">トークンの生成</string>
-    <string name="api_settings_no_tokens">アクティブなトークンはまだありません</string>
-    <string name="api_settings_instructions">使用説明書</string>
-    <string name="api_settings_instructions_text">
-1. サーバー切り替えを有効にする
-2. サーバー アドレスにアクセスして API ドキュメントを表示します
-3. 認証用のトークンを生成する
-4. リクエストヘッダーに「Authorization: Bearer &lt;token&gt;」を追加します。
-
-注: デバイスと Web エディターが同じネットワーク上にあることを確認してください。
-    </string>
     <string name="api_settings_unknown_device">不明なデバイス</string>
-    <string name="api_settings_device_id">デバイスID: %s</string>
-    <string name="api_settings_token">トークン: %s</string>
-    <string name="api_settings_expires_at">有効期限: %s</string>
-    <string name="api_settings_revoke_token">トークンを取り消す</string>
-    <string name="api_settings_port_label">ポート:</string>
-    <string name="api_settings_port_hint">8080</string>
-    <string name="api_settings_save">保存</string>
-    <string name="api_settings_cancel">キャンセル</string>
-    <string name="api_settings_device_id_label">デバイスID</string>
-    <string name="api_settings_device_name_label">デバイス名 (オプション)</string>
-    <string name="api_settings_token_generated">トークンが生成されました</string>
-    <string name="api_settings_token_warning">このトークンを保存してください。ダイアログ ボックスを閉じると再度表示できなくなります。</string>
-    <string name="api_settings_generate">生成する</string>
-    <string name="api_settings_copy">コピー</string>
-    <string name="api_settings_copied">コピーしました！</string>
-    <string name="api_settings_close">オフ</string>
-    <string name="api_settings_toast_started">リモート API が開始されました</string>
-    <string name="api_settings_toast_start_failed">起動に失敗しました。ポートが占有されている可能性があります</string>
-    <string name="api_settings_toast_stopped">リモート API が停止しました</string>
-    <string name="api_settings_label">API 管理</string>
-    <string name="api_settings_desc">サーバーステータスの表示とアクセストークンの管理</string>
     <string name="module_config_section_global_variables">グローバル変数</string>
     <string name="global_variable_config_title">グローバル変数</string>
     <string name="global_variable_config_desc">ワークフロー全体で共有される永続的なグローバル変数。</string>

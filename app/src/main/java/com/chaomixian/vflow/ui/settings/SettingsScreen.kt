@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BedtimeOff
 import androidx.compose.material.icons.filled.BlurOn
 import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
@@ -47,9 +46,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Surface
@@ -93,8 +89,6 @@ data class SettingsScreenActions(
     val onOpenGlobalVariables: () -> Unit,
     val onSetAutoCheckUpdatesEnabled: (Boolean) -> Unit,
     val onSetAllowShowOnLockScreen: (Boolean) -> Unit,
-    val onSetApiEnabled: (Boolean) -> Unit,
-    val onOpenApiSettings: () -> Unit,
     val onSetProgressNotificationEnabled: (Boolean) -> Unit,
     val onSetBackgroundServiceNotificationEnabled: (Boolean) -> Unit,
     val onSetForceKeepAliveEnabled: (Boolean) -> Unit,
@@ -182,17 +176,6 @@ fun SettingsScreen(
     val autoCheckUpdatesSubtitle = stringResource(R.string.settings_switch_auto_check_updates_desc)
     val lockScreenTitle = stringResource(R.string.settings_switch_allow_show_on_lock_screen)
     val lockScreenSubtitle = stringResource(R.string.settings_switch_allow_show_on_lock_screen_desc)
-    val apiEnabledTitle = stringResource(R.string.settings_switch_api_enabled)
-    val apiEnabledSubtitle = stringResource(R.string.settings_switch_api_enabled_desc)
-    val apiSettingsTitle = stringResource(R.string.api_settings_label)
-    val apiSettingsSubtitle = stringResource(R.string.api_settings_desc)
-    val apiStatusValue = stringResource(
-        if (uiState.apiRunning) {
-            R.string.api_settings_status_running
-        } else {
-            R.string.api_settings_status_stopped
-        }
-    )
     val progressNotificationTitle = stringResource(R.string.settings_switch_progress_notification)
     val progressNotificationSubtitle = stringResource(R.string.settings_switch_progress_notification_desc)
     val backgroundServiceTitle = stringResource(R.string.settings_switch_background_service)
@@ -277,8 +260,6 @@ fun SettingsScreen(
         moduleConfigTitle, moduleConfigSubtitle,
         autoCheckUpdatesTitle, autoCheckUpdatesSubtitle,
         lockScreenTitle, lockScreenSubtitle,
-        apiEnabledTitle, apiEnabledSubtitle,
-        apiSettingsTitle, apiSettingsSubtitle, apiStatusValue,
         progressNotificationTitle, progressNotificationSubtitle,
         backgroundServiceTitle, backgroundServiceSubtitle, backgroundServiceInfo,
         forceKeepAliveTitle, forceKeepAliveSubtitle, forceKeepAliveInfo,
@@ -454,24 +435,6 @@ fun SettingsScreen(
                     position = SettingsGroupPosition.Middle,
                     checked = uiState.allowShowOnLockScreen,
                     onCheckedChange = actions.onSetAllowShowOnLockScreen
-                )
-                NativeSwitchRow(
-                    title = apiEnabledTitle,
-                    subtitle = apiEnabledSubtitle,
-                    icon = Icons.Default.Cloud,
-                    tone = cloudTone(),
-                    position = SettingsGroupPosition.Middle,
-                    checked = uiState.apiRunning,
-                    onCheckedChange = actions.onSetApiEnabled
-                )
-                NativeEntryRow(
-                    title = apiSettingsTitle,
-                    subtitle = apiSettingsSubtitle,
-                    value = apiStatusValue,
-                    icon = Icons.Default.Cloud,
-                    tone = cloudTone(),
-                    position = SettingsGroupPosition.Middle,
-                    onClick = actions.onOpenApiSettings
                 )
                 NativeSwitchRow(
                     title = progressNotificationTitle,

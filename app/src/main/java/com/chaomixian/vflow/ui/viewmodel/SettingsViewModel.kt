@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.chaomixian.vflow.api.ApiService
 import com.chaomixian.vflow.core.locale.LocaleManager
 import com.chaomixian.vflow.core.logging.DebugLogger
 import com.chaomixian.vflow.core.workflow.model.ActionStepExecutionSettings
@@ -44,7 +43,6 @@ data class SettingsUiState(
     val loggingEnabled: Boolean = false,
     val isShizukuActive: Boolean = false,
     val isRootAvailable: Boolean = false,
-    val apiRunning: Boolean = false,
     val accessibilityDisguiseEnabled: Boolean = false
 )
 
@@ -117,12 +115,6 @@ class SettingsViewModel : ViewModel() {
             _uiState.update { state ->
                 state.copy(updateInfo = updateInfo?.takeIf(UpdateInfo::hasUpdate))
             }
-        }
-    }
-
-    fun setApiRunning(serverState: ApiService.ServerState) {
-        _uiState.update {
-            it.copy(apiRunning = serverState == ApiService.ServerState.RUNNING)
         }
     }
 

@@ -13,9 +13,6 @@ import com.chaomixian.vflow.R
 import com.chaomixian.vflow.core.logging.DebugLogger
 import com.chaomixian.vflow.core.types.complex.VImage
 import com.chaomixian.vflow.core.types.basic.VString
-import com.chaomixian.vflow.core.workflow.module.system.SpeechToTextOverlayContract
-import com.chaomixian.vflow.core.workflow.module.system.SpeechToTextOverlayRequest
-import com.chaomixian.vflow.core.workflow.module.system.SpeechToTextResult
 import com.chaomixian.vflow.core.workflow.model.Workflow
 import com.chaomixian.vflow.ui.common.OverlayUIActivity
 import com.google.gson.Gson
@@ -203,25 +200,6 @@ class ExecutionUIService(private val context: Context) {
             putStringArrayListExtra("menu_choices", ArrayList(choices))
         }
         return startActivityAndAwaitResult(intent, title, choices.joinToString(" / ").take(50)).await() as? Int
-    }
-
-    suspend fun requestSpeechToText(
-        request: SpeechToTextOverlayRequest
-    ): SpeechToTextResult? {
-        val intent = Intent(context, OverlayUIActivity::class.java).apply {
-            putExtra("request_type", SpeechToTextOverlayContract.REQUEST_TYPE)
-            putExtra("title", request.title)
-            putExtra(SpeechToTextOverlayContract.EXTRA_LANGUAGE, request.languageTag)
-            putExtra(SpeechToTextOverlayContract.EXTRA_FORCE_OFFLINE, request.forceOffline)
-            putExtra(SpeechToTextOverlayContract.EXTRA_ENGINE, request.engine)
-            putExtra(SpeechToTextOverlayContract.EXTRA_AUTO_START, request.autoStart)
-            putExtra(SpeechToTextOverlayContract.EXTRA_AUTO_SEND, request.autoSend)
-        }
-        return startActivityAndAwaitResult(
-            intent,
-            request.title,
-            context.getString(R.string.overlay_ui_speech_notification_content)
-        ).await() as? SpeechToTextResult
     }
 
     /**

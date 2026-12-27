@@ -6,7 +6,6 @@ import android.content.ContentValues.TAG
 import com.chaomixian.vflow.core.logging.DebugLogger
 import com.chaomixian.vflow.core.workflow.module.data.*
 import com.chaomixian.vflow.core.workflow.module.file.*
-import com.chaomixian.vflow.core.workflow.module.integration.*
 import com.chaomixian.vflow.core.workflow.module.interaction.*
 import com.chaomixian.vflow.core.workflow.module.logic.*
 import com.chaomixian.vflow.core.workflow.module.network.*
@@ -81,14 +80,11 @@ object ModuleRegistry {
         register(ScreenTriggerModule(), context)
         register(WifiTriggerModule(), context)
         register(BluetoothTriggerModule(), context)
-        register(SmsTriggerModule(), context)
         register(CallTriggerModule(), context)
         register(NotificationTriggerModule(), context)
         register(ElementTriggerModule(), context)
-        register(GKDTriggerModule(), context)
         register(LocationTriggerModule(), context)
         register(PoseTriggerModule(), context)
-        register(VoiceTriggerModule(), context)
 
         // 界面交互
         register(FindTextModule(), context)
@@ -99,9 +95,6 @@ object ModuleRegistry {
         register(SendKeyEventModule(), context)
         register(InputTextModule(), context)
         register(CaptureScreenModule(), context)
-        register(OCRModule(), context)
-        register(AgentModule(), context)
-        register(AutoGLMModule(), context)
         register(FindTextUntilModule(), context)
         register(FindImageModule(), context)
         register(GetCurrentActivityModule(), context)
@@ -145,10 +138,6 @@ object ModuleRegistry {
         register(Base64EncodeOrDecodeModule(), context)
         register(HashModule(), context)
         register(UrlEncodeOrDecodeModule(), context)
-        register(AesCryptoModule(), context)
-        register(DesCryptoModule(), context)
-        register(Rc4CryptoModule(), context)
-        register(Sm4CryptoModule(), context)
         register(ParseJsonModule(), context)
         register(ParseXmlModule(), context)
         register(ParseHtmlModule(), context)
@@ -171,15 +160,10 @@ object ModuleRegistry {
         register(DiscordPushModule(), context)
         register(WebhookPushModule(), context)
         register(TelegramPushModule(), context)
-        register(AIModule(), context)
-        register(FeishuSendMessageModule(), context)
-        register(FeishuGetMessageHistoryModule(), context)
-        register(FeishuMediaUploadModule(), context)
 
         // 应用与系统
         register(DelayModule(), context)
         register(InputModule(), context)
-        register(SpeechToTextModule(), context)
         register(QuickViewModule(), context)
         register(ToastModule(), context)
         register(LuaModule(), context)
@@ -201,7 +185,6 @@ object ModuleRegistry {
         register(WakeScreenModule(), context)
         register(WakeAndUnlockScreenModule(), context)
         register(SleepScreenModule(), context)
-        register(ReadSmsModule(), context)
         register(FindNotificationModule(), context)
         register(RemoveNotificationModule(), context)
         register(GetAppUsageStatsModule(), context)
@@ -215,19 +198,9 @@ object ModuleRegistry {
         register(DoNotDisturbModule(), context)
         register(VibrationModule(), context)
         register(FlashlightModule(), context)
-        register(TakePhotoModule(), context)
-        register(RecordAudioModule(), context)
         register(GetBatteryStatusModule(), context)
 
         // 应用集成
-        register(FlClashModule(), context)
-        register(ClashMetaModule(), context)
-        register(IThomeCheckInModule(), context)
-        register(AlipayShortcutsModule(), context)
-        register(WeChatShortcutsModule(), context)
-        register(ColorOSShortcutsModule(), context)
-        register(GeminiAssistantModule(), context)
-        register(OperitModule(), context)
 
         // Core (Beta) 模块
         // 网络控制组

@@ -2,7 +2,6 @@ package com.chaomixian.vflow.ui.settings
 
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
@@ -20,15 +19,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.chaomixian.vflow.R
-import com.chaomixian.vflow.api.ApiService
 import com.chaomixian.vflow.core.locale.LocaleManager
 import com.chaomixian.vflow.core.locale.toast
 import com.chaomixian.vflow.core.logging.DebugLogger
 import com.chaomixian.vflow.core.logging.exportDebugLogs
-import com.chaomixian.vflow.core.workflow.WorkflowManager
 import com.chaomixian.vflow.permissions.PermissionActivity
 import com.chaomixian.vflow.permissions.PermissionManager
 import com.chaomixian.vflow.services.ShellDiagnostic
@@ -59,10 +55,6 @@ fun SettingsRoute(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val appContext = remember(context) { context.applicationContext }
-    val apiService = remember(appContext) {
-        val workflowManager = WorkflowManager(appContext)
-        ApiService.getInstance(appContext, workflowManager)
-    }
     val uiState = settingsViewModel.uiState.collectAsState().value
 
     val exportLogsLauncher =
@@ -76,37 +68,22 @@ fun SettingsRoute(
             }
         }
 
-    DisposableEffect(lifecycleOwner, context, apiService) {
+    DisposableEffect(lifecycleOwner, context) {
         settingsViewModel.refresh(context, refreshUpdateInfo = true)
-        settingsViewModel.setApiRunning(apiService.serverState.value)
 
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_START -> {
-                    settingsViewModel.setApiRunning(apiService.serverState.value)
-                }
-
                 Lifecycle.Event.ON_RESUME -> {
                     settingsViewModel.refresh(context)
-                    settingsViewModel.setApiRunning(apiService.serverState.value)
                 }
 
                 else -> Unit
             }
         }
 
-        val job = activity.lifecycleScope.launch {
-            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                apiService.serverState.collect { serverState ->
-                    settingsViewModel.setApiRunning(serverState)
-                }
-            }
-        }
-
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
-            job.cancel()
         }
     }
 
@@ -149,24 +126,6 @@ fun SettingsRoute(
             },
             onSetAllowShowOnLockScreen = { enabled ->
                 settingsViewModel.setAllowShowOnLockScreen(context, enabled)
-            },
-            onSetApiEnabled = { enabled ->
-                if (enabled) {
-                    val started = apiService.startServer()
-                    context.toast(
-                        if (started) {
-                            R.string.api_settings_toast_started
-                        } else {
-                            R.string.api_settings_toast_start_failed
-                        }
-                    )
-                } else {
-                    apiService.stopServer()
-                    context.toast(R.string.api_settings_toast_stopped)
-                }
-            },
-            onOpenApiSettings = {
-                context.startActivity(Intent(context, ApiSettingsActivity::class.java))
             },
             onSetProgressNotificationEnabled = { enabled ->
                 settingsViewModel.setProgressNotificationEnabled(context, enabled)

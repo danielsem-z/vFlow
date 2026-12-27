@@ -13,7 +13,6 @@ import com.chaomixian.vflow.core.workflow.module.logic.IfModule
 import com.chaomixian.vflow.core.workflow.module.logic.WHILE_START_ID
 import com.chaomixian.vflow.core.workflow.module.logic.WhileModule
 import com.chaomixian.vflow.core.workflow.module.core.CoreUinputScreenOperationModule
-import com.chaomixian.vflow.core.workflow.module.network.AIModule
 import com.chaomixian.vflow.core.workflow.module.system.DarkModeModule
 import com.chaomixian.vflow.core.workflow.module.system.FlashlightModule
 import com.chaomixian.vflow.core.workflow.module.system.InputModule
@@ -122,11 +121,6 @@ class LegacyEnumNormalizationTest {
     @Test
     fun `input module input type definition normalizes legacy time value`() {
         assertEquals(InputModule.TYPE_TIME, InputModule.INPUT_TYPE_DEFINITION.normalizeEnumValueOrNull("Time"))
-    }
-
-    @Test
-    fun `ai provider input definition normalizes legacy provider`() {
-        assertEquals(AIModule.PROVIDER_OPENAI, AIModule.PROVIDER_INPUT_DEFINITION.normalizeEnumValueOrNull("OpenAI"))
     }
 
     @Test
