@@ -3441,4 +3441,8 @@
     <string name="error_vflow_external_module_failed">The external extension returned a failure.</string>
     <string name="error_vflow_external_module_exception_title">Extension exception</string>
     <string name="error_vflow_external_module_unknown">An unknown error occurred.</string>
+    <string name="label_flash_color">Flash color</string>
+    <string name="label_select_color">Choose color</string>
+    <string name="label_hex_input">Enter a hex color value</string>
+    <string name="label_confirm">OK</string>
 </resources>
