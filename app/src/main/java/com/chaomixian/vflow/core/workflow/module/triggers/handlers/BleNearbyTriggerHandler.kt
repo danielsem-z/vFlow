@@ -30,15 +30,20 @@ class BleNearbyTriggerHandler : ListeningTriggerHandler() {
     private companion object {
         const val TAG = "BleNearbyTriggerHandler"
         const val LOST_CHECK_INTERVAL_MS = 30_000L
+        const val SCAN_RENEWAL_MS = 20 * 60_000L
     }
 
     private val trackers = ConcurrentHashMap<String, BleProximityTracker>()
     private var stateReceiver: BroadcastReceiver? = null
     private var scanner: BluetoothLeScanner? = null
     private var lostCheckJob: Job? = null
+    private var scanStartedAt = 0L
 
     private val scanCallback = object : ScanCallback() {
-        override fun onScanResult(callbackType: Int, result: ScanResult) = handleResult(result)
+        override fun onScanResult(callbackType: Int, result: ScanResult) {
+            renewScanIfNeeded()
+            handleResult(result)
+        }
 
         override fun onScanFailed(errorCode: Int) {
             DebugLogger.e(TAG, "BLE scan failed: $errorCode")
@@ -63,6 +68,7 @@ class BleNearbyTriggerHandler : ListeningTriggerHandler() {
         lostCheckJob = triggerScope.launch {
             while (isActive) {
                 delay(LOST_CHECK_INTERVAL_MS)
+                renewScanIfNeeded()
                 startScan()
                 checkLostDevices()
             }
@@ -87,6 +93,8 @@ class BleNearbyTriggerHandler : ListeningTriggerHandler() {
         runCatching {
             leScanner.startScan(listOf(ScanFilter.Builder().build()), settings, scanCallback)
             scanner = leScanner
+            scanStartedAt = SystemClock.elapsedRealtime()
+            DebugLogger.i(TAG, "BLE scan started, hardware filtering: ${adapter.isOffloadedFilteringSupported}")
         }.onFailure { DebugLogger.e(TAG, "Could not start BLE scan: ${it.message}") }
     }
 
@@ -94,6 +102,13 @@ class BleNearbyTriggerHandler : ListeningTriggerHandler() {
     private fun stopScan() {
         runCatching { scanner?.stopScan(scanCallback) }
         scanner = null
+    }
+
+    @Synchronized
+    private fun renewScanIfNeeded() {
+        if (scanner == null || SystemClock.elapsedRealtime() - scanStartedAt < SCAN_RENEWAL_MS) return
+        stopScan()
+        startScan()
     }
 
     private fun handleResult(result: ScanResult) {
