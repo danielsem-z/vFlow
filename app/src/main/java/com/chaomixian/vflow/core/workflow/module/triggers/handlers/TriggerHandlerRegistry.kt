@@ -38,6 +38,7 @@ object TriggerHandlerRegistry {
         register(ScreenTriggerModule().id) { ScreenTriggerHandler() }
         register(WifiTriggerModule().id) { WifiTriggerHandler() }
         register(BluetoothTriggerModule().id) { BluetoothTriggerHandler() }
+        register(BleNearbyTriggerModule().id) { BleNearbyTriggerHandler() }
         register(CallTriggerModule().id) { CallTriggerHandler() }
         register(NotificationTriggerModule().id) { NotificationTriggerHandler() }
         register(ElementTriggerModule().id) { ElementTriggerHandler() }

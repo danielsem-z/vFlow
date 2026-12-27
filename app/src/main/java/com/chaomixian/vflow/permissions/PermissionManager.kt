@@ -130,6 +130,7 @@ object PermissionManager {
         name = "Bluetooth Permission",
         description = "Used to control device Bluetooth on/off state.",
         type = PermissionType.RUNTIME,
+        runtimePermissions = listOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN),
         nameStringRes = R.string.permission_name_bluetooth,
         descriptionStringRes = R.string.permission_desc_bluetooth
     )

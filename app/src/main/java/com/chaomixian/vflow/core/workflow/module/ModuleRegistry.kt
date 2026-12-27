@@ -80,6 +80,7 @@ object ModuleRegistry {
         register(ScreenTriggerModule(), context)
         register(WifiTriggerModule(), context)
         register(BluetoothTriggerModule(), context)
+        register(BleNearbyTriggerModule(), context)
         register(CallTriggerModule(), context)
         register(NotificationTriggerModule(), context)
         register(ElementTriggerModule(), context)

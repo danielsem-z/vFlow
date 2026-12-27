@@ -2938,4 +2938,15 @@
     <string name="label_select_color">Choose color</string>
     <string name="label_hex_input">Enter a hex color value</string>
     <string name="label_confirm">OK</string>
+    <string name="module_vflow_trigger_ble_nearby_name">BLE Nearby Trigger</string>
+    <string name="module_vflow_trigger_ble_nearby_desc">Trigger when a Bluetooth LE device comes into or goes out of range</string>
+    <string name="param_vflow_trigger_ble_nearby_prefix_name">Name starts with (comma separated)</string>
+    <string name="param_vflow_trigger_ble_nearby_event_name">Event</string>
+    <string name="param_vflow_trigger_ble_nearby_away_name">Minutes unseen before out of range</string>
+    <string name="option_vflow_trigger_ble_nearby_found">In range</string>
+    <string name="option_vflow_trigger_ble_nearby_lost">Out of range</string>
+    <string name="option_vflow_trigger_ble_nearby_both">Both</string>
+    <string name="output_vflow_trigger_ble_nearby_prefix_name">Matched prefix</string>
+    <string name="summary_vflow_trigger_ble_nearby_prefix">BLE device</string>
+    <string name="msg_vflow_trigger_ble_nearby_triggered">BLE nearby event triggered</string>
 </resources>
