@@ -20,7 +20,6 @@ import com.chaomixian.vflow.core.logging.DebugLogger
 import com.chaomixian.vflow.core.logging.LogManager
 import com.chaomixian.vflow.core.module.ModuleRegistry
 import com.chaomixian.vflow.core.opencv.OpenCVManager
-import com.chaomixian.vflow.core.telemetry.TelemetryManager
 import com.chaomixian.vflow.core.workflow.WorkflowPermissionRecovery
 import com.chaomixian.vflow.core.workflow.module.scripted.ModuleManager
 import com.chaomixian.vflow.core.workflow.module.triggers.handlers.TriggerHandlerRegistry
@@ -140,13 +139,6 @@ class MainActivity : BaseActivity() {
         }
 
         continueStartup()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        if (TelemetryManager.isEnabled(this)) {
-            TelemetryManager.onKillProcess(this)
-        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

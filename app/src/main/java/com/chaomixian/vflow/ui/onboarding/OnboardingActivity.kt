@@ -54,7 +54,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.edit
 import com.chaomixian.vflow.R
-import com.chaomixian.vflow.core.telemetry.TelemetryManager
 import com.chaomixian.vflow.core.workflow.WorkflowManager
 import com.chaomixian.vflow.core.workflow.WorkflowVisuals
 import com.chaomixian.vflow.core.workflow.model.ActionStep
@@ -293,7 +292,6 @@ private fun DisclaimerPage(onAgree: () -> Unit) {
                 lastVisibleItem.offset + lastVisibleItem.size <= layoutInfo.viewportEndOffset + 50
         }
     }
-    var showTelemetryDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -347,7 +345,13 @@ private fun DisclaimerPage(onAgree: () -> Unit) {
         }
         Spacer(modifier = Modifier.height(8.dp))
         Button(
-            onClick = { showTelemetryDialog = true },
+            onClick = {
+                context.getSharedPreferences(MainActivity.PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean(MainActivity.KEY_DISCLAIMER_ACCEPTED, true)
+                    .apply()
+                onAgree()
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp),
@@ -356,21 +360,6 @@ private fun DisclaimerPage(onAgree: () -> Unit) {
             Text(stringResource(R.string.onboarding_disclaimer_agree), fontSize = 16.sp)
         }
         Spacer(modifier = Modifier.height(8.dp))
-    }
-
-    if (showTelemetryDialog) {
-        TelemetryConsentDialog(
-            onDismiss = { showTelemetryDialog = false },
-            onResult = { enabled ->
-                TelemetryManager.setEnabled(context, enabled)
-                context.getSharedPreferences(MainActivity.PREFS_NAME, Context.MODE_PRIVATE)
-                    .edit()
-                    .putBoolean(MainActivity.KEY_DISCLAIMER_ACCEPTED, true)
-                    .apply()
-                showTelemetryDialog = false
-                onAgree()
-            }
-        )
     }
 }
 
@@ -413,32 +402,6 @@ private fun MarkdownLine(line: String) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
-}
-
-@Composable
-private fun TelemetryConsentDialog(
-    onDismiss: () -> Unit,
-    onResult: (Boolean) -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(stringResource(R.string.onboarding_telemetry_title))
-        },
-        text = {
-            Text(stringResource(R.string.onboarding_telemetry_message))
-        },
-        confirmButton = {
-            TextButton(onClick = { onResult(true) }) {
-                Text(stringResource(R.string.onboarding_telemetry_enable))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = { onResult(false) }) {
-                Text(stringResource(R.string.onboarding_telemetry_disable))
-            }
-        }
-    )
 }
 
 private fun renderInlineMarkdown(text: String): AnnotatedString {
