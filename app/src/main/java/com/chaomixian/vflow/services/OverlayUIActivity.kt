@@ -397,19 +397,16 @@ class OverlayUIActivity : AppCompatActivity() {
     }
 
     private fun complete(result: Any?) {
-        dismissSpeechDialog()
         ExecutionUIService.inputCompletable?.complete(result)
         finish()
     }
 
     private fun cancel() {
-        dismissSpeechDialog()
         ExecutionUIService.inputCompletable?.complete(null)
         finish()
     }
 
     private fun finishWithError() {
-        dismissSpeechDialog()
         ExecutionUIService.inputCompletable?.complete(null)
         finish()
     }
