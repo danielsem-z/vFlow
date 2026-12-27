@@ -96,7 +96,6 @@ object ModuleRegistry {
         register(InputTextModule(), context)
         register(CaptureScreenModule(), context)
         register(FindTextUntilModule(), context)
-        register(FindImageModule(), context)
         register(GetCurrentActivityModule(), context)
 
         // 逻辑控制

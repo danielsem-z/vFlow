@@ -19,7 +19,6 @@ import com.chaomixian.vflow.core.logging.CrashReportManager
 import com.chaomixian.vflow.core.logging.DebugLogger
 import com.chaomixian.vflow.core.logging.LogManager
 import com.chaomixian.vflow.core.module.ModuleRegistry
-import com.chaomixian.vflow.core.opencv.OpenCVManager
 import com.chaomixian.vflow.core.workflow.WorkflowPermissionRecovery
 import com.chaomixian.vflow.core.workflow.module.scripted.ModuleManager
 import com.chaomixian.vflow.core.workflow.module.triggers.handlers.TriggerHandlerRegistry
@@ -189,11 +188,6 @@ class MainActivity : BaseActivity() {
         // 移除此处对 ExecutionLogger 的初始化，因为它已在 TriggerService 中完成
         LogManager.initialize(applicationContext)
         DebugLogger.initialize(applicationContext) // 初始化调试日志记录器
-
-        // 初始化 OpenCV (在后台线程)
-        lifecycleScope.launch(Dispatchers.IO) {
-            OpenCVManager.initialize(applicationContext)
-        }
 
         // 应用启动时，立即发起 Shizuku 预连接
         ShellManager.proactiveConnect(applicationContext)

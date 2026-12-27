@@ -162,11 +162,6 @@
     <methods>;
 }
 
-# 25. OpenCV native library
--keep class org.opencv.** { *; }
--keepclassmembers class org.opencv.** { *; }
--dontwarn org.opencv.**
-
 -keepclasseswithmembernames class * {
     native <methods>;
 }

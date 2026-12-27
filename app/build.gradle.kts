@@ -127,7 +127,6 @@ android {
         jniLibs {
             pickFirsts += setOf(
                 "lib/**/libc++_shared.so",
-                "lib/**/libopencv_java4.so",
             )
         }
     }
@@ -202,10 +201,6 @@ dependencies {
     // HTML 解析（解析 HTML 模块 / vflow.data.parse_html）
     // HTML parsing (the Parse HTML module / vflow.data.parse_html)
     implementation("org.jsoup:jsoup:1.23.1")
-
-
-    // OpenCV for image matching
-    implementation(libs.opencv)
 }
 
 afterEvaluate {

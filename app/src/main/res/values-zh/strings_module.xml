@@ -1370,22 +1370,6 @@
     <!-- vflow.ai.agent -->
 
     <!-- vflow.interaction.find_image -->
-    <string name="module_vflow_interaction_find_image_name">查找图片</string>
-    <string name="module_vflow_interaction_find_image_desc">在屏幕上查找与模板图片相似的区域，返回匹配位置的中心坐标</string>
-    <string name="param_vflow_interaction_find_image_template_uri_name">模板图片</string>
-    <string name="param_vflow_interaction_find_image_threshold_name">匹配相似度</string>
-    <string name="param_vflow_interaction_find_image_screenshot_uri_name">输入截图 (可选)</string>
-    <string name="output_vflow_interaction_find_image_first_result_name">最相似坐标</string>
-    <string name="output_vflow_interaction_find_image_all_results_name">所有结果</string>
-    <string name="output_vflow_interaction_find_image_count_name">结果数量</string>
-    <string name="summary_vflow_interaction_find_image">查找图片</string>
-    <string name="summary_vflow_interaction_find_image_using_external_screenshot">使用截图</string>
-    <string name="summary_vflow_interaction_find_image_no_template">未选择模板图片</string>
-    <string name="option_vflow_interaction_find_image_threshold_90">90% (精确)</string>
-    <string name="option_vflow_interaction_find_image_threshold_80">80% (推荐)</string>
-    <string name="option_vflow_interaction_find_image_threshold_70">70% (宽松)</string>
-    <string name="option_vflow_interaction_find_image_threshold_60">60% (模糊)</string>
-    <string name="hint_vflow_interaction_find_image_screenshot_uri">留空则使用自动截图，或连接图片变量</string>
 
     <!-- vflow.interaction.ocr -->
 
@@ -2231,7 +2215,6 @@
     <string name="output_vflow_core_capture_screen_height_name">图像高度</string>
     <string name="summary_vflow_core_capture_screen">截屏 </string>
     <string name="summary_vflow_core_capture_screen_suffix">截屏</string>
-    <string name="error_vflow_core_capture_screen_failed">截屏失败</string>
     <string name="msg_vflow_core_capture_screen_capturing">正在截屏...</string>
     <string name="msg_vflow_core_capture_screen_success">截屏成功</string>
 
@@ -2804,12 +2787,6 @@
     <string name="text_loop">循环</string>
 
     <!-- GKD Labels -->
-    <string name="gkd_subscription_url">订阅链接</string>
-    <string name="gkd_subscription_url_hint">gkd 订阅规则的 URL (如 https://raw.githubusercontent.com/...)</string>
-    <string name="gkd_download_button">下载/更新订阅</string>
-    <string name="gkd_subscription_file">规则文件路径</string>
-    <string name="gkd_subscription_file_hint">本地规则文件路径 (可选)</string>
-    <string name="gkd_rules_dir_hint_default">规则目录: /sdcard/vFlow/temp/gkd_rules</string>
 
     <!-- Shared Notification Labels -->
     <string name="channel_vflow_notification_custom">自定义通知</string>
@@ -2869,7 +2846,6 @@
     <string name="option_vflow_logic_condition_number_between">介于</string>
     <string name="option_vflow_logic_condition_is_true">为真</string>
     <string name="option_vflow_logic_condition_is_false">为假</string>
-    <string name="summary_vflow_interaction_and_output">并输出坐标</string>
     <string name="summary_vflow_device_swipe_from">从</string>
     <string name="summary_vflow_device_swipe_to">滑动到</string>
     <string name="summary_vflow_device_long_press">长按</string>
